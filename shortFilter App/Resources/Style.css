@@ -163,3 +163,13 @@ body.guide-open { overflow: hidden; }
 .slide p.tip { margin-top: 10px; padding: 10px 14px; border-radius: 14px; background: var(--brand-t); color: var(--fg);
                font-size: 14px; text-align: left; max-width: 340px; width: 100%; box-sizing: border-box; }
 .slide p + p { margin-top: 12px; }
+
+/* Before / after pictures side by side */
+.pair { display: flex; gap: 12px; justify-content: center; flex: none; margin: 0 0 14px; }
+.pair figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pair img { display: block; width: auto; height: 30vh; max-width: 42vw; border-radius: 16px; background: var(--card);
+    box-shadow: 0 0 0 1px var(--line), 0 10px 26px rgba(0,0,0,.14); }
+.pair figcaption { font-size: 12px; font-weight: 700; }
+.pair .bad { color: #d0103a; }
+.pair .good { color: #1a8f3c; }
+@media (prefers-color-scheme: dark) { .pair .bad { color: #ff6b7d; } .pair .good { color: #4cd471; } }
