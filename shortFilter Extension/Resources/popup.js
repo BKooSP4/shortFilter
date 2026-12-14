@@ -12,7 +12,6 @@
   let unlocked = false;
   let lockMode = "unlock";   // "unlock" | "create"
   let current = null;        // channel of the open tab: {channelHandle, channelName}
-  let lastPrefill = "";
   let tabStatus = null;      // last status from the YouTube tab
   let mainChannel = null;    // channel of the open video / channel page
   let choices = [];          // channels to pick from: mainChannel first, then the page's other channels
@@ -124,7 +123,6 @@
       : "Off: this list is saved but not used, and everything except blocked channels shows. Turn it on to show only these channels.";
     renderStatus();
     renderCurrent();
-    prefill();
   }
   function addTo(key, value) {
     value = (value || "").trim();
@@ -140,34 +138,14 @@
     return save(patch);
   }
 
+  // Channels are added from the channel card above; these boxes take keywords only.
   document.querySelectorAll("form.add").forEach(f => {
     f.addEventListener("submit", e => {
       e.preventDefault();
-      addTo(f.dataset.list + f.kind.value, f.value.value);
+      addTo(f.dataset.list + "Keywords", f.value.value);
       f.value.value = "";
-      prefill();
-    });
-    f.kind.addEventListener("change", () => {
-      if (f.kind.value !== "Channels" && f.value.value === lastPrefill) f.value.value = "";
-      prefill();
     });
   });
-
-  // The channel you're watching is filled in for you, so you only tap Add.
-  function currentLabel() {
-    if (!current) return "";
-    return current.channelHandle ? "@" + current.channelHandle : (current.channelName || "");
-  }
-  function prefill() {
-    const label = currentLabel();
-    document.querySelectorAll("form.add").forEach(f => {
-      const key = f.dataset.list + "Channels";
-      const listed = label && state[key].some(v => R.norm(v) === R.norm(label));
-      const want = f.kind.value === "Channels" && label && !listed ? label : "";
-      if (f.value.value === "" || f.value.value === lastPrefill) f.value.value = want;
-    });
-    lastPrefill = label;
-  }
 
   $("allowOnly").addEventListener("change", e => {
     $("allow-err").textContent = "";
@@ -266,7 +244,6 @@
         if (cb.checked) checked.add(i); else checked.delete(i);
         current = selectedChannels()[0] || null;
         renderCurrent();
-        prefill();
       });
       const name = document.createElement("span");
       name.className = "pickname"; name.textContent = chLabel(c);
@@ -312,7 +289,6 @@
     checked = new Set(all ? choices.map((_, i) => i) : []);
     current = selectedChannels()[0] || null;
     renderCurrent();
-    prefill();
   }
   $("pick-all").addEventListener("click", () => setChecked(true));
   $("pick-none").addEventListener("click", () => setChecked(false));
@@ -379,7 +355,6 @@
       current = mainChannel || choices[0] || null;
       checked = new Set(choices.length ? [0] : []);
       renderCurrent();
-      prefill();
     }
   }
 

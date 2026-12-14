@@ -62,8 +62,7 @@
     <section class="tab" id="tab-deny">
       <p class="hint">Blocked channels and keywords are hidden everywhere on YouTube, and their videos can't be played.</p>
       <form class="add" data-list="deny">
-        <select name="kind"><option value="Channels">Channel</option><option value="Keywords">Keyword</option></select>
-        <input name="value" placeholder="@handle, channel name or keyword" autocomplete="off" autocapitalize="off">
+        <input name="value" placeholder="Add a keyword, e.g. prank" autocomplete="off" autocapitalize="off" aria-label="Keyword">
         <button type="submit">Add</button>
       </form>
       <h3>Channels</h3><ul id="denyChannels" class="list"></ul>
@@ -76,8 +75,7 @@
       <p class="hint" id="allow-hint"></p>
       <p class="lock-err" id="allow-err" role="alert"></p>
       <form class="add" data-list="allow">
-        <select name="kind"><option value="Channels">Channel</option><option value="Keywords">Keyword</option></select>
-        <input name="value" placeholder="@handle, channel name or keyword" autocomplete="off" autocapitalize="off">
+        <input name="value" placeholder="Add a keyword, e.g. prank" autocomplete="off" autocapitalize="off" aria-label="Keyword">
         <button type="submit">Add</button>
       </form>
       <h3>Channels</h3><ul id="allowChannels" class="list"></ul>
