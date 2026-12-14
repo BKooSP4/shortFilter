@@ -255,7 +255,7 @@
 				DEVELOPMENT_TEAM = YH3MD8S82M;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "shortFilter Extension/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "shortFilter Extension";
+				INFOPLIST_KEY_CFBundleDisplayName = TubeSieve;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -289,7 +289,7 @@
 				DEVELOPMENT_TEAM = YH3MD8S82M;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "shortFilter Extension/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "shortFilter Extension";
+				INFOPLIST_KEY_CFBundleDisplayName = TubeSieve;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -325,7 +325,7 @@
 				DEVELOPMENT_TEAM = YH3MD8S82M;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "shortFilter App/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = shortFilter;
+				INFOPLIST_KEY_CFBundleDisplayName = TubeSieve;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -366,7 +366,7 @@
 				DEVELOPMENT_TEAM = YH3MD8S82M;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "shortFilter App/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = shortFilter;
+				INFOPLIST_KEY_CFBundleDisplayName = TubeSieve;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;

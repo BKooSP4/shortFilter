@@ -1,4 +1,4 @@
-// shortFilter – popup: PIN lock, block list and settings.
+// TubeSieve – popup: PIN lock, block list and settings.
 (function () {
   "use strict";
   const R = window.SFRules;
@@ -48,7 +48,7 @@
     $("lock-msg").textContent = msg || (mode === "create" ? "Create a PIN (4–8 digits)" : "Enter your PIN");
     $("lock-btn").textContent = mode === "create" ? "Set PIN" : "Unlock";
     $("lock-hint").textContent = mode === "create"
-      ? "You'll need this PIN every time you open shortFilter. If you forget it, delete and reinstall the shortFilter app (your block list will be lost)."
+      ? "You'll need this PIN every time you open TubeSieve. If you forget it, delete and reinstall the TubeSieve app (your block list will be lost)."
       : "";
     $("lock-err").textContent = "";
     // No auto-focus: on iOS, focusing a field while the popup opens closes the popup.
@@ -281,7 +281,7 @@
       : "On screen, top first";
     $("current-name").hidden = choices.length > 0;
     if (!choices.length && !n) {
-      $("current-name").textContent = "Open a video or channel on YouTube, then open shortFilter to allow or block it here.";
+      $("current-name").textContent = "Open a video or channel on YouTube, then open TubeSieve to allow or block it here.";
       $("current-name").classList.add("muted");
     }
     const what = n > 1 ? n + " channels" : "channel";
@@ -318,12 +318,12 @@
     $("enabled").disabled = lic.state === "expired";
     if (lic.state === "trial") {
       $("license-title").textContent = "Free trial · " + lic.daysLeft + (lic.daysLeft === 1 ? " day left" : " days left");
-      $("license-msg").textContent = "Unlock shortFilter for good with a one-time purchase.";
+      $("license-msg").textContent = "Unlock TubeSieve for good with a one-time purchase.";
       $("license-btn").textContent = "Unlock";
     } else if (lic.state === "expired") {
       $("license-title").textContent = "Your free trial has ended";
-      $("license-msg").textContent = "Filtering is paused. Unlock shortFilter with a one-time purchase, or restore it if you already bought it.";
-      $("license-btn").textContent = "Open shortFilter app";
+      $("license-msg").textContent = "Filtering is paused. Unlock TubeSieve with a one-time purchase, or restore it if you already bought it.";
+      $("license-btn").textContent = "Open TubeSieve app";
     }
     return lic;
   }
@@ -365,14 +365,14 @@
     $("reload").hidden = !onYouTube || !activeTab;
     if (url && !onYouTube) {
       $("status").textContent = "This tab isn't YouTube.";
-      $("fix-msg").textContent = "Open m.youtube.com in this tab, then open shortFilter again.";
+      $("fix-msg").textContent = "Open m.youtube.com in this tab, then open TubeSieve again.";
       $("reload").hidden = true;
     } else if (granted === false) {
-      $("status").textContent = "shortFilter isn't allowed on YouTube yet, so it can't filter or read this page.";
-      $("fix-msg").textContent = "Tap “Allow on YouTube” and choose Always Allow. Or go to Settings › Apps › Safari › Extensions › shortFilter and set youtube.com to Allow.";
+      $("status").textContent = "TubeSieve isn't allowed on YouTube yet, so it can't filter or read this page.";
+      $("fix-msg").textContent = "Tap “Allow on YouTube” and choose Always Allow. Or go to Settings › Apps › Safari › Extensions › TubeSieve and set youtube.com to Allow.";
     } else {
-      $("status").textContent = "shortFilter isn't running on this page yet.";
-      $("fix-msg").textContent = "Reload the page. If this keeps happening, check Settings › Apps › Safari › Extensions › shortFilter: it must be on, and youtube.com set to Allow.";
+      $("status").textContent = "TubeSieve isn't running on this page yet.";
+      $("fix-msg").textContent = "Reload the page. If this keeps happening, check Settings › Apps › Safari › Extensions › TubeSieve: it must be on, and youtube.com set to Allow.";
     }
   }
   $("grant").addEventListener("click", async () => {
@@ -380,7 +380,7 @@
       const ok = await api.permissions.request({ origins: YT_ORIGINS });
       if (ok && activeTab) api.tabs.reload(activeTab.id);
       window.close();
-    } catch (e) { $("fix-msg").textContent = "Set youtube.com to Allow in Settings › Apps › Safari › Extensions › shortFilter."; }
+    } catch (e) { $("fix-msg").textContent = "Set youtube.com to Allow in Settings › Apps › Safari › Extensions › TubeSieve."; }
   });
   $("reload").addEventListener("click", () => { if (activeTab) api.tabs.reload(activeTab.id); window.close(); });
 

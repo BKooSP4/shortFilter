@@ -19,7 +19,7 @@ window.sfApp = {
         if (s.unlocked) {
             $("plan-badge").textContent = "Unlocked";
             $("plan-title").textContent = "Thank you for your support";
-            $("plan-msg").textContent = "shortFilter is yours for good, on every device with this Apple ID.";
+            $("plan-msg").textContent = "TubeSieve is yours for good, on every device with this Apple ID.";
         } else if (s.daysLeft > 0) {
             $("plan-badge").textContent = "Free trial";
             $("plan-title").textContent = s.daysLeft + (s.daysLeft === 1 ? " day left" : " days left");
@@ -27,7 +27,7 @@ window.sfApp = {
         } else {
             $("plan-badge").textContent = "Trial ended";
             $("plan-title").textContent = "Filtering is paused";
-            $("plan-msg").textContent = "Unlock shortFilter with a one-time purchase to keep YouTube filtered. No subscription.";
+            $("plan-msg").textContent = "Unlock TubeSieve with a one-time purchase to keep YouTube filtered. No subscription.";
         }
         $("buy").hidden = !!s.unlocked;
         $("restore").hidden = !!s.unlocked;

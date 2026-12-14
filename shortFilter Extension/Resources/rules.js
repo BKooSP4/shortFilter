@@ -1,4 +1,4 @@
-// shortFilter – pure filtering rules (shared by content script, popup and tests).
+// TubeSieve – pure filtering rules (shared by content script, popup and tests).
 (function (root) {
   "use strict";
 

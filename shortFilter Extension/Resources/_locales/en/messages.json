@@ -1,10 +1,10 @@
 {
     "extension_name": {
-        "message": "shortFilter",
+        "message": "TubeSieve",
         "description": "The display name for the extension."
     },
     "extension_description": {
-        "message": "Hides YouTube recommendations when you're signed out, and shows only the channels and topics you allow (plus your subscriptions and watch history) when you're signed in.",
+        "message": "Blocks YouTube Shorts and filters channels and keywords in Safari, with Restricted Mode and a PIN lock.",
         "description": "Description of what the extension does."
     }
 }

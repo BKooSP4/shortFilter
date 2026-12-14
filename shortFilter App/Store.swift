@@ -2,7 +2,7 @@
 //  Store.swift
 //  shortFilter
 //
-//  One-time purchase ("Unlock shortFilter"), restore, and the 7-day free trial.
+//  One-time purchase ("Unlock TubeSieve"), restore, and the 7-day free trial.
 //  The result is written to the App Group so the Safari extension can read it.
 //
 
@@ -104,11 +104,11 @@ final class Store {
             case .success(.verified(let t)):
                 await t.finish()
                 setUnlocked(true)
-                onNotice?("Thank you! shortFilter is unlocked.")
+                onNotice?("Thank you! TubeSieve is unlocked.")
             case .success(.unverified):
                 onNotice?("The purchase couldn't be verified. Please try Restore Purchases.")
             case .pending:
-                onNotice?("Your purchase is waiting for approval. shortFilter unlocks as soon as it's approved.")
+                onNotice?("Your purchase is waiting for approval. TubeSieve unlocks as soon as it's approved.")
             case .userCancelled:
                 break
             @unknown default:

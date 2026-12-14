@@ -1,9 +1,9 @@
-// shortFilter – content script for YouTube (www and m.youtube.com).
+// TubeSieve – content script for YouTube (www and m.youtube.com).
 // Runs at document_start; rules.js is loaded before this file and defines SFRules.
 (function () {
   "use strict";
-  if (window.__shortFilterLoaded) return;
-  window.__shortFilterLoaded = true;
+  if (window.__TubeSieveLoaded) return;
+  window.__TubeSieveLoaded = true;
 
   const R = window.SFRules;
   const api = typeof browser !== "undefined" ? browser : chrome;
@@ -274,12 +274,12 @@
   }
 
   const MESSAGES = {
-    "signed-out": ["Please sign in", "shortFilter works only when you're signed in to YouTube. Sign in to continue."],
-    "shorts": ["Shorts are hidden", "Turn off “Hide Shorts” in the shortFilter popup to watch Shorts."],
-    "deny-channel": ["Channel blocked", "This channel is on your shortFilter block list."],
-    "deny-keyword": ["Video blocked", "This video matches a keyword on your shortFilter block list."],
-    "not-allowed": ["Not on your allow list", "“Only show allowed channels” is on. Add this channel to the Allow list in the shortFilter popup to watch it."],
-    "age-restricted": ["Age-restricted video", "shortFilter blocks 18+ videos. Turn off “Restricted Mode” in the shortFilter popup to change this."]
+    "signed-out": ["Please sign in", "TubeSieve works only when you're signed in to YouTube. Sign in to continue."],
+    "shorts": ["Shorts are hidden", "Turn off “Hide Shorts” in the TubeSieve popup to watch Shorts."],
+    "deny-channel": ["Channel blocked", "This channel is on your TubeSieve block list."],
+    "deny-keyword": ["Video blocked", "This video matches a keyword on your TubeSieve block list."],
+    "not-allowed": ["Not on your allow list", "“Only show allowed channels” is on. Add this channel to the Allow list in the TubeSieve popup to watch it."],
+    "age-restricted": ["Age-restricted video", "TubeSieve blocks 18+ videos. Turn off “Restricted Mode” in the TubeSieve popup to change this."]
   };
 
   function setBlocked(reason) {
@@ -294,7 +294,7 @@
       (document.body || html).appendChild(ov);
     }
     ov.dataset.reason = reason;
-    const m = MESSAGES[reason] || ["Blocked", "Blocked by shortFilter."];
+    const m = MESSAGES[reason] || ["Blocked", "Blocked by TubeSieve."];
     ov.innerHTML = "";
     const card = document.createElement("div"); card.className = "sf-card";
     const h = document.createElement("h2"); h.textContent = m[0];
@@ -366,7 +366,7 @@
   function schedule() {
     if (scheduled) return;
     scheduled = true;
-    setTimeout(() => { scheduled = false; try { filterTiles(); } catch (e) { console.warn("shortFilter", e); } }, 50);
+    setTimeout(() => { scheduled = false; try { filterTiles(); } catch (e) { console.warn("TubeSieve", e); } }, 50);
   }
   const mo = new MutationObserver(schedule);
   function startObserver() { mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["href", "title"] }); }

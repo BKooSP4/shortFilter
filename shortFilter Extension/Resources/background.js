@@ -1,4 +1,4 @@
-// shortFilter – background: fill in default settings on install / update and drop settings that are no longer used.
+// TubeSieve – background: fill in default settings on install / update and drop settings that are no longer used.
 const api = typeof browser !== "undefined" ? browser : chrome;
 const DEFAULTS = {
   enabled: true, signInMode: "auto", blockSignedOut: true, hideShorts: true, restrictedMode: true,

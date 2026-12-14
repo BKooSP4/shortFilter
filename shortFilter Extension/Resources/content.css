@@ -1,9 +1,9 @@
-/* shortFilter – styles injected into YouTube at document_start */
+/* TubeSieve – styles injected into YouTube at document_start */
 
 /* Tiles the filter decided to hide */
 [data-sf-hide] { display: none !important; }
 
-/* ---- Filter on: a video tile stays hidden until shortFilter has checked it (no flicker) ----
+/* ---- Filter on: a video tile stays hidden until TubeSieve has checked it (no flicker) ----
    Only the outermost tile waits; tiles nested inside an approved tile follow it. */
 html.sf-on :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer,
   ytd-playlist-renderer, ytd-compact-playlist-renderer, ytd-radio-renderer, ytd-compact-radio-renderer,
