@@ -187,6 +187,15 @@
         if (m) { channelHandle = m[1]; break; }
       }
     }
+    if (!channelHandle && !channelName) {
+      // Last resort: the first channel link on the page that isn't inside a recommended video or a comment.
+      for (const a of document.querySelectorAll("a[href^='/@'], a[href^='/channel/']")) {
+        if (a.closest(TILE_SEL) || a.closest("ytm-comment-thread-renderer, ytd-comment-thread-renderer, ytm-comments-entry-point-header-renderer, #comments")) continue;
+        channelHandle = R.handleFromHref(a.getAttribute("href"));
+        channelName = (a.textContent || "").trim();
+        if (channelHandle) break;
+      }
+    }
     const params = new URLSearchParams(location.search);
     const id = params.get("v") || (page === "shorts" ? location.pathname.split("/")[2] : "");
     return {

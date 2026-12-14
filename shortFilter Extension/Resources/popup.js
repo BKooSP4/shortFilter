@@ -203,8 +203,18 @@
   function currentItem() { return { channelHandle: current.channelHandle, channelName: current.channelName }; }
   function renderCurrent() {
     const box = $("current");
-    if (!current || !(current.channelHandle || current.channelName)) { box.hidden = true; return; }
     box.hidden = false;
+    const known = !!(current && (current.channelHandle || current.channelName));
+    $("allow-current").disabled = $("deny-current").disabled = !known;
+    if (!known) {
+      $("current-label").textContent = "Channel";
+      $("current-name").textContent = "Open a video or channel on YouTube, then open shortFilter to allow or block it here.";
+      $("current-name").classList.add("muted");
+      $("deny-current").textContent = "Block channel";
+      $("allow-current").textContent = "Allow channel";
+      return;
+    }
+    $("current-name").classList.remove("muted");
     $("current-name").textContent = (current.channelName || "") + (current.channelHandle ? "  @" + current.channelHandle : "");
     const blocked = state.denyChannels.some(e => R.channelMatches(e, currentItem()));
     const allowed = state.allowChannels.some(e => R.channelMatches(e, currentItem()));

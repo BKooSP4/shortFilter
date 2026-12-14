@@ -53,3 +53,5 @@ textarea { width: 100%; margin-top: 8px; font: 12px ui-monospace, monospace; }
 .lock-err { color: var(--deny); min-height: 1.2em; margin: 8px 0 0; font-size: 13px; }
 [hidden] { display: none !important; }
 .opt.only { padding: 8px 0 2px; }
+.current-name.muted { font-weight: normal; font-size: 13px; color: var(--muted); }
+button:disabled { opacity: .4; }
