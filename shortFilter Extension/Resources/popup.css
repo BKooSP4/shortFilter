@@ -69,3 +69,13 @@ button:disabled { opacity: .4; }
 button.danger { color: var(--deny); }
 button.danger.armed { background: var(--deny); color: #fff; border-color: var(--deny); }
 .reset { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); }
+.modal { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(0,0,0,.45); }
+.modal-box { background: var(--bg); color: var(--fg); border-radius: 14px; padding: 16px; max-width: 300px; width: 100%;
+  box-shadow: 0 8px 30px rgba(0,0,0,.3); text-align: center; }
+.modal-icon { font-size: 28px; }
+.modal-box h2 { font-size: 16px; margin: 6px 0 8px; }
+.modal-box p { font-size: 13px; margin: 0 0 8px; color: var(--fg); }
+.modal-actions { display: flex; gap: 8px; margin-top: 12px; }
+.modal-actions button { flex: 1; padding: 8px; font-weight: 600; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }

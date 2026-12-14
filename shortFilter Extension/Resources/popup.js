@@ -154,8 +154,18 @@
       $("allow-err").textContent = "Add at least one channel first, or everything will be hidden.";
       return;
     }
-    save({ allowOnly: e.target.checked });
+    if (!e.target.checked) return save({ allowOnly: false });
+    // Turning it on hides everything else, recommendations included: ask first.
+    e.target.checked = false;
+    $("confirm-allow").hidden = false;
   });
+  function closeAllowConfirm(turnOn) {
+    $("confirm-allow").hidden = true;
+    if (turnOn) save({ allowOnly: true });
+  }
+  $("ca-ok").addEventListener("click", () => closeAllowConfirm(true));
+  $("ca-cancel").addEventListener("click", () => closeAllowConfirm(false));
+  $("confirm-allow").addEventListener("click", e => { if (e.target === e.currentTarget) closeAllowConfirm(false); });
   TOGGLES.forEach(k => $(k).addEventListener("change", e => save({ [k]: e.target.checked })));
   $("signInMode").addEventListener("change", e => save({ signInMode: e.target.value }));
 
