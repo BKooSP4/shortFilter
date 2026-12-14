@@ -95,6 +95,13 @@ const hidden = (w) => [...w.document.querySelectorAll('ytd-rich-item-renderer')]
   assert.equal(w.document.getElementById('sf-pill'), null);
   console.log('signed-out home: no filtering, redirected to /feed/you');
 
+  // Leftover sign-in cookie, but YouTube's page says LOGGED_IN:false -> treated as signed out
+  ({ w } = await page({ url: 'https://m.youtube.com/', cookie: 'SAPISID=stale', store,
+    body: '<script>ytcfg.set({"LOGGED_IN":false})</script>' + feed }));
+  assert.equal((await w.__msg({ type: 'sf-status' })).signedIn, false, 'ytcfg LOGGED_IN wins over cookie');
+  assert.equal(hidden(w).length, 0, 'signed out: no filtering');
+  console.log('stale cookie + LOGGED_IN:false: signed out');
+
   // Signed-out watch page is blocked
   ({ w } = await page({ url: 'https://www.youtube.com/watch?v=zz', store, body: '<video></video><ytd-watch-metadata><h1>T</h1></ytd-watch-metadata>' }));
   assert.equal(w.document.getElementById('sf-block'), null, 'signed-out watch page: redirected, no overlay');

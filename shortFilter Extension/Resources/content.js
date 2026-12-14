@@ -50,9 +50,23 @@
         "ytd-masthead ytd-button-renderer a[href*='accounts.google.com'], .topbar-menu-button-avatar-button a[href*='ServiceLogin']")) return false;
     return null;
   }
+  // YouTube's own verdict: every page carries ytcfg "LOGGED_IN":true|false in an inline script.
+  // Read once per page load (it only changes with a full reload after signing in or out).
+  let ytLoggedIn = null;
+  function ytcfgSignedIn() {
+    if (ytLoggedIn !== null) return ytLoggedIn;
+    for (const s of document.scripts) {
+      if (s.src) continue;
+      const m = (s.textContent || "").match(/"LOGGED_IN"\s*:\s*(true|false)/);
+      if (m) { ytLoggedIn = m[1] === "true"; break; }
+    }
+    return ytLoggedIn;
+  }
   function isSignedIn() {
     if (settings.signInMode === "in") return true;
     if (settings.signInMode === "out") return false;
+    const y = ytcfgSignedIn();
+    if (y !== null) return y;
     const d = domSignedIn();
     return d === null ? cookieSignedIn() : d;
   }
