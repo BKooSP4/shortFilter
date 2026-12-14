@@ -90,15 +90,14 @@ const hidden = (w) => [...w.document.querySelectorAll('ytd-rich-item-renderer')]
   ({ w } = await page({ url: 'https://www.youtube.com/', store,
     body: '<ytd-masthead><ytd-button-renderer><a href="https://accounts.google.com/ServiceLogin?x">Sign in</a></ytd-button-renderer></ytd-masthead>' + feed }));
   assert.ok(w.document.documentElement.classList.contains('sf-out'));
-  assert.equal(w.document.getElementById('sf-block').dataset.reason, 'signed-out', 'signed out: sign-in screen');
+  assert.equal(w.document.getElementById('sf-block'), null, 'signed out: no overlay (sent to You page instead)');
   assert.equal(hidden(w).length, 0, 'signed out: no filtering');
   assert.equal(w.document.getElementById('sf-pill'), null);
-  assert.equal([...w.document.querySelectorAll('#sf-block button')].map(b => b.textContent).join(','), 'Sign in');
-  console.log('signed-out home: sign-in screen only');
+  console.log('signed-out home: no filtering, redirected to /feed/you');
 
   // Signed-out watch page is blocked
   ({ w } = await page({ url: 'https://www.youtube.com/watch?v=zz', store, body: '<video></video><ytd-watch-metadata><h1>T</h1></ytd-watch-metadata>' }));
-  assert.equal(w.document.getElementById('sf-block').dataset.reason, 'signed-out');
+  assert.equal(w.document.getElementById('sf-block'), null, 'signed-out watch page: redirected, no overlay');
   // Signed-in watch page of denied channel is blocked, normal channel is not
   ({ w } = await page({ url: 'https://m.youtube.com/watch?v=zz', cookie: 'SAPISID=1', store: Object.assign({ denyChannels: ['@bad'] }, store),
     body: '<video></video><ytm-slim-owner-renderer><a href="/@bad">Bad</a></ytm-slim-owner-renderer>' }));

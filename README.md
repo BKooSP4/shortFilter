@@ -4,7 +4,7 @@
 
 | You are… | What YouTube shows |
 |---|---|
-| **Signed out** | Only a "Please sign in" screen, on every YouTube page. Nothing is filtered until you sign in. |
+| **Signed out** | Every YouTube page goes straight to the **You** page, where YouTube asks you to sign in. Nothing is filtered until you sign in. |
 | **Signed in** | Only videos from your **Allow** channels or keywords, channels you **subscribe** to, channels you've **watched** (learned automatically after 20 s on a video), and videos you've already started. Everything else is hidden. |
 | **Always** | The **Block** list wins over everything: those channels and keywords are hidden, and their video pages are blocked. Shorts are hidden by default (you can switch this off). **Restricted Mode** (about PG-13) is on by default: YouTube hides mature videos, and shortFilter blocks 18+ (age-restricted) videos. |
 

@@ -92,6 +92,10 @@
     };
   }
 
+  // Pages a signed-out user may stay on: "You" (sign-in prompt) and YouTube's own sign-in / sign-out pages.
+  const SIGNED_OUT_OK = /^\/(feed\/you|signin|logout)(\/|$)/;
+  let redirecting = false;
+
   // ---------- filtering pass ----------
   let lastSignedIn = null;
   function applyHtmlClasses(signedIn) {
@@ -107,11 +111,16 @@
     if (signedIn !== lastSignedIn) { lastSignedIn = signedIn; settingsVersion++; }
     applyHtmlClasses(signedIn);
     const page = currentPage();
-    // Signed out: no filtering at all, just a full-page "please sign in" screen on every YouTube page.
+    // Signed out: no filtering at all. Send every page to "You" (/feed/you), where YouTube offers its own Sign in.
     if (settings.enabled && !signedIn && settings.blockSignedOut) {
       stats = { shown: 0, hidden: 0 };
       const pill = document.getElementById("sf-pill"); if (pill) pill.remove();
-      setBlocked("signed-out");
+      setBlocked(null);
+      if (!SIGNED_OUT_OK.test(location.pathname) && !redirecting) {
+        redirecting = true;
+        pauseAll();
+        location.replace("/feed/you");
+      }
       return;
     }
     const ctx = { signedIn, page, learnedIdx, subsIdx };

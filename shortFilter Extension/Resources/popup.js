@@ -138,7 +138,7 @@
       const res = await api.tabs.sendMessage(tab.id, { type: "sf-status" });
       if (!res) return;
       const who = res.signedIn ? "<b>Signed in</b> — showing only allowed and related content."
-                               : "<b>Signed out</b> — " + (state.blockSignedOut ? "YouTube shows a sign-in screen." : "blocking is off.");
+                               : "<b>Signed out</b> — " + (state.blockSignedOut ? "YouTube opens the “You” page so you can sign in." : "blocking is off.");
       status.innerHTML = who + (res.stats ? " " + res.stats.hidden + " hidden, " + res.stats.shown + " shown on this page." : "");
       const v = res.video || res.channel;
       if (v) { current = { channelHandle: v.channelHandle, channelName: v.channelName }; $("current-label").textContent = res.video ? "Channel of this video" : "This channel"; }
