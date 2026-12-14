@@ -204,65 +204,77 @@
   });
 
   // ---------- current tab: status + one-tap block ----------
-  function currentItem() { return { channelHandle: current.channelHandle, channelName: current.channelName }; }
+  let checked = new Set();   // indexes into choices that are ticked
+  const itemOf = c => ({ channelHandle: c.channelHandle || "", channelName: c.channelName || "" });
+  const labelOf = c => c.channelHandle ? "@" + c.channelHandle : (c.channelName || "");
+  const onList = (key, c) => state[key].some(e => R.channelMatches(e, itemOf(c)));
   function chLabel(c) {
     const name = c.channelName || "", h = c.channelHandle ? "@" + c.channelHandle : "";
-    const base = name && h && R.norm(name) !== R.norm(c.channelHandle) ? name + "  " + h : (h || name);
-    const mark = state.denyChannels.some(e => R.channelMatches(e, c)) ? "  · blocked"
-               : state.allowChannels.some(e => R.channelMatches(e, c)) ? "  · allowed" : "";
-    return base + mark;
+    if (name && /^UC[\w-]{20,}$/.test(c.channelHandle || "")) return name;   // a raw channel ID tells you nothing
+    return name && h && R.norm(name) !== R.norm(c.channelHandle) ? name + "  " + h : (h || name);
   }
+  function selectedChannels() {
+    if (choices.length) return [...checked].sort((a, b) => a - b).map(i => choices[i]);
+    return current && (current.channelHandle || current.channelName) ? [current] : [];
+  }
+  // One row per channel: tick as many as you like, then Allow or Block them all at once.
   function renderPicker() {
-    const sel = $("pick");
-    sel.hidden = !choices.length;
-    if (!choices.length) return;
-    sel.innerHTML = "";
-    choices.forEach((c, i) => sel.append(new Option(chLabel(c), String(i))));
-    const idx = current ? choices.findIndex(c => same(c, current)) : -1;
-    sel.value = idx >= 0 ? String(idx) : "";
+    const box = $("pick");
+    box.hidden = !choices.length;
+    box.innerHTML = "";
+    choices.forEach((c, i) => {
+      const row = document.createElement("label");
+      row.className = "pickrow";
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = checked.has(i);
+      cb.addEventListener("change", () => {
+        if (cb.checked) checked.add(i); else checked.delete(i);
+        current = selectedChannels()[0] || null;
+        renderCurrent();
+        prefill();
+      });
+      const name = document.createElement("span");
+      name.className = "pickname"; name.textContent = chLabel(c);
+      row.append(cb, name);
+      const tag = onList("denyChannels", c) ? ["blocked", "deny"] : onList("allowChannels", c) ? ["allowed", "allow"] : null;
+      if (tag) { const t = document.createElement("span"); t.className = "picktag " + tag[1]; t.textContent = tag[0]; row.append(t); }
+      if (mainChannel && i === 0) row.classList.add("main");
+      box.append(row);
+    });
   }
-  $("pick").addEventListener("change", e => {
-    current = e.target.value === "" ? null : choices[+e.target.value];
-    renderCurrent();
-    prefill();
-  });
   function renderCurrent() {
     const box = $("current");
     box.hidden = false;
     renderPicker();
-    const known = !!(current && (current.channelHandle || current.channelName));
-    $("allow-current").disabled = $("deny-current").disabled = !known;
-    $("current-label").textContent = !known ? "Channel"
-      : mainChannel && same(current, mainChannel) ? (tabStatus && tabStatus.video ? "Channel of this video" : "This channel")
-      : choices.length && same(current, choices[0]) && choices[0].onScreen ? "Channel of the top video on screen"
-      : "Channel on this page";
-    $("current-name").hidden = known && choices.length > 0;
-    if (!known) {
-      $("current-name").hidden = false;
-      $("current-name").textContent = choices.length
-        ? "Pick a channel from the list to allow or block it."
-        : "Open a video or channel on YouTube, then open shortFilter to allow or block it here.";
+    const sel = selectedChannels();
+    const n = sel.length;
+    $("allow-current").disabled = $("deny-current").disabled = !n;
+    $("current-label").textContent = !choices.length && !n ? "Channel"
+      : mainChannel ? (tabStatus && tabStatus.video ? "Channel of this video, then others on this page" : "This channel, then others on this page")
+      : "Channels on screen, top first — tick any you want";
+    $("current-name").hidden = choices.length > 0;
+    if (!choices.length && !n) {
+      $("current-name").textContent = "Open a video or channel on YouTube, then open shortFilter to allow or block it here.";
       $("current-name").classList.add("muted");
-      $("deny-current").textContent = "Block channel";
-      $("allow-current").textContent = "Allow channel";
-      return;
     }
-    $("current-name").classList.remove("muted");
-    $("current-name").textContent = (current.channelName || "") + (current.channelHandle ? "  @" + current.channelHandle : "");
-    const blocked = state.denyChannels.some(e => R.channelMatches(e, currentItem()));
-    const allowed = state.allowChannels.some(e => R.channelMatches(e, currentItem()));
-    $("deny-current").textContent = blocked ? "Unblock channel" : "Block channel";
-    $("allow-current").textContent = allowed ? "Remove from Allow" : "Allow channel";
+    const what = n > 1 ? n + " channels" : "channel";
+    const allBlocked = n && sel.every(c => onList("denyChannels", c));
+    const allAllowed = n && sel.every(c => onList("allowChannels", c));
+    $("deny-current").textContent = allBlocked ? "Unblock " + what : "Block " + what;
+    $("allow-current").textContent = allAllowed ? "Remove " + what + " from Allow" : "Allow " + what;
   }
-  function toggleCurrent(key) {
-    const item = currentItem();
-    const rest = state[key].filter(e => !R.channelMatches(e, item));
-    if (rest.length !== state[key].length) return save({ [key]: rest });
+  // If every ticked channel is already on the list, take them off; otherwise put them all on (and off the other list).
+  function applyTo(key) {
+    const sel = selectedChannels();
+    if (!sel.length) return;
     const other = OTHER[key];
-    return save({ [key]: rest.concat(currentLabel()), [other]: state[other].filter(e => !R.channelMatches(e, item)) });
+    const matchesAny = e => sel.some(c => R.channelMatches(e, itemOf(c)));
+    if (sel.every(c => onList(key, c))) return save({ [key]: state[key].filter(e => !matchesAny(e)) });
+    const add = sel.filter(c => !onList(key, c)).map(labelOf);
+    return save({ [key]: state[key].concat(add), [other]: state[other].filter(e => !matchesAny(e)) });
   }
-  $("allow-current").addEventListener("click", () => toggleCurrent("allowChannels"));
-  $("deny-current").addEventListener("click", () => toggleCurrent("denyChannels"));
+  $("allow-current").addEventListener("click", () => applyTo("allowChannels"));
+  $("deny-current").addEventListener("click", () => applyTo("denyChannels"));
 
   function renderStatus() {
     const res = tabStatus;
@@ -322,6 +334,7 @@
       choices = (mainChannel ? [mainChannel] : []).concat((res.channels || []).filter(c => !mainChannel || !same(c, mainChannel)));
       // The video you're watching, or else the topmost video on screen, is picked for you.
       current = mainChannel || choices[0] || null;
+      checked = new Set(choices.length ? [0] : []);
       renderCurrent();
       prefill();
     }

@@ -52,7 +52,14 @@ textarea { width: 100%; margin-top: 8px; font: 12px ui-monospace, monospace; }
 #lock-form button { padding: 8px; font-weight: 600; background: var(--accent); color: #fff; border: 0; }
 .lock-err { color: var(--deny); min-height: 1.2em; margin: 8px 0 0; font-size: 13px; }
 [hidden] { display: none !important; }
-#pick { width: 100%; margin: 6px 0 2px; font: inherit; padding: 6px; border-radius: 8px; }
+.picklist { max-height: 220px; overflow-y: auto; margin: 6px 0 8px; border: 1px solid var(--line); border-radius: 8px; }
+.pickrow { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.pickrow:last-child { border-bottom: 0; }
+.pickrow input { width: 18px; height: 18px; flex: none; margin: 0; }
+.pickname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pickrow.main .pickname { font-weight: 600; }
+.picktag { font-size: 11px; padding: 1px 6px; border-radius: 9px; background: var(--chip); }
+.picktag.deny { color: var(--deny); } .picktag.allow { color: var(--allow); }
 .opt.only { padding: 8px 0 2px; }
 .current-name.muted { font-weight: normal; font-size: 13px; color: var(--muted); }
 button:disabled { opacity: .4; }
