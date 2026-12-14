@@ -1,29 +1,72 @@
-* {
-    -webkit-user-select: none;
-    -webkit-user-drag: none;
-    cursor: default;
-}
-
+/* shortFilter app: welcome & setup screen. Matches the extension popup. */
 :root {
     color-scheme: light dark;
-
-    --spacing: 20px;
+    --page: #f2f2f7; --card: #ffffff; --fg: #111114; --muted: #6e6e76;
+    --line: rgba(60, 60, 67, .14); --accent: #0a66e8;
+    --brand-a: #ff5a4e; --brand-b: #d4145a; --brand-t: rgba(229, 40, 80, .12);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 4px 16px rgba(0, 0, 0, .05);
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page: #000000; --card: #1c1c1e; --fg: #f5f5f7; --muted: #9a9aa2;
+        --line: rgba(84, 84, 88, .55); --accent: #3b8bff; --brand-t: rgba(255, 90, 100, .18);
+        --shadow: none;
+    }
 }
 
-html {
-    height: 100%;
-}
-
+* { box-sizing: border-box; -webkit-user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; cursor: default; }
+html { background: var(--page); }
 body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-
-    gap: var(--spacing);
-    margin: 0 calc(var(--spacing) * 2);
-    height: 100%;
-
-    font: -apple-system-short-body;
-    text-align: center;
+    margin: 0; background: var(--page); color: var(--fg);
+    font: 16px/1.4 -apple-system, "SF Pro Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
+main { max-width: 480px; margin: 0 auto; padding: 28px 20px 36px; }
+
+.hero { text-align: center; padding: 16px 0 8px; }
+.logo { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto 16px;
+        box-shadow: 0 10px 28px rgba(212, 20, 90, .28); }
+h1 { font-size: 32px; font-weight: 800; letter-spacing: -.03em; margin: 0; }
+.tagline { color: var(--muted); font-size: 17px; margin: 6px 0 0; }
+
+h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 30px 16px 8px; }
+
+.steps, .features {
+    list-style: none; margin: 0; padding: 0; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden;
+}
+.steps li, .features li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; position: relative; }
+.steps li + li::before, .features li + li::before {
+    content: ""; position: absolute; left: 58px; right: 0; top: 0; border-top: 1px solid var(--line);
+}
+.steps b, .features b { display: block; font-weight: 600; font-size: 16px; }
+.steps small, .features small { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+.steps i { font-style: normal; font-weight: 600; color: var(--fg); }
+
+.num {
+    flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px;
+    font-weight: 700; font-size: 15px; color: #fff; background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+}
+.ico {
+    flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; margin-top: 1px;
+    color: var(--brand-b); background: var(--brand-t);
+}
+@media (prefers-color-scheme: dark) { .ico { color: #ff6b7d; } }
+
+button.primary {
+    display: block; width: 100%; margin: 14px 0 0; padding: 15px; border: 0; border-radius: 14px; cursor: pointer;
+    font: inherit; font-size: 17px; font-weight: 600; color: #fff; background: var(--accent);
+    transition: transform .08s, opacity .15s;
+}
+button.primary:active { transform: scale(.98); opacity: .9; }
+
+.privacy { text-align: center; color: var(--muted); font-size: 13px; margin: 28px 12px 0; }
+
+/* iOS turns "youtube.com" into a link on its own; keep it as plain text. */
+a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; pointer-events: none; }
+
+/* Keep scrolled text from running under the clock. */
+body::before {
+    content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); z-index: 5;
+    background: rgba(242, 242, 247, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+@media (prefers-color-scheme: dark) { body::before { background: rgba(0, 0, 0, .78); } }

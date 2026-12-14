@@ -16,7 +16,11 @@ class ViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHan
         super.viewDidLoad()
 
         self.webView.navigationDelegate = self
-        self.webView.scrollView.isScrollEnabled = false
+        self.webView.scrollView.isScrollEnabled = true
+        self.webView.scrollView.contentInsetAdjustmentBehavior = .never   // the page handles safe areas itself
+        self.webView.isOpaque = false
+        self.webView.backgroundColor = .systemGroupedBackground
+        self.webView.scrollView.backgroundColor = .systemGroupedBackground
 
         self.webView.configuration.userContentController.add(self, name: "controller")
 
@@ -28,7 +32,10 @@ class ViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHan
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        // Override point for customization.
+        guard let action = message.body as? String else { return }
+        if action == "open-youtube", let url = URL(string: "https://m.youtube.com/") {
+            UIApplication.shared.open(url)   // opens in Safari, where the extension runs
+        }
     }
 
 }

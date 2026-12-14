@@ -40,7 +40,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		638EF77C30CF2ACA00FCD3E4 /* Exceptions for "shortFilter" folder in "shortFilter" target */ = {
+		638EF77C30CF2ACA00FCD3E4 /* Exceptions for "shortFilter App" folder in "shortFilter" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -57,10 +57,10 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		638EF74730CF2AC800FCD3E4 /* shortFilter */ = {
+		638EF74730CF2AC800FCD3E4 /* shortFilter App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				638EF77C30CF2ACA00FCD3E4 /* Exceptions for "shortFilter" folder in "shortFilter" target */,
+				638EF77C30CF2ACA00FCD3E4 /* Exceptions for "shortFilter App" folder in "shortFilter" target */,
 			);
 			path = "shortFilter App";
 			sourceTree = "<group>";
@@ -100,7 +100,7 @@
 		638EF73C30CF2AC800FCD3E4 = {
 			isa = PBXGroup;
 			children = (
-				638EF74730CF2AC800FCD3E4 /* shortFilter */,
+				638EF74730CF2AC800FCD3E4 /* shortFilter App */,
 				638EF76630CF2ACA00FCD3E4 /* shortFilter Extension */,
 				638EF74630CF2AC800FCD3E4 /* Products */,
 			);
@@ -133,7 +133,7 @@
 				638EF76530CF2ACA00FCD3E4 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				638EF74730CF2AC800FCD3E4 /* shortFilter */,
+				638EF74730CF2AC800FCD3E4 /* shortFilter App */,
 			);
 			name = shortFilter;
 			packageProductDependencies = (
