@@ -217,7 +217,6 @@
     sel.hidden = !choices.length;
     if (!choices.length) return;
     sel.innerHTML = "";
-    if (!mainChannel) sel.append(new Option("Choose a channel on this page…", ""));
     choices.forEach((c, i) => sel.append(new Option(chLabel(c), String(i))));
     const idx = current ? choices.findIndex(c => same(c, current)) : -1;
     sel.value = idx >= 0 ? String(idx) : "";
@@ -235,6 +234,7 @@
     $("allow-current").disabled = $("deny-current").disabled = !known;
     $("current-label").textContent = !known ? "Channel"
       : mainChannel && same(current, mainChannel) ? (tabStatus && tabStatus.video ? "Channel of this video" : "This channel")
+      : choices.length && same(current, choices[0]) && choices[0].onScreen ? "Channel of the top video on screen"
       : "Channel on this page";
     $("current-name").hidden = known && choices.length > 0;
     if (!known) {
@@ -320,7 +320,8 @@
       const v = res.video || res.channel;
       mainChannel = v && (v.channelHandle || v.channelName) ? { channelHandle: v.channelHandle, channelName: v.channelName } : null;
       choices = (mainChannel ? [mainChannel] : []).concat((res.channels || []).filter(c => !mainChannel || !same(c, mainChannel)));
-      current = mainChannel;
+      // The video you're watching, or else the topmost video on screen, is picked for you.
+      current = mainChannel || choices[0] || null;
       renderCurrent();
       prefill();
     }

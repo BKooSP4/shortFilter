@@ -102,18 +102,31 @@
     };
   }
 
-  // Channels of the videos on this page (shown or hidden), for the popup's channel picker.
+  // Channels for the popup's picker: videos on screen first, top to bottom, then the nearest ones off screen.
+  const PICK_MAX = 10;
   function pageChannels() {
-    const seen = new Set(), out = [];
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    const rows = [];
     for (const el of document.querySelectorAll(TILE_SEL)) {
       if (el.parentElement && el.parentElement.closest(TILE_SEL)) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.height) continue;                       // hidden (blocked) or not laid out
       const it = el.__sfItem || readTile(el);
       if (!it.channelHandle && !it.channelName) continue;
+      const onScreen = r.bottom > 0 && r.top < vh;
+      // Distance from the visible area: 0 when on screen, else how far above / below it is.
+      const dist = onScreen ? 0 : (r.top >= vh ? r.top - vh : -r.bottom);
+      rows.push({ it, onScreen, top: r.top, dist });
+    }
+    rows.sort((a, b) => (a.dist - b.dist) || (a.top - b.top));
+    const seen = new Set(), out = [];
+    for (const row of rows) {
+      const it = row.it;
       const key = it.channelHandle ? "@" + R.norm(it.channelHandle) : R.norm(it.channelName);
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push({ channelHandle: it.channelHandle, channelName: it.channelName });
-      if (out.length >= 60) break;
+      out.push({ channelHandle: it.channelHandle, channelName: it.channelName, onScreen: row.onScreen });
+      if (out.length >= PICK_MAX) break;
     }
     return out;
   }
