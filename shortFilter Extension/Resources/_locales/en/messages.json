@@ -1,0 +1,10 @@
+{
+    "extension_name": {
+        "message": "shortFilter",
+        "description": "The display name for the extension."
+    },
+    "extension_description": {
+        "message": "Hides YouTube recommendations when you're signed out, and shows only the channels and topics you allow (plus your subscriptions and watch history) when you're signed in.",
+        "description": "Description of what the extension does."
+    }
+}

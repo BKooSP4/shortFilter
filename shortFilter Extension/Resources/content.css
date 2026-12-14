@@ -1,0 +1,76 @@
+/* shortFilter – styles injected into YouTube at document_start */
+
+/* Tiles the filter decided to hide */
+[data-sf-hide] { display: none !important; }
+
+/* ---- Filter on: a video tile stays hidden until shortFilter has checked it (no flicker) ----
+   Only the outermost tile waits; tiles nested inside an approved tile follow it. */
+html.sf-on :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer,
+  ytd-playlist-renderer, ytd-compact-playlist-renderer, ytd-radio-renderer, ytd-compact-radio-renderer,
+  ytd-reel-item-renderer, ytd-playlist-video-renderer, ytd-movie-renderer, yt-lockup-view-model,
+  ytm-rich-item-renderer, ytm-video-with-context-renderer, ytm-compact-video-renderer, ytm-video-card-renderer,
+  ytm-playlist-renderer, ytm-compact-playlist-renderer, ytm-radio-renderer, ytm-reel-item-renderer,
+  ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, ytm-playlist-video-renderer, ytm-media-item)
+  :not([data-sf-ok]):not([data-sf-ok] *) {
+  display: none !important;
+}
+
+/* ---- Signed out + "block everything": hide every recommendation surface before it can flash ---- */
+html.sf-out :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer,
+  ytd-playlist-renderer, ytd-compact-playlist-renderer, ytd-radio-renderer, ytd-compact-radio-renderer,
+  ytd-reel-item-renderer, ytd-rich-shelf-renderer, ytd-reel-shelf-renderer, ytd-rich-section-renderer,
+  ytd-shelf-renderer, ytd-horizontal-card-list-renderer, ytd-movie-renderer, yt-lockup-view-model,
+  ytm-rich-item-renderer, ytm-video-with-context-renderer, ytm-compact-video-renderer, ytm-video-card-renderer,
+  ytm-playlist-renderer, ytm-compact-playlist-renderer, ytm-radio-renderer, ytm-reel-item-renderer,
+  ytm-reel-shelf-renderer, ytm-rich-section-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2,
+  ytm-media-item, ytm-shelf-renderer, ytm-horizontal-card-list-renderer),
+html.sf-out ytd-watch-flexy #secondary,
+html.sf-out ytd-watch-flexy #related,
+html.sf-out ytd-feed-filter-chip-bar-renderer,
+html.sf-out ytd-guide-renderer #sections > :not(:first-child),
+html.sf-out ytm-chip-cloud-renderer,
+html.sf-out ytm-single-column-watch-next-results-renderer ytm-item-section-renderer[section-identifier="related-items"],
+html.sf-out ytm-single-column-watch-next-results-renderer > :not(:first-child) {
+  display: none !important;
+}
+
+/* ---- Filter on: player end screens / in-video cards are recommendations too ---- */
+html.sf-on :is(.ytp-endscreen-content, .ytp-ce-element, .ytp-autonav-endscreen-upnext-container,
+  .ytp-suggestion-set, .ytp-videowall-still, .ytp-fullscreen-grid, .ytp-fullscreen-grid-stills-container) {
+  display: none !important;
+}
+
+/* ---- Hide Shorts entry points ---- */
+html.sf-noshorts :is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts], ytm-reel-shelf-renderer,
+  ytd-reel-item-renderer, ytm-reel-item-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2,
+  grid-shelf-view-model),
+html.sf-noshorts ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.sf-noshorts ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html.sf-noshorts ytm-pivot-bar-item-renderer:has(.pivot-shorts),
+html.sf-noshorts yt-chip-cloud-chip-renderer:has(yt-formatted-string[title="Shorts"]) {
+  display: none !important;
+}
+
+/* ---- Overlay that blocks the player ---- */
+#sf-block {
+  position: fixed; inset: 0; z-index: 2147483646;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(15, 15, 15, 0.97); color: #f1f1f1;
+  font: 16px/1.45 -apple-system, system-ui, sans-serif; text-align: center; padding: 24px;
+}
+#sf-block .sf-card { max-width: 420px; }
+#sf-block h2 { font-size: 22px; margin: 0 0 8px; }
+#sf-block p { margin: 0 0 18px; color: #bbb; }
+#sf-block button {
+  font: inherit; border: 0; border-radius: 18px; padding: 8px 18px; margin: 4px;
+  background: #3ea6ff; color: #0f0f0f; cursor: pointer;
+}
+#sf-block button.sf-secondary { background: #3a3a3a; color: #f1f1f1; }
+
+/* ---- Small status pill ---- */
+#sf-pill {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2147483645;
+  background: rgba(30, 30, 30, 0.92); color: #f1f1f1; border-radius: 16px; padding: 6px 14px;
+  font: 13px/1.3 -apple-system, system-ui, sans-serif; pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
