@@ -46,6 +46,7 @@
         <h2 id="help">Troubleshooting</h2>
         <div class="faq">
             <details><summary>TubeSieve isn't in Safari's menu<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><p>Open Settings › Apps › Safari › Extensions › TubeSieve and switch it on. Then reopen Safari.</p></details>
+            <details><summary>Shorts show up in the YouTube app<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><p>TubeSieve works only in Safari: the YouTube app can't use Safari extensions, so nothing is filtered there. Delete the YouTube app, then go to <i>Settings › Screen Time › Content &amp; Privacy Restrictions › App Installations &amp; Purchases</i> and set <i>Installing Apps</i> to <i>Don't Allow</i> so it can't come back. Protect it with a Screen Time passcode.</p></details>
             <details><summary>Shorts or blocked channels still show<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><p>In the same Settings screen, set <i>youtube.com</i> to <i>Allow</i>. Then reload the YouTube page. The status line at the top of the TubeSieve popup tells you if something is wrong.</p></details>
             <details><summary>The popup says it can't read the page<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><p>Tap <i>Allow on YouTube</i> or <i>Reload page</i> in the popup. If it keeps happening, check the extension's <i>youtube.com</i> setting above.</p></details>
             <details><summary>YouTube keeps opening the You page<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><p>TubeSieve works only when you're signed in to YouTube. Sign in on the You page, or turn off this rule in the popup's settings.</p></details>
@@ -112,7 +113,7 @@
                     <li>Open <i>Safari</i> and go to <i>youtube.com</i>. The button at the bottom of this guide does it for you.</li>
                     <li>Tap the <i>page menu</i> button on the left of the address bar.</li>
                 </ol>
-                <p class="tip">Use Safari, not the YouTube app: TubeSieve only works in Safari.</p>
+                <p class="tip">Use Safari, not the YouTube app: the app can't run TubeSieve, so nothing is filtered there. The last steps show how to block it.</p>
             </section>
             <section class="slide">
                 <img class="shot" src="../guide-menu.jpg" width="640" height="737" alt="Safari page menu with TubeSieve circled">
@@ -164,6 +165,26 @@
                 <p class="tip">Great for young kids: allow a few favourite channels, switch it on, and everything else stays hidden.</p>
             </section>
             <section class="slide">
+                <img class="shot" src="../guide-restrict.jpg" width="640" height="502" alt="Content and Privacy Restrictions switched on, with App Installations and Purchases circled">
+                <span class="step">Optional · For parents</span>
+                <h3>Keep the YouTube app away</h3>
+                <ol class="how">
+                    <li>Delete the YouTube app: press and hold its icon, then <i>Remove App › Delete App</i>.</li>
+                    <li>Open <i>Settings › Screen Time › Content &amp; Privacy Restrictions</i>, turn it on and tap <i>App Installations &amp; Purchases</i>.</li>
+                </ol>
+                <p class="tip">Why? The YouTube app can't use Safari extensions, so Shorts and blocked channels all show up there.</p>
+            </section>
+            <section class="slide">
+                <img class="shot" src="../guide-installs.jpg" width="640" height="595" alt="Installing Apps set to Don't Allow">
+                <span class="step">Optional · For parents</span>
+                <h3>Stop new app installs</h3>
+                <ol class="how">
+                    <li>Tap <i>Installing Apps</i> and choose <i>Don't Allow</i>. Now the YouTube app can't be put back.</li>
+                    <li>Back in <i>Screen Time</i>, tap <i>Lock Screen Time Settings</i> and set a passcode only you know.</li>
+                </ol>
+                <p class="tip">This blocks every new app. To install one yourself, switch it back to <i>Allow</i> for a moment.</p>
+            </section>
+            <section class="slide">
                 <img class="shot" src="../guide-home.jpg" width="640" height="1154" alt="YouTube home page with only Home and You in the tab bar">
                 <h3>You're all set</h3>
                 <p>Shorts are gone: the Shorts tab has disappeared from YouTube's bottom bar, and Shorts are hidden in the feed too.</p>
@@ -171,7 +192,7 @@
             </section>
         </div>
         <div class="guide-foot">
-            <div id="guide-dots" class="pager" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+            <div id="guide-dots" class="pager" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
             <button id="guide-next" class="primary">Next</button>
             <button id="guide-done" class="link ghost">Done</button>
         </div>
