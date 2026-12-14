@@ -95,3 +95,22 @@ button.buy:disabled, button.link:disabled { opacity: .5; }
 button.link { border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--accent); padding: 8px; cursor: pointer; }
 .notice { margin: 8px 0 0; font-size: 14px; color: var(--fg); background: var(--page); border-radius: 10px; padding: 10px 12px; }
 [hidden] { display: none !important; }
+
+/* ---------- troubleshooting & help ---------- */
+h2[id] { scroll-margin-top: calc(env(safe-area-inset-top) + 12px); }
+.faq { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+.faq details + details { border-top: 1px solid var(--line); }
+.faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+               padding: 14px 16px; font-weight: 600; font-size: 16px; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq p { margin: -4px 16px 14px; color: var(--muted); font-size: 14px; }
+.faq i, .faq p i { font-style: normal; font-weight: 600; color: var(--fg); }
+.chev { flex: none; color: var(--muted); opacity: .6; transition: transform .2s; }
+.faq details[open] .chev { transform: rotate(90deg); }
+.faq details.flash summary { animation: flash 1.2s; }
+@keyframes flash { from { background: var(--brand-t); } }
+
+.links li { padding: 0; }
+button.row { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 16px; cursor: pointer; }
+button.row > div { flex: 1; }
+button.row:active { background: var(--line); }

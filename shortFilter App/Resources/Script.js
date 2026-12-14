@@ -1,4 +1,4 @@
-// Talks to ViewController: "open-youtube", "buy", "restore". ViewController calls window.sfApp.*.
+// Talks to ViewController: "open-youtube", "buy", "restore", "feedback", "review", "share". ViewController calls window.sfApp.*.
 function send(action, fallback) {
     try { webkit.messageHandlers.controller.postMessage(action); }
     catch (e) { if (fallback) fallback(); }
@@ -7,6 +7,10 @@ document.getElementById("open-youtube").addEventListener("click", () =>
     send("open-youtube", () => { location.href = "https://m.youtube.com/"; }));
 document.getElementById("buy").addEventListener("click", () => send("buy"));
 document.getElementById("restore").addEventListener("click", () => send("restore"));
+for (const id of ["feedback", "review", "share"]) {
+    document.getElementById(id).addEventListener("click", () =>
+        send(id, id === "feedback" ? () => { location.href = "mailto:kumatech@icloud.com"; } : null));
+}
 
 const $ = id => document.getElementById(id);
 let noticeTimer = 0;
@@ -33,6 +37,16 @@ window.sfApp = {
         $("restore").hidden = !!s.unlocked;
         $("buy").disabled = $("restore").disabled = !!s.busy;
         $("buy").textContent = s.busy ? "Please wait…" : ("Unlock forever" + (s.price ? " · " + s.price : ""));
+    },
+    // Home Screen quick actions: "setup" or "help".
+    scrollTo(id) {
+        const el = $(id);
+        if (!el) return;
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (id === "help") {
+            const first = el.nextElementSibling && el.nextElementSibling.querySelector("details");
+            if (first) { first.classList.remove("flash"); void first.offsetWidth; first.classList.add("flash"); }
+        }
     },
     notice(text) {
         const n = $("notice");

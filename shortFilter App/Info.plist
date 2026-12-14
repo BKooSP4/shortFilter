@@ -13,6 +13,43 @@
 			</array>
 		</dict>
 	</array>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).setup</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Setup Guide</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>list.number</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).help</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Troubleshooting</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>wrench.and.screwdriver</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).feedback</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Ideas &amp; Bugs</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>kumatech@icloud.com</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>envelope</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).review</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Leave a Review</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>star</string>
+		</dict>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
