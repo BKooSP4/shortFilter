@@ -1,0 +1,38 @@
+{
+  "identifier" : "9C1F2A6E",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : true,
+      "internalID" : "6747000001",
+      "localizations" : [
+        {
+          "description" : "Unlock shortFilter for good. One-time purchase, no subscription.",
+          "displayName" : "Unlock shortFilter",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "KUMA.shortFilter.unlock",
+      "referenceName" : "Unlock shortFilter",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

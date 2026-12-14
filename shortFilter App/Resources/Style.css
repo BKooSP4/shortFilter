@@ -70,3 +70,25 @@ body::before {
     background: rgba(242, 242, 247, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 @media (prefers-color-scheme: dark) { body::before { background: rgba(0, 0, 0, .78); } }
+
+/* ---------- purchase ---------- */
+.plan { margin-top: 24px; padding: 18px; border-radius: 18px; text-align: center; background: var(--card); box-shadow: var(--shadow); }
+.plan-head b { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-top: 8px; }
+.plan-head small { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+.badge {
+    display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    padding: 4px 10px; border-radius: 99px; color: var(--brand-b); background: var(--brand-t);
+}
+.plan.owned .badge { color: #1f9d55; background: rgba(31, 157, 85, .14); }
+.plan.ended .badge { color: #c77700; background: rgba(199, 119, 0, .15); }
+button.buy {
+    display: block; width: 100%; margin: 16px 0 6px; padding: 15px; border: 0; border-radius: 14px; cursor: pointer;
+    font: inherit; font-size: 17px; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, var(--brand-a), var(--brand-b)); box-shadow: 0 8px 20px rgba(212, 20, 90, .25);
+    transition: transform .08s, opacity .15s;
+}
+button.buy:active { transform: scale(.98); }
+button.buy:disabled, button.link:disabled { opacity: .5; }
+button.link { border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--accent); padding: 8px; cursor: pointer; }
+.notice { margin: 8px 0 0; font-size: 14px; color: var(--fg); background: var(--page); border-radius: 10px; padding: 10px 12px; }
+[hidden] { display: none !important; }

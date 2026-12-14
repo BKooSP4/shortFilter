@@ -125,6 +125,19 @@
     return !!m && (parseInt(m[1], 16) & RESTRICTED_BIT) !== 0;
   }
 
+  // Free trial / one-time purchase. `lic` is what the app reports through the native handler:
+  // {unlocked, trialStart (ms), trialDays, checked}. No answer yet means "don't block anyone".
+  const TRIAL_DAYS = 7, DAY = 86400000;
+  function licenseState(lic, now) {
+    if (!lic || typeof lic !== "object") return { active: true, state: "unknown", daysLeft: 0 };
+    if (lic.unlocked) return { active: true, state: "unlocked", daysLeft: 0 };
+    const start = +lic.trialStart || 0;
+    if (!start) return { active: true, state: "unknown", daysLeft: 0 };
+    const end = start + (+lic.trialDays || TRIAL_DAYS) * DAY;
+    const daysLeft = Math.max(0, Math.ceil((end - now) / DAY));
+    return now < end ? { active: true, state: "trial", daysLeft } : { active: false, state: "expired", daysLeft: 0 };
+  }
+
   function withDefaults(stored) {
     const out = {};
     Object.keys(DEFAULTS).forEach(k => {
@@ -137,7 +150,7 @@
   }
 
   const api = { DEFAULTS, OBSOLETE_KEYS, norm, normHandle, channelMatches, keywordMatches,
-                decide, decidePlayer, pageKind, handleFromHref, prefWithRestricted, prefHasRestricted, withDefaults };
+                decide, decidePlayer, licenseState, pageKind, handleFromHref, prefWithRestricted, prefHasRestricted, withDefaults };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.SFRules = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

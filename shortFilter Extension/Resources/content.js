@@ -343,12 +343,15 @@
   // ---------- settings ----------
   function useSettings(stored) {
     settings = R.withDefaults(stored);
+    // Free trial over and not bought: behave as if filtering were switched off.
+    if (!R.licenseState(stored && stored.license, Date.now()).active) settings.enabled = false;
     syncRestrictedMode();
     settingsVersion++;
     loaded = true;
     schedule();
   }
   api.storage.local.get(null).then(useSettings, () => useSettings({}));
+  try { api.runtime.sendMessage({ type: "sf-license" }).catch(() => {}); } catch (e) {}
   api.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
     api.storage.local.get(null).then(useSettings);

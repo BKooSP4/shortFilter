@@ -18,8 +18,11 @@
   const same = (a, b) => (a.channelHandle && b.channelHandle) ? R.norm(a.channelHandle) === R.norm(b.channelHandle)
                                                               : R.norm(a.channelName) === R.norm(b.channelName);      // what we last put into the add boxes, so we never overwrite typing
 
+  let license = null;         // purchase / trial state from the app (see background.js)
   async function load() {
-    state = R.withDefaults(await api.storage.local.get(null));
+    const stored = await api.storage.local.get(null);
+    license = stored.license || null;
+    state = R.withDefaults(stored);
     if (unlocked) render();
   }
   function save(patch) {
@@ -56,6 +59,8 @@
     $("main").hidden = false;
     render();
     queryTab();
+    // Ask the app for the latest purchase state (e.g. just bought or restored).
+    try { api.runtime.sendMessage({ type: "sf-license", force: true }).then(l => { if (l) { license = l; render(); } }, () => {}); } catch (e) {}
   }
 
   $("lock-form").addEventListener("submit", async e => {
@@ -305,8 +310,39 @@
   $("allow-current").addEventListener("click", () => applyTo("allowChannels"));
   $("deny-current").addEventListener("click", () => applyTo("denyChannels"));
 
+  function renderLicense() {
+    const lic = R.licenseState(license, Date.now());
+    const box = $("license");
+    box.hidden = lic.state !== "trial" && lic.state !== "expired";
+    box.classList.toggle("ended", lic.state === "expired");
+    $("enabled").disabled = lic.state === "expired";
+    if (lic.state === "trial") {
+      $("license-title").textContent = "Free trial · " + lic.daysLeft + (lic.daysLeft === 1 ? " day left" : " days left");
+      $("license-msg").textContent = "Unlock shortFilter for good with a one-time purchase.";
+      $("license-btn").textContent = "Unlock";
+    } else if (lic.state === "expired") {
+      $("license-title").textContent = "Your free trial has ended";
+      $("license-msg").textContent = "Filtering is paused. Unlock shortFilter with a one-time purchase, or restore it if you already bought it.";
+      $("license-btn").textContent = "Open shortFilter app";
+    }
+    return lic;
+  }
+  // Purchases happen in the app; Safari asks before opening it.
+  $("license-btn").addEventListener("click", () => {
+    const url = "shortfilter://unlock";
+    if (activeTab) api.tabs.update(activeTab.id, { url }).catch(() => api.tabs.create({ url }));
+    else api.tabs.create({ url });
+    window.close();
+  });
+
   function renderStatus() {
+    const lic = renderLicense();
     const res = tabStatus;
+    if (lic.state === "expired") {
+      $("status").dataset.state = "warn";
+      $("status").innerHTML = "<b>Paused</b> — the free trial has ended, so YouTube isn't being filtered.";
+      return;
+    }
     if (!res) return;
     const who = res.signedIn ? (state.allowOnly ? "<b>Signed in</b> — showing only your Allow list."
                                                 : "<b>Signed in</b> — showing everything except Shorts and blocked channels.")
