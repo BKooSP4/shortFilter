@@ -114,3 +114,57 @@ h2[id] { scroll-margin-top: calc(env(safe-area-inset-top) + 12px); }
 button.row { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 16px; cursor: pointer; }
 button.row > div { flex: 1; }
 button.row:active { background: var(--line); }
+
+/* ---------- setup guide (welcome slides) ---------- */
+#show-guide .num { margin-top: 0; }
+.guide {
+    position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; background: var(--page);
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    animation: guide-in .25s ease-out;
+}
+.guide[hidden] { display: none; }
+@keyframes guide-in { from { opacity: 0; transform: translateY(16px); } }
+.skip { all: unset; position: absolute; top: calc(env(safe-area-inset-top) + 10px); right: 20px; z-index: 2;
+        padding: 6px 10px; color: var(--accent); font-size: 17px; cursor: pointer; }
+.track { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+         -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; flex-direction: column;
+         align-items: center; justify-content: center; text-align: center; padding: 48px 32px 12px; }
+.slide .art { height: 230px; display: grid; place-items: center; margin-bottom: 28px; width: 100%; }
+.slide .logo { width: 112px; height: 112px; border-radius: 26px; margin: 0; }
+.slide h3 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 8px; }
+.slide p { color: var(--muted); font-size: 16px; margin: 0; max-width: 330px; }
+.slide i { font-style: normal; font-weight: 600; color: var(--fg); }
+.step { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--brand-b); }
+@media (prefers-color-scheme: dark) { .step { color: #ff6b7d; } }
+
+.mock { width: 100%; max-width: 300px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow), 0 12px 30px rgba(0,0,0,.08);
+        overflow: hidden; text-align: left; }
+.mrow { display: flex; align-items: center; gap: 12px; padding: 13px 16px; font-size: 16px; font-weight: 500; position: relative; }
+.mrow + .mrow { border-top: 1px solid var(--line); }
+.mrow em { margin-left: auto; font-style: normal; color: var(--muted); }
+.mrow em.val { color: var(--accent); font-weight: 600; }
+.mrow.hl { background: var(--brand-t); }
+.mi { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; color: #fff; font-size: 15px; flex: none; }
+.mi.plain { background: none; }
+.mi.gray { background: #8e8e93; } .mi.blue { background: #0a84ff; } .mi.purple { background: #5e5ce6; }
+.sw { margin-left: auto; width: 46px; height: 28px; border-radius: 14px; background: #34c759; position: relative; }
+.sw::after { content: ""; position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff;
+             box-shadow: 0 2px 4px rgba(0,0,0,.2); }
+.bar { display: flex; align-items: center; gap: 10px; margin: 10px; padding: 8px 10px; border-radius: 22px; background: var(--page); }
+.bar .url { flex: 1; text-align: center; font-size: 15px; color: var(--fg); padding-right: 30px; }
+.pm { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--fg); }
+.pm.hl { background: var(--brand-t); color: var(--brand-b); box-shadow: 0 0 0 2px var(--brand-b); }
+.mock.pin { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 30px 16px; color: var(--brand-b); }
+.dots4 { display: flex; gap: 14px; }
+.dots4 b { width: 14px; height: 14px; border-radius: 50%; background: var(--fg); }
+
+.guide-foot { padding: 8px 24px 20px; max-width: 480px; width: 100%; margin: 0 auto; }
+.pager { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; }
+.pager b { width: 8px; height: 8px; border-radius: 4px; background: var(--line); transition: width .2s, background .2s; }
+.pager b.on { width: 22px; background: var(--brand-b); }
+.guide-foot .primary { margin: 0; }
+.guide-foot .link { display: block; margin: 10px auto 0; }
+body.guide-open { overflow: hidden; }
+.guide-foot .link.ghost { visibility: hidden; }

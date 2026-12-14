@@ -27,24 +27,9 @@
         </section>
 
         <h2 id="setup">Set up in Safari</h2>
-        <ol class="steps">
-            <li>
-                <span class="num">1</span>
-                <div><b>Open the Settings app</b><small>Go to Apps › Safari › Extensions.</small></div>
-            </li>
-            <li>
-                <span class="num">2</span>
-                <div><b>Turn on TubeSieve</b><small>Tap TubeSieve, switch it on, then set <i>youtube.com</i> to <i>Allow</i>.</small></div>
-            </li>
-            <li>
-                <span class="num">3</span>
-                <div><b>Open YouTube in Safari</b><small>Tap the page menu next to the address bar, then tap <i>TubeSieve</i>.</small></div>
-            </li>
-            <li>
-                <span class="num">4</span>
-                <div><b>Create your PIN</b><small>Only you can change the lists and settings. Keep it to yourself.</small></div>
-            </li>
-        </ol>
+        <ul class="features links">
+            <li><button id="show-guide" class="row"><span class="num">4</span><div><b>Setup guide</b><small>Four quick steps, about a minute.</small></div><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>
+        </ul>
 
         <button id="open-youtube" class="primary">Open YouTube in Safari</button>
 
@@ -80,5 +65,59 @@
 
         <p class="giving"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>In gratitude to the Americans who served in the <b>Korean War</b>, we donate <b>10% of our net proceeds</b> to support those veterans and their families.</p>
     </main>
+
+    <div id="guide" class="guide" role="dialog" aria-modal="true" aria-label="Setup guide" hidden>
+        <button id="guide-skip" class="skip">Skip</button>
+        <div id="guide-track" class="track">
+            <section class="slide">
+                <div class="art"><img class="logo" src="../Icon.png" width="112" height="112" alt=""></div>
+                <h3>Welcome to TubeSieve</h3>
+                <p>YouTube without Shorts, on your terms. Let's turn it on in Safari. It takes about a minute.</p>
+            </section>
+            <section class="slide">
+                <div class="art"><div class="mock">
+                    <div class="mrow"><span class="mi gray"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>Apps<em>›</em></div>
+                    <div class="mrow"><span class="mi blue"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#fff"/></svg></span>Safari<em>›</em></div>
+                    <div class="mrow hl"><span class="mi purple"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h3.5v2.2a1.8 1.8 0 103.6 0V4H19v5h-2.2a1.8 1.8 0 100 3.6H19V19H5v-6.5h2.2a1.8 1.8 0 100-3.6H5V4z"/></svg></span>Extensions<em>›</em></div>
+                </div></div>
+                <span class="step">Step 1 of 4</span>
+                <h3>Open the Settings app</h3>
+                <p>Go to <i>Apps › Safari › Extensions</i>.</p>
+            </section>
+            <section class="slide">
+                <div class="art"><div class="mock">
+                    <div class="mrow"><span class="mi plain"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5l8 3v6.2c0 5-3.4 8.9-8 10.8-4.6-1.9-8-5.8-8-10.8V5.5z" fill="url(#gs)"/><path d="M10 8.5v7l5.5-3.5z" fill="#fff"/><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a4e"/><stop offset="1" stop-color="#d4145a"/></linearGradient></defs></svg></span>TubeSieve<span class="sw on"></span></div>
+                    <div class="mrow hl">youtube.com<em class="val">Allow</em></div>
+                </div></div>
+                <span class="step">Step 2 of 4</span>
+                <h3>Turn on TubeSieve</h3>
+                <p>Tap <i>TubeSieve</i>, switch it on, then set <i>youtube.com</i> to <i>Allow</i>.</p>
+            </section>
+            <section class="slide">
+                <div class="art"><div class="mock">
+                    <div class="mrow">Manage Extensions</div>
+                    <div class="mrow hl"><span class="mi plain"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5l8 3v6.2c0 5-3.4 8.9-8 10.8-4.6-1.9-8-5.8-8-10.8V5.5z" fill="url(#gs)"/><path d="M10 8.5v7l5.5-3.5z" fill="#fff"/><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a4e"/><stop offset="1" stop-color="#d4145a"/></linearGradient></defs></svg></span>TubeSieve</div>
+                    <div class="bar"><span class="pm hl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg></span><span class="url">youtube.com</span></div>
+                </div></div>
+                <span class="step">Step 3 of 4</span>
+                <h3>Open YouTube in Safari</h3>
+                <p>Tap the page menu next to the address bar, then tap <i>TubeSieve</i>.</p>
+            </section>
+            <section class="slide">
+                <div class="art"><div class="mock pin">
+                    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+                    <div class="dots4"><b></b><b></b><b></b><b></b></div>
+                </div></div>
+                <span class="step">Step 4 of 4</span>
+                <h3>Create your PIN</h3>
+                <p>Only you can change the lists and settings. Keep it to yourself.</p>
+            </section>
+        </div>
+        <div class="guide-foot">
+            <div id="guide-dots" class="pager" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+            <button id="guide-next" class="primary">Next</button>
+            <button id="guide-done" class="link ghost">Done</button>
+        </div>
+    </div>
 </body>
 </html>

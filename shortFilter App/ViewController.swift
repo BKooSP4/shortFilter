@@ -60,7 +60,12 @@ class ViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHan
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         pageReady = true
         pushState()
-        if let action = pendingAction { pendingAction = nil; perform(action) }
+        if let action = pendingAction {
+            pendingAction = nil
+            perform(action)
+        } else if !UserDefaults.standard.bool(forKey: "seenSetupGuide") {
+            callPage("showGuide", true)   // first launch: welcome slides
+        }
         Task { await store.refresh() }
     }
 
@@ -75,6 +80,8 @@ class ViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHan
             Task { await store.buy() }
         case "restore":
             Task { await store.restore() }
+        case "guide-done":
+            UserDefaults.standard.set(true, forKey: "seenSetupGuide")
         case let name where QuickAction(rawValue: name) != nil:
             perform(QuickAction(rawValue: name)!)
         default:

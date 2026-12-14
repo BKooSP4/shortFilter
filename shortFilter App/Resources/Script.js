@@ -1,4 +1,4 @@
-// Talks to ViewController: "open-youtube", "buy", "restore", "feedback", "review", "share". ViewController calls window.sfApp.*.
+// Talks to ViewController: "open-youtube", "buy", "restore", "feedback", "review", "share", "guide-done". ViewController calls window.sfApp.*.
 function send(action, fallback) {
     try { webkit.messageHandlers.controller.postMessage(action); }
     catch (e) { if (fallback) fallback(); }
@@ -14,6 +14,48 @@ for (const id of ["feedback", "review", "share"]) {
 
 const $ = id => document.getElementById(id);
 let noticeTimer = 0;
+
+// ---- Setup guide: swipeable welcome slides ----
+const guide = {
+    el: $("guide"), track: $("guide-track"), dots: [...document.querySelectorAll("#guide-dots b")],
+    get count() { return this.dots.length; },
+    get index() { return Math.round(this.track.scrollLeft / Math.max(1, this.track.clientWidth)); },
+    open(fromStart) {
+        this.el.hidden = false;
+        document.body.classList.add("guide-open");
+        if (fromStart !== false) this.track.scrollLeft = 0;
+        this.update();
+    },
+    close() {
+        this.el.hidden = true;
+        document.body.classList.remove("guide-open");
+        send("guide-done");
+    },
+    go(i) { this.track.scrollTo({ left: i * this.track.clientWidth, behavior: "smooth" }); },
+    update() {
+        const i = this.index, last = i >= this.count - 1;
+        this.dots.forEach((d, n) => d.classList.toggle("on", n === i));
+        $("guide-next").textContent = i === 0 ? "Get Started" : last ? "Open YouTube in Safari" : "Next";
+        $("guide-done").classList.toggle("ghost", !last);
+        $("guide-skip").hidden = last;
+    }
+};
+guide.track.addEventListener("scroll", () => guide.update(), { passive: true });
+window.addEventListener("resize", () => guide.update());
+$("show-guide").addEventListener("click", () => guide.open());
+$("guide-skip").addEventListener("click", () => guide.close());
+$("guide-done").addEventListener("click", () => guide.close());
+$("guide-next").addEventListener("click", () => {
+    if (guide.index < guide.count - 1) return guide.go(guide.index + 1);
+    guide.close();
+    send("open-youtube", () => { location.href = "https://m.youtube.com/"; });
+});
+document.addEventListener("keydown", e => {
+    if (guide.el.hidden) return;
+    if (e.key === "ArrowRight") guide.go(Math.min(guide.count - 1, guide.index + 1));
+    if (e.key === "ArrowLeft") guide.go(Math.max(0, guide.index - 1));
+    if (e.key === "Escape") guide.close();
+});
 window.sfApp = {
     // {unlocked, busy, trialDays, daysLeft, price}
     setLicense(s) {
@@ -40,6 +82,8 @@ window.sfApp = {
     },
     // Home Screen quick actions: "setup" or "help".
     scrollTo(id) {
+        if (id === "setup") return guide.open();
+        if (!guide.el.hidden) guide.close();
         const el = $(id);
         if (!el) return;
         el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -48,6 +92,8 @@ window.sfApp = {
             if (first) { first.classList.remove("flash"); void first.offsetWidth; first.classList.add("flash"); }
         }
     },
+    // First launch: show the welcome slides.
+    showGuide() { guide.open(); },
     notice(text) {
         const n = $("notice");
         n.textContent = text; n.hidden = false;
