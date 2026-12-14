@@ -63,3 +63,9 @@ textarea { width: 100%; margin-top: 8px; font: 12px ui-monospace, monospace; }
 .opt.only { padding: 8px 0 2px; }
 .current-name.muted { font-weight: normal; font-size: 13px; color: var(--muted); }
 button:disabled { opacity: .4; }
+.pickhead { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+#pick-bulk { white-space: nowrap; }
+.row.end { justify-content: flex-end; margin-top: 8px; }
+button.danger { color: var(--deny); }
+button.danger.armed { background: var(--deny); color: #fff; border-color: var(--deny); }
+.reset { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); }

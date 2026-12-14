@@ -41,7 +41,10 @@
     </section>
 
     <section id="current" class="card">
-      <div class="small" id="current-label">This channel</div>
+      <div class="pickhead">
+        <div class="small" id="current-label">This channel</div>
+        <span id="pick-bulk" hidden><button class="link" id="pick-all">Select all</button><button class="link" id="pick-none">None</button></span>
+      </div>
       <div id="current-name" class="current-name"></div>
       <div id="pick" class="picklist" hidden role="group" aria-label="Channels on this page"></div>
       <div class="row">
@@ -65,6 +68,7 @@
       </form>
       <h3>Channels</h3><ul id="denyChannels" class="list"></ul>
       <h3>Keywords</h3><ul id="denyKeywords" class="list"></ul>
+      <div class="row end"><button class="danger" id="clear-deny">Clear all</button></div>
     </section>
 
     <section class="tab" id="tab-allow" hidden>
@@ -78,6 +82,7 @@
       </form>
       <h3>Channels</h3><ul id="allowChannels" class="list"></ul>
       <h3>Keywords</h3><ul id="allowKeywords" class="list"></ul>
+      <div class="row end"><button class="danger" id="clear-allow">Clear all</button></div>
     </section>
 
     <section class="tab" id="tab-settings" hidden>
@@ -97,6 +102,10 @@
         <button id="import">Import lists</button>
       </div>
       <textarea id="io" rows="5" hidden placeholder="Paste exported JSON here, then press Import again"></textarea>
+      <div class="reset">
+        <button class="danger" id="reset-all">Reset everything</button>
+        <p class="hint">Puts every setting back to its default and empties the Block and Allow lists. Your PIN stays.</p>
+      </div>
     </section>
   </div>
 </body>

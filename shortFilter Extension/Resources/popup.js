@@ -116,6 +116,8 @@
     TOGGLES.forEach(k => { $(k).checked = !!state[k]; });
     $("signInMode").value = state.signInMode;
     LISTS.forEach(renderList);
+    $("clear-deny").disabled = !(state.denyChannels.length + state.denyKeywords.length);
+    $("clear-allow").disabled = !(state.allowChannels.length + state.allowKeywords.length);
     $("allowOnly").checked = !!state.allowOnly;
     $("allow-hint").textContent = state.allowOnly
       ? "On: when signed in, only these channels and keywords show. Everything else is hidden, so you may miss other good channels."
@@ -185,6 +187,36 @@
   }));
 
   // Export / import the block list
+  // Destructive buttons need a second tap within 4 s (confirm() isn't reliable in the iOS popup).
+  function confirmTap(btn, ask, run) {
+    const label = btn.textContent;
+    let timer = 0;
+    btn.addEventListener("click", () => {
+      if (!btn.classList.contains("armed")) {
+        const q = typeof ask === "function" ? ask() : ask;
+        if (!q) return;
+        btn.classList.add("armed"); btn.textContent = q;
+        timer = setTimeout(() => { btn.classList.remove("armed"); btn.textContent = label; }, 4000);
+        return;
+      }
+      clearTimeout(timer); btn.classList.remove("armed"); btn.textContent = label;
+      run();
+    });
+  }
+  const count = keys => keys.reduce((n, k) => n + state[k].length, 0);
+  [["deny", "Block"], ["allow", "Allow"]].forEach(([k, name]) => {
+    const keys = [k + "Channels", k + "Keywords"];
+    confirmTap($("clear-" + k),
+      () => count(keys) ? "Tap again to clear " + count(keys) + " from " + name : "",
+      () => save(k === "allow" ? { allowChannels: [], allowKeywords: [], allowOnly: false } : { denyChannels: [], denyKeywords: [] }));
+  });
+  confirmTap($("reset-all"), "Tap again to reset everything", () => {
+    const d = R.withDefaults({});
+    const patch = {};
+    Object.keys(d).forEach(k => { if (k !== "pinSalt" && k !== "pinHash") patch[k] = d[k]; });
+    save(patch);
+  });
+
   $("export").addEventListener("click", () => {
     const io = $("io"); io.hidden = false;
     const out = {};
@@ -221,6 +253,9 @@
   function renderPicker() {
     const box = $("pick");
     box.hidden = !choices.length;
+    $("pick-bulk").hidden = choices.length < 2;
+    $("pick-all").disabled = checked.size === choices.length;
+    $("pick-none").disabled = checked.size === 0;
     box.innerHTML = "";
     choices.forEach((c, i) => {
       const row = document.createElement("label");
@@ -273,6 +308,14 @@
     const add = sel.filter(c => !onList(key, c)).map(labelOf);
     return save({ [key]: state[key].concat(add), [other]: state[other].filter(e => !matchesAny(e)) });
   }
+  function setChecked(all) {
+    checked = new Set(all ? choices.map((_, i) => i) : []);
+    current = selectedChannels()[0] || null;
+    renderCurrent();
+    prefill();
+  }
+  $("pick-all").addEventListener("click", () => setChecked(true));
+  $("pick-none").addEventListener("click", () => setChecked(false));
   $("allow-current").addEventListener("click", () => applyTo("allowChannels"));
   $("deny-current").addEventListener("click", () => applyTo("denyChannels"));
 
