@@ -102,6 +102,22 @@
     };
   }
 
+  // Channels of the videos on this page (shown or hidden), for the popup's channel picker.
+  function pageChannels() {
+    const seen = new Set(), out = [];
+    for (const el of document.querySelectorAll(TILE_SEL)) {
+      if (el.parentElement && el.parentElement.closest(TILE_SEL)) continue;
+      const it = el.__sfItem || readTile(el);
+      if (!it.channelHandle && !it.channelName) continue;
+      const key = it.channelHandle ? "@" + R.norm(it.channelHandle) : R.norm(it.channelName);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ channelHandle: it.channelHandle, channelName: it.channelName });
+      if (out.length >= 60) break;
+    }
+    return out;
+  }
+
   // Pages a signed-out user may stay on: "You" (sign-in prompt) and YouTube's own sign-in / sign-out pages.
   const SIGNED_OUT_OK = /^\/(feed\/you|signin|logout)(\/|$)/;
   let redirecting = false;
@@ -185,6 +201,23 @@
           "yt-video-metadata-view-model yt-video-subtitle-view-model span")) {
         const m = (s.textContent || "").trim().match(/^@([^\s@]+)$/);
         if (m) { channelHandle = m[1]; break; }
+      }
+    }
+    if (!channelHandle && !channelName) {
+      // YouTube's own video data in the page (first load only): "videoDetails":{"videoId":"…",…"author":"…"}
+      const id0 = new URLSearchParams(location.search).get("v");
+      if (id0) {
+        for (const sc of document.scripts) {
+          const t = sc.src ? "" : (sc.textContent || "");
+          const i = t.indexOf('"videoDetails":{"videoId":"' + id0 + '"');
+          if (i < 0) continue;
+          const part = t.slice(i, i + 6000);
+          const au = part.match(/"author":"((?:[^"\\]|\\.)*)"/);
+          if (au) { try { channelName = JSON.parse('"' + au[1] + '"'); } catch (e) { channelName = au[1]; } }
+          const ow = t.slice(i).match(/"ownerProfileUrl":"[^"]*\/(@[^"\/?]+)"/);
+          if (ow) channelHandle = R.handleFromHref("/" + ow[1]);
+          break;
+        }
       }
     }
     if (!channelHandle && !channelName) {
@@ -336,7 +369,8 @@
       video: (page === "watch" || page === "shorts") ? readCurrentVideo() : null,
       channel: page === "channel" ? { channelHandle: pageChannelHandle(), channelName: (document.querySelector(
         "ytd-c4-tabbed-header-renderer #channel-name #text, yt-page-header-view-model h1, .page-header-view-model-wiz__page-header-title, ytm-c4-tabbed-header-renderer h1") || {}).textContent || "" } : null,
-      stats
+      stats,
+      channels: pageChannels()
     });
   });
 })();

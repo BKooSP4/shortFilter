@@ -31,11 +31,19 @@
       </label>
     </header>
 
-    <section id="status" class="status">Open YouTube to see its status here.</section>
+    <section id="status" class="status">Checking this page…</section>
+    <section id="fix" class="card" hidden>
+      <div id="fix-msg" class="small"></div>
+      <div class="row">
+        <button id="grant" hidden>Allow on YouTube</button>
+        <button id="reload" hidden>Reload page</button>
+      </div>
+    </section>
 
     <section id="current" class="card">
       <div class="small" id="current-label">This channel</div>
       <div id="current-name" class="current-name"></div>
+      <select id="pick" hidden aria-label="Channels on this page"></select>
       <div class="row">
         <button id="allow-current" class="allow">Allow channel</button>
         <button id="deny-current" class="deny">Block channel</button>

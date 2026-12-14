@@ -52,6 +52,7 @@ textarea { width: 100%; margin-top: 8px; font: 12px ui-monospace, monospace; }
 #lock-form button { padding: 8px; font-weight: 600; background: var(--accent); color: #fff; border: 0; }
 .lock-err { color: var(--deny); min-height: 1.2em; margin: 8px 0 0; font-size: 13px; }
 [hidden] { display: none !important; }
+#pick { width: 100%; margin: 6px 0 2px; font: inherit; padding: 6px; border-radius: 8px; }
 .opt.only { padding: 8px 0 2px; }
 .current-name.muted { font-weight: normal; font-size: 13px; color: var(--muted); }
 button:disabled { opacity: .4; }

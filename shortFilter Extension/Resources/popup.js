@@ -13,7 +13,11 @@
   let lockMode = "unlock";   // "unlock" | "create"
   let current = null;        // channel of the open tab: {channelHandle, channelName}
   let lastPrefill = "";
-  let tabStatus = null;      // last status from the YouTube tab      // what we last put into the add boxes, so we never overwrite typing
+  let tabStatus = null;      // last status from the YouTube tab
+  let mainChannel = null;    // channel of the open video / channel page
+  let choices = [];          // channels to pick from: mainChannel first, then the page's other channels
+  const same = (a, b) => (a.channelHandle && b.channelHandle) ? R.norm(a.channelHandle) === R.norm(b.channelHandle)
+                                                              : R.norm(a.channelName) === R.norm(b.channelName);      // what we last put into the add boxes, so we never overwrite typing
 
   async function load() {
     state = R.withDefaults(await api.storage.local.get(null));
@@ -201,14 +205,43 @@
 
   // ---------- current tab: status + one-tap block ----------
   function currentItem() { return { channelHandle: current.channelHandle, channelName: current.channelName }; }
+  function chLabel(c) {
+    const name = c.channelName || "", h = c.channelHandle ? "@" + c.channelHandle : "";
+    const base = name && h && R.norm(name) !== R.norm(c.channelHandle) ? name + "  " + h : (h || name);
+    const mark = state.denyChannels.some(e => R.channelMatches(e, c)) ? "  · blocked"
+               : state.allowChannels.some(e => R.channelMatches(e, c)) ? "  · allowed" : "";
+    return base + mark;
+  }
+  function renderPicker() {
+    const sel = $("pick");
+    sel.hidden = !choices.length;
+    if (!choices.length) return;
+    sel.innerHTML = "";
+    if (!mainChannel) sel.append(new Option("Choose a channel on this page…", ""));
+    choices.forEach((c, i) => sel.append(new Option(chLabel(c), String(i))));
+    const idx = current ? choices.findIndex(c => same(c, current)) : -1;
+    sel.value = idx >= 0 ? String(idx) : "";
+  }
+  $("pick").addEventListener("change", e => {
+    current = e.target.value === "" ? null : choices[+e.target.value];
+    renderCurrent();
+    prefill();
+  });
   function renderCurrent() {
     const box = $("current");
     box.hidden = false;
+    renderPicker();
     const known = !!(current && (current.channelHandle || current.channelName));
     $("allow-current").disabled = $("deny-current").disabled = !known;
+    $("current-label").textContent = !known ? "Channel"
+      : mainChannel && same(current, mainChannel) ? (tabStatus && tabStatus.video ? "Channel of this video" : "This channel")
+      : "Channel on this page";
+    $("current-name").hidden = known && choices.length > 0;
     if (!known) {
-      $("current-label").textContent = "Channel";
-      $("current-name").textContent = "Open a video or channel on YouTube, then open shortFilter to allow or block it here.";
+      $("current-name").hidden = false;
+      $("current-name").textContent = choices.length
+        ? "Pick a channel from the list to allow or block it."
+        : "Open a video or channel on YouTube, then open shortFilter to allow or block it here.";
       $("current-name").classList.add("muted");
       $("deny-current").textContent = "Block channel";
       $("allow-current").textContent = "Allow channel";
@@ -240,21 +273,56 @@
     $("status").innerHTML = who + (res.signedIn && res.stats ? " " + res.stats.hidden + " hidden on this page." : "");
   }
 
+  const YT_ORIGINS = ["*://www.youtube.com/*", "*://m.youtube.com/*", "*://youtube.com/*"];
+  let activeTab = null;
+  // The YouTube page didn't answer: say why, and offer what fixes it.
+  async function showNoAnswer() {
+    const url = activeTab && activeTab.url || "";
+    const onYouTube = !url || /^https?:\/\/([a-z0-9-]+\.)?youtube\.com\//i.test(url);
+    let granted = null;
+    try { granted = await api.permissions.contains({ origins: YT_ORIGINS }); } catch (e) { /* not supported */ }
+    $("fix").hidden = false;
+    $("grant").hidden = granted !== false;
+    $("reload").hidden = !onYouTube || !activeTab;
+    if (url && !onYouTube) {
+      $("status").textContent = "This tab isn't YouTube.";
+      $("fix-msg").textContent = "Open m.youtube.com in this tab, then open shortFilter again.";
+      $("reload").hidden = true;
+    } else if (granted === false) {
+      $("status").textContent = "shortFilter isn't allowed on YouTube yet, so it can't filter or read this page.";
+      $("fix-msg").textContent = "Tap “Allow on YouTube” and choose Always Allow. Or go to Settings › Apps › Safari › Extensions › shortFilter and set youtube.com to Allow.";
+    } else {
+      $("status").textContent = "shortFilter isn't running on this page yet.";
+      $("fix-msg").textContent = "Reload the page. If this keeps happening, check Settings › Apps › Safari › Extensions › shortFilter: it must be on, and youtube.com set to Allow.";
+    }
+  }
+  $("grant").addEventListener("click", async () => {
+    try {
+      const ok = await api.permissions.request({ origins: YT_ORIGINS });
+      if (ok && activeTab) api.tabs.reload(activeTab.id);
+      window.close();
+    } catch (e) { $("fix-msg").textContent = "Set youtube.com to Allow in Settings › Apps › Safari › Extensions › shortFilter."; }
+  });
+  $("reload").addEventListener("click", () => { if (activeTab) api.tabs.reload(activeTab.id); window.close(); });
+
   async function queryTab() {
-    const status = $("status");
+    let res = null;
     try {
       const [tab] = await api.tabs.query({ active: true, currentWindow: true });
-      if (!tab) return;
-      const res = await api.tabs.sendMessage(tab.id, { type: "sf-status" });
-      if (!res) return;
+      activeTab = tab || null;
+      if (tab) res = await api.tabs.sendMessage(tab.id, { type: "sf-status" });
+    } catch (e) { res = null; }
+    if (!res) { showNoAnswer(); return; }
+    $("fix").hidden = true;
+    {
       tabStatus = res;
       renderStatus();
       const v = res.video || res.channel;
-      if (v) { current = { channelHandle: v.channelHandle, channelName: v.channelName }; $("current-label").textContent = res.video ? "Channel of this video" : "This channel"; }
+      mainChannel = v && (v.channelHandle || v.channelName) ? { channelHandle: v.channelHandle, channelName: v.channelName } : null;
+      choices = (mainChannel ? [mainChannel] : []).concat((res.channels || []).filter(c => !mainChannel || !same(c, mainChannel)));
+      current = mainChannel;
       renderCurrent();
       prefill();
-    } catch (e) {
-      status.textContent = "Open YouTube in this tab to see its status here.";
     }
   }
 

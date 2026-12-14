@@ -16,7 +16,7 @@ It works on `www.youtube.com` (Mac, iPad) and `m.youtube.com` (iPhone).
 
 - **PIN:** the popup asks for a PIN every time it opens. The first time, you create one (4–8 digits). After 5 wrong tries it waits 60 s. If you forget the PIN, delete and reinstall the app (this clears the block list).
 - **On/off switch** at the top.
-- **This channel:** while watching a video, one tap allows or blocks its channel. The channel you're watching is also filled in for you in the Block and Allow boxes, so you only tap Add.
+- **Channel card:** on a video it shows that video's channel; on any other page (home, search) pick one of the channels on the page from the list. One tap allows or blocks it. If the popup says shortFilter isn't allowed or isn't running on the page, use its **Allow on YouTube** or **Reload page** button. The channel you're watching is also filled in for you in the Block and Allow boxes, so you only tap Add.
 - **Block tab:** add a channel (`@handle` or name) or a keyword. Tap × to remove.
 - **Allow tab:** your allow list, and the **Only show channels on this list** switch. While the switch is off the list is kept but not used. A channel is on one list at a time: adding it to one removes it from the other. The Block list always wins.
 - **Settings tab:** the options above (Hide Shorts, Restricted Mode), sign-in detection (Automatic / always signed in / always signed out), Change PIN, and export/import of both lists.
