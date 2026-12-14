@@ -37,12 +37,14 @@
       <div class="small" id="current-label">This channel</div>
       <div id="current-name" class="current-name"></div>
       <div class="row">
+        <button id="allow-current" class="allow">Allow channel</button>
         <button id="deny-current" class="deny">Block channel</button>
       </div>
     </section>
 
     <nav class="tabs">
       <button data-tab="deny" class="active">Block</button>
+      <button data-tab="allow">Allow</button>
       <button data-tab="settings">Settings</button>
     </nav>
 
@@ -55,6 +57,19 @@
       </form>
       <h3>Channels</h3><ul id="denyChannels" class="list"></ul>
       <h3>Keywords</h3><ul id="denyKeywords" class="list"></ul>
+    </section>
+
+    <section class="tab" id="tab-allow" hidden>
+      <label class="opt only"><input type="checkbox" id="allowOnly"> <span><b>Only show channels on this list</b></span></label>
+      <p class="hint" id="allow-hint"></p>
+      <p class="lock-err" id="allow-err" role="alert"></p>
+      <form class="add" data-list="allow">
+        <select name="kind"><option value="Channels">Channel</option><option value="Keywords">Keyword</option></select>
+        <input name="value" placeholder="@handle, channel name or keyword" autocomplete="off" autocapitalize="off">
+        <button type="submit">Add</button>
+      </form>
+      <h3>Channels</h3><ul id="allowChannels" class="list"></ul>
+      <h3>Keywords</h3><ul id="allowKeywords" class="list"></ul>
     </section>
 
     <section class="tab" id="tab-settings" hidden>
@@ -70,8 +85,8 @@
       </label>
       <div class="row">
         <button id="change-pin">Change PIN</button>
-        <button id="export">Export block list</button>
-        <button id="import">Import block list</button>
+        <button id="export">Export lists</button>
+        <button id="import">Import lists</button>
       </div>
       <textarea id="io" rows="5" hidden placeholder="Paste exported JSON here, then press Import again"></textarea>
     </section>

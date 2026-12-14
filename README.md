@@ -5,7 +5,7 @@
 | You are… | What YouTube shows |
 |---|---|
 | **Signed out** | Every YouTube page goes straight to the **You** page, where YouTube asks you to sign in. Nothing is filtered until you sign in. |
-| **Signed in** | Everything YouTube shows for that account, except **Shorts** and your **Block** list. Blocked channels and keywords are hidden everywhere (home, search, related videos), and their video pages are blocked. |
+| **Signed in** | Everything YouTube shows for that account, except **Shorts** and your **Block** list. Blocked channels and keywords are hidden everywhere (home, search, related videos), and their video pages are blocked. If you turn on **Only show channels on this list** in the Allow tab, only your **Allow** list shows (off by default, so you don't miss other good channels). |
 | **Always** | **Restricted Mode** (about PG-13) is on by default: YouTube hides mature videos, and shortFilter blocks 18+ (age-restricted) videos. |
 
 Age filtering comes from YouTube itself: sign the child in with their own Google account (for children, one supervised with **Google Family Link**, which the parent manages from their own phone). shortFilter adds the block list, hides Shorts, and keeps the child signed in by sending signed-out visits to the **You** page.
@@ -16,9 +16,10 @@ It works on `www.youtube.com` (Mac, iPad) and `m.youtube.com` (iPhone).
 
 - **PIN:** the popup asks for a PIN every time it opens. The first time, you create one (4–8 digits). After 5 wrong tries it waits 60 s. If you forget the PIN, delete and reinstall the app (this clears the block list).
 - **On/off switch** at the top.
-- **This channel:** while watching a video, one tap blocks (or unblocks) its channel.
-- **Block tab:** add a channel (`@handle` or name) or a keyword. Tap × to unblock.
-- **Settings tab:** the options above (Hide Shorts, Restricted Mode), sign-in detection (Automatic / always signed in / always signed out), Change PIN, and export/import of the block list.
+- **This channel:** while watching a video, one tap allows or blocks its channel. The channel you're watching is also filled in for you in the Block and Allow boxes, so you only tap Add.
+- **Block tab:** add a channel (`@handle` or name) or a keyword. Tap × to remove.
+- **Allow tab:** your allow list, and the **Only show channels on this list** switch. While the switch is off the list is kept but not used. A channel is on one list at a time: adding it to one removes it from the other. The Block list always wins.
+- **Settings tab:** the options above (Hide Shorts, Restricted Mode), sign-in detection (Automatic / always signed in / always signed out), Change PIN, and export/import of both lists.
 
 The PIN guards the popup only. Someone with the phone can still turn the extension off in **Settings › Apps › Safari › Extensions**; use Screen Time to limit that.
 

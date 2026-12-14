@@ -2,9 +2,10 @@
 const api = typeof browser !== "undefined" ? browser : chrome;
 const DEFAULTS = {
   enabled: true, signInMode: "auto", blockSignedOut: true, hideShorts: true, restrictedMode: true,
-  denyChannels: [], denyKeywords: [], pinSalt: "", pinHash: ""
+  denyChannels: [], denyKeywords: [], allowOnly: false, allowChannels: [], allowKeywords: [],
+  pinSalt: "", pinHash: ""
 };
-const OBSOLETE_KEYS = ["allowChannels", "allowKeywords", "learned", "subs", "useHistory", "useSubscriptions",
+const OBSOLETE_KEYS = ["learned", "subs", "useHistory", "useSubscriptions",
                        "showWatched", "filterSearch"];
 api.runtime.onInstalled.addListener(async () => {
   const stored = await api.storage.local.get(null);

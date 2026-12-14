@@ -10,11 +10,14 @@
     restrictedMode: true,     // YouTube Restricted Mode (about PG-13) + block 18+ videos
     denyChannels: [],         // block list: channels (@handle or name)
     denyKeywords: [],         // block list: words in titles
+    allowOnly: false,         // signed in: show ONLY the allow list (off = allow list is kept but not used)
+    allowChannels: [],        // allow list: channels (@handle or name)
+    allowKeywords: [],        // allow list: words in titles
     pinSalt: "",              // popup PIN (salted SHA-256); empty until the first PIN is set
     pinHash: ""
   };
-  // Settings from older versions (allow lists, learned channels) that are no longer used.
-  const OBSOLETE_KEYS = ["allowChannels", "allowKeywords", "learned", "subs", "useHistory", "useSubscriptions",
+  // Settings from older versions (learned channels) that are no longer used.
+  const OBSOLETE_KEYS = ["learned", "subs", "useHistory", "useSubscriptions",
                          "showWatched", "filterSearch"];
 
   function norm(s) {
@@ -45,7 +48,7 @@
 
   /**
    * Decide whether a video tile should be shown.
-   * Signed in, everything shows except Shorts and the block list; YouTube's own age filter does the rest.
+   * Signed in, everything shows except Shorts and the block list (or, with allowOnly, only the allow list).
    * item: {title, channelName, channelHandle, isShort, text}
    * ctx:  {signedIn, page}
    * returns {show: boolean, reason: string}
@@ -56,7 +59,12 @@
     if (!ctx.signedIn && s.blockSignedOut) return { show: false, reason: "signed-out" };
     if (anyChannel(s.denyChannels, item)) return { show: false, reason: "deny-channel" };
     if (anyKeyword(s.denyKeywords, item)) return { show: false, reason: "deny-keyword" };
+    if (s.allowOnly && !isAllowed(item, s)) return { show: false, reason: "not-allowed" };
     return { show: true, reason: "ok" };
+  }
+
+  function isAllowed(item, s) {
+    return anyChannel(s.allowChannels, item) || anyKeyword(s.allowKeywords, item);
   }
 
   /** Should the player on a watch / shorts page be blocked? */
@@ -67,6 +75,9 @@
     if (anyChannel(s.denyChannels, video)) return { block: true, reason: "deny-channel" };
     if (anyKeyword(s.denyKeywords, video)) return { block: true, reason: "deny-keyword" };
     if (s.restrictedMode && video.ageRestricted) return { block: true, reason: "age-restricted" };
+    // Allow-only: block once the channel is known and isn't on the allow list.
+    if (s.allowOnly && (video.channelHandle || video.channelName) && !isAllowed(video, s))
+      return { block: true, reason: "not-allowed" };
     return { block: false, reason: "ok" };
   }
 

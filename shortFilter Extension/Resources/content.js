@@ -223,6 +223,7 @@
     "shorts": ["Shorts are hidden", "Turn off “Hide Shorts” in the shortFilter popup to watch Shorts."],
     "deny-channel": ["Channel blocked", "This channel is on your shortFilter block list."],
     "deny-keyword": ["Video blocked", "This video matches a keyword on your shortFilter block list."],
+    "not-allowed": ["Not on your allow list", "“Only show allowed channels” is on. Add this channel to the Allow list in the shortFilter popup to watch it."],
     "age-restricted": ["Age-restricted video", "shortFilter blocks 18+ videos. Turn off “Restricted Mode” in the shortFilter popup to change this."]
   };
 

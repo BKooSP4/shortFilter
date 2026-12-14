@@ -5,12 +5,15 @@
   const api = typeof browser !== "undefined" ? browser : chrome;
   const $ = id => document.getElementById(id);
   const TOGGLES = ["enabled", "blockSignedOut", "hideShorts", "restrictedMode"];
-  const LISTS = ["denyChannels", "denyKeywords"];
+  const LISTS = ["denyChannels", "denyKeywords", "allowChannels", "allowKeywords"];
+  const OTHER = { denyChannels: "allowChannels", allowChannels: "denyChannels" };
   const MAX_TRIES = 5, LOCKOUT_MS = 60 * 1000;
   let state = R.withDefaults({});
   let unlocked = false;
   let lockMode = "unlock";   // "unlock" | "create"
   let current = null;        // channel of the open tab: {channelHandle, channelName}
+  let lastPrefill = "";
+  let tabStatus = null;      // last status from the YouTube tab      // what we last put into the add boxes, so we never overwrite typing
 
   async function load() {
     state = R.withDefaults(await api.storage.local.get(null));
@@ -87,7 +90,7 @@
     const span = document.createElement("span");
     span.textContent = label;
     const x = document.createElement("button");
-    x.textContent = "×"; x.title = "Unblock";
+    x.textContent = "×"; x.title = "Remove";
     x.addEventListener("click", onRemove);
     li.append(span, x);
     return li;
@@ -96,7 +99,8 @@
     const ul = $(key); ul.innerHTML = "";
     const arr = state[key];
     if (!arr.length) {
-      const li = document.createElement("li"); li.className = "empty"; li.textContent = "Nothing blocked yet"; ul.append(li);
+      const li = document.createElement("li"); li.className = "empty";
+      li.textContent = key.indexOf("deny") === 0 ? "Nothing blocked yet" : "Nothing allowed yet"; ul.append(li);
       return;
     }
     arr.forEach((v, i) => ul.append(listItem(v, () => {
@@ -108,20 +112,66 @@
     TOGGLES.forEach(k => { $(k).checked = !!state[k]; });
     $("signInMode").value = state.signInMode;
     LISTS.forEach(renderList);
+    $("allowOnly").checked = !!state.allowOnly;
+    $("allow-hint").textContent = state.allowOnly
+      ? "On: when signed in, only these channels and keywords show. Everything else is hidden, so you may miss other good channels."
+      : "Off: this list is saved but not used, and everything except blocked channels shows. Turn it on to show only these channels.";
+    renderStatus();
     renderCurrent();
+    prefill();
   }
   function addTo(key, value) {
     value = (value || "").trim();
     if (!value) return;
     if (state[key].some(v => R.norm(v) === R.norm(value))) return;
-    return save({ [key]: state[key].concat(value) });
+    const patch = { [key]: state[key].concat(value) };
+    // A channel can't be on both lists: adding it to one removes it from the other.
+    const other = OTHER[key];
+    if (other) {
+      const item = /^@/.test(value) ? { channelHandle: value.slice(1), channelName: "" } : { channelHandle: "", channelName: value };
+      patch[other] = state[other].filter(e => !R.channelMatches(e, item) && R.norm(e) !== R.norm(value));
+    }
+    return save(patch);
   }
 
-  document.querySelectorAll("form.add").forEach(f => f.addEventListener("submit", e => {
-    e.preventDefault();
-    addTo(f.dataset.list + f.kind.value, f.value.value);
-    f.value.value = "";
-  }));
+  document.querySelectorAll("form.add").forEach(f => {
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      addTo(f.dataset.list + f.kind.value, f.value.value);
+      f.value.value = "";
+      prefill();
+    });
+    f.kind.addEventListener("change", () => {
+      if (f.kind.value !== "Channels" && f.value.value === lastPrefill) f.value.value = "";
+      prefill();
+    });
+  });
+
+  // The channel you're watching is filled in for you, so you only tap Add.
+  function currentLabel() {
+    if (!current) return "";
+    return current.channelHandle ? "@" + current.channelHandle : (current.channelName || "");
+  }
+  function prefill() {
+    const label = currentLabel();
+    document.querySelectorAll("form.add").forEach(f => {
+      const key = f.dataset.list + "Channels";
+      const listed = label && state[key].some(v => R.norm(v) === R.norm(label));
+      const want = f.kind.value === "Channels" && label && !listed ? label : "";
+      if (f.value.value === "" || f.value.value === lastPrefill) f.value.value = want;
+    });
+    lastPrefill = label;
+  }
+
+  $("allowOnly").addEventListener("change", e => {
+    $("allow-err").textContent = "";
+    if (e.target.checked && !state.allowChannels.length && !state.allowKeywords.length) {
+      e.target.checked = false;
+      $("allow-err").textContent = "Add at least one channel first, or everything will be hidden.";
+      return;
+    }
+    save({ allowOnly: e.target.checked });
+  });
   TOGGLES.forEach(k => $(k).addEventListener("change", e => save({ [k]: e.target.checked })));
   $("signInMode").addEventListener("change", e => save({ signInMode: e.target.value }));
 
@@ -157,14 +207,28 @@
     box.hidden = false;
     $("current-name").textContent = (current.channelName || "") + (current.channelHandle ? "  @" + current.channelHandle : "");
     const blocked = state.denyChannels.some(e => R.channelMatches(e, currentItem()));
+    const allowed = state.allowChannels.some(e => R.channelMatches(e, currentItem()));
     $("deny-current").textContent = blocked ? "Unblock channel" : "Block channel";
+    $("allow-current").textContent = allowed ? "Remove from Allow" : "Allow channel";
   }
-  $("deny-current").addEventListener("click", () => {
+  function toggleCurrent(key) {
     const item = currentItem();
-    const rest = state.denyChannels.filter(e => !R.channelMatches(e, item));
-    if (rest.length !== state.denyChannels.length) return save({ denyChannels: rest });
-    return save({ denyChannels: rest.concat(current.channelHandle ? "@" + current.channelHandle : current.channelName) });
-  });
+    const rest = state[key].filter(e => !R.channelMatches(e, item));
+    if (rest.length !== state[key].length) return save({ [key]: rest });
+    const other = OTHER[key];
+    return save({ [key]: rest.concat(currentLabel()), [other]: state[other].filter(e => !R.channelMatches(e, item)) });
+  }
+  $("allow-current").addEventListener("click", () => toggleCurrent("allowChannels"));
+  $("deny-current").addEventListener("click", () => toggleCurrent("denyChannels"));
+
+  function renderStatus() {
+    const res = tabStatus;
+    if (!res) return;
+    const who = res.signedIn ? (state.allowOnly ? "<b>Signed in</b> — showing only your Allow list."
+                                                : "<b>Signed in</b> — showing everything except Shorts and blocked channels.")
+                             : "<b>Signed out</b> — " + (state.blockSignedOut ? "YouTube opens the “You” page so you can sign in." : "blocking is off.");
+    $("status").innerHTML = who + (res.signedIn && res.stats ? " " + res.stats.hidden + " hidden on this page." : "");
+  }
 
   async function queryTab() {
     const status = $("status");
@@ -173,12 +237,12 @@
       if (!tab) return;
       const res = await api.tabs.sendMessage(tab.id, { type: "sf-status" });
       if (!res) return;
-      const who = res.signedIn ? "<b>Signed in</b> — showing everything except Shorts and blocked channels."
-                               : "<b>Signed out</b> — " + (state.blockSignedOut ? "YouTube opens the “You” page so you can sign in." : "blocking is off.");
-      status.innerHTML = who + (res.signedIn && res.stats ? " " + res.stats.hidden + " hidden on this page." : "");
+      tabStatus = res;
+      renderStatus();
       const v = res.video || res.channel;
       if (v) { current = { channelHandle: v.channelHandle, channelName: v.channelName }; $("current-label").textContent = res.video ? "Channel of this video" : "This channel"; }
       renderCurrent();
+      prefill();
     } catch (e) {
       status.textContent = "Open YouTube in this tab to see its status here.";
     }
