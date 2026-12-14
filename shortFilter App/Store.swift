@@ -94,7 +94,7 @@ final class Store {
         guard !busy else { return }
         if product == nil { await refresh() }
         guard let product else {
-            onNotice?("The App Store isn't available right now. Please try again later.")
+            onNotice?("Couldn't load the purchase information. Please try again later.")
             return
         }
         busy = true; onChange?()
