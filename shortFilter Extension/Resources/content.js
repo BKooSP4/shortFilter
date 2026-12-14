@@ -30,11 +30,8 @@
   const CHANNEL_NAME_SEL = "ytd-channel-name #text, ytd-channel-name a, .ytd-channel-name, " +
     "[class*='content-metadata-view-model'][class*='metadata-text'], .media-item-byline, .compact-media-item-byline, " +
     "ytm-badge-and-byline-renderer .ytm-badge-and-byline-item-byline";
-  const WATCHED_SEL = "ytd-thumbnail-overlay-resume-playback-renderer, ytm-thumbnail-overlay-resume-playback-renderer, " +
-    "[class*='WatchedProgressBar'], [class*='resume-playback-progress'], .thumbnail-overlay-resume-playback-progress";
 
   let settings = R.withDefaults({});
-  let learnedIdx = R.buildIndex({}), subsIdx = R.buildIndex({});
   let settingsVersion = 0;
   let loaded = false;
   let stats = { shown: 0, hidden: 0 };
@@ -101,7 +98,6 @@
       channelName: channelName.replace(/\s+/g, " ").trim(),
       channelHandle,
       isShort: /\/shorts\//.test(href) || /reel|shorts/.test(tag),
-      watched: !!el.querySelector(WATCHED_SEL),
       text: (el.textContent || "").slice(0, 600)
     };
   }
@@ -128,7 +124,6 @@
     // Signed out: no filtering at all. Send every page to "You" (/feed/you), where YouTube offers its own Sign in.
     if (settings.enabled && !signedIn && settings.blockSignedOut) {
       stats = { shown: 0, hidden: 0 };
-      const pill = document.getElementById("sf-pill"); if (pill) pill.remove();
       setBlocked(null);
       if (!SIGNED_OUT_OK.test(location.pathname) && !redirecting) {
         redirecting = true;
@@ -137,14 +132,14 @@
       }
       return;
     }
-    const ctx = { signedIn, page, learnedIdx, subsIdx };
+    const ctx = { signedIn, page };
     let shown = 0, hidden = 0;
     const tiles = document.querySelectorAll(TILE_SEL);
     for (const el of tiles) {
       // Only judge the outermost tile; inner lockups follow their parent.
       if (el.parentElement && el.parentElement.closest(TILE_SEL)) continue;
       const item = readTile(el);
-      const sig = settingsVersion + "|" + page + "|" + item.href + "|" + item.title + "|" + item.channelName + "|" + item.watched;
+      const sig = settingsVersion + "|" + page + "|" + item.href + "|" + item.title + "|" + item.channelName;
       if (el.__sfSig !== sig) {
         el.__sfSig = sig;
         const d = R.decide(item, settings, ctx);
@@ -164,9 +159,7 @@
       if (anyVisible) shelf.removeAttribute("data-sf-hide"); else shelf.setAttribute("data-sf-hide", "empty");
     }
     stats = { shown, hidden };
-    learnFromPage(signedIn, page);
     handlePlayer(signedIn, page);
-    updatePill(signedIn, page, hidden, shown);
   }
 
   // ---------- watch / shorts page ----------
@@ -269,106 +262,6 @@
     if (blockedReason && e.target && e.target.tagName === "VIDEO") { e.target.pause(); }
   }, true);
 
-  // ---------- status pill ----------
-  let pillTimer = null, lastPillText = "";
-  function updatePill(signedIn, page, hidden, shown) {
-    let msg = "";
-    if (settings.enabled && !signedIn && settings.blockSignedOut && (page === "home" || page === "search"))
-      msg = "shortFilter: signed out — all content hidden";
-    else if (settings.enabled && signedIn && page === "home" && hidden > 0 && shown === 0)
-      msg = "shortFilter: nothing on your allow list here yet — add channels or keywords in the popup";
-    let pill = document.getElementById("sf-pill");
-    if (!msg) { if (pill) pill.remove(); lastPillText = ""; return; }
-    if (msg === lastPillText && pill) return;
-    lastPillText = msg;
-    if (!pill) { pill = document.createElement("div"); pill.id = "sf-pill"; (document.body || html).appendChild(pill); }
-    pill.textContent = msg;
-    clearTimeout(pillTimer);
-    pillTimer = setTimeout(() => { const p = document.getElementById("sf-pill"); if (p) p.style.opacity = "0.55"; }, 4000);
-  }
-
-  // ---------- learning: watch history + subscriptions ----------
-  let watchTimer = null, watchTimerId = "";
-  const pendingLearned = {}, pendingSubs = {};
-  let saveTimer = null;
-
-  function learnFromPage(signedIn, page) {
-    if (!signedIn || !settings.enabled) return;
-    // A video counts as "watched" after 20 s on its page without being blocked.
-    if ((page === "watch" || page === "shorts") && !blockedReason) {
-      const v = readCurrentVideo();
-      if (v.id && v.id !== watchTimerId && (v.channelHandle || v.channelName)) {
-        watchTimerId = v.id;
-        clearTimeout(watchTimer);
-        watchTimer = setTimeout(() => {
-          const now = readCurrentVideo();
-          if (now.id === v.id && !blockedReason && (now.channelHandle || now.channelName)) {
-            addChannel(pendingLearned, now);
-          }
-        }, 20000);
-      }
-    }
-    // Subscriptions: sidebar guide entries and the subscriptions / channels pages.
-    if (settings.useSubscriptions) {
-      document.querySelectorAll("ytd-guide-section-renderer ytd-guide-entry-renderer a[href^='/@'], " +
-          "ytd-guide-section-renderer ytd-guide-entry-renderer a[href^='/channel/']").forEach(a => {
-        addChannel(pendingSubs, { channelHandle: R.handleFromHref(a.getAttribute("href")), channelName: a.getAttribute("title") || a.textContent });
-      });
-      if (page === "subscriptions") {
-        document.querySelectorAll("ytd-channel-renderer, ytm-channel-list-item-renderer, ytm-compact-channel-renderer").forEach(c => {
-          const a = c.querySelector(CHANNEL_LINK_SEL);
-          if (!a) return;
-          const n = c.querySelector("#channel-title #text, #text, h3, h4, .channel-list-item-title");
-          addChannel(pendingSubs, { channelHandle: R.handleFromHref(a.getAttribute("href")), channelName: n ? n.textContent : "" });
-        });
-        if (location.pathname.indexOf("/feed/subscriptions") === 0) {
-          document.querySelectorAll(TILE_SEL).forEach(el => {
-            const it = el.__sfItem || readTile(el);
-            if (it.channelHandle || it.channelName) addChannel(pendingSubs, it);
-          });
-        }
-      }
-    }
-  }
-
-  function addChannel(bucket, ch) {
-    const c = { handle: (ch.channelHandle || "").trim(), name: (ch.channelName || "").replace(/\s+/g, " ").trim() };
-    const key = R.channelKey(c);
-    if (!key) return;
-    const existing = bucket === pendingLearned ? settings.learned[key] : settings.subs[key];
-    if (bucket === pendingSubs && existing && existing.name === c.name) return; // already known
-    bucket[key] = c;
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(flushLearning, 1500);
-  }
-
-  async function flushLearning() {
-    const lk = Object.keys(pendingLearned), sk = Object.keys(pendingSubs);
-    if (!lk.length && !sk.length) return;
-    try {
-      const st = await api.storage.local.get(["learned", "subs"]);
-      const learned = st.learned || {}, subs = st.subs || {};
-      const now = Date.now();
-      lk.forEach(k => {
-        const prev = learned[k] || { count: 0 };
-        learned[k] = { name: pendingLearned[k].name || prev.name || "", handle: pendingLearned[k].handle || prev.handle || "",
-                       count: (prev.count || 0) + 1, last: now };
-        delete pendingLearned[k];
-      });
-      sk.forEach(k => {
-        subs[k] = { name: pendingSubs[k].name || (subs[k] && subs[k].name) || "", handle: pendingSubs[k].handle, last: now };
-        delete pendingSubs[k];
-      });
-      trim(learned, 500); trim(subs, 3000);
-      await api.storage.local.set({ learned, subs });
-    } catch (e) { console.warn("shortFilter: could not save", e); }
-  }
-  function trim(map, max) {
-    const keys = Object.keys(map);
-    if (keys.length <= max) return;
-    keys.sort((a, b) => (map[a].last || 0) - (map[b].last || 0)).slice(0, keys.length - max).forEach(k => delete map[k]);
-  }
-
   // ---------- Restricted Mode (PREF cookie) ----------
   function readCookie(name) {
     const m = (document.cookie || "").match(new RegExp("(?:^|;\\s*)" + name + "=([^;]*)"));
@@ -395,8 +288,6 @@
   function useSettings(stored) {
     settings = R.withDefaults(stored);
     syncRestrictedMode();
-    learnedIdx = R.buildIndex(settings.learned);
-    subsIdx = R.buildIndex(settings.subs);
     settingsVersion++;
     loaded = true;
     schedule();

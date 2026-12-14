@@ -8,17 +8,14 @@
     blockSignedOut: true,     // signed out: hide every video and block the player
     hideShorts: true,         // hide Shorts everywhere
     restrictedMode: true,     // YouTube Restricted Mode (about PG-13) + block 18+ videos
-    useHistory: true,         // signed in: show channels you have watched
-    useSubscriptions: true,   // signed in: show channels you subscribe to
-    showWatched: true,        // signed in: show videos YouTube marks as (partly) watched
-    filterSearch: false,      // signed in: also filter search results and channel pages
-    allowChannels: [],
-    allowKeywords: [],
-    denyChannels: [],
-    denyKeywords: [],
-    learned: {},              // channels from your watch history  { key: {name, handle, count, last} }
-    subs: {}                  // channels from your subscriptions  { key: {name, handle, last} }
+    denyChannels: [],         // block list: channels (@handle or name)
+    denyKeywords: [],         // block list: words in titles
+    pinSalt: "",              // popup PIN (salted SHA-256); empty until the first PIN is set
+    pinHash: ""
   };
+  // Settings from older versions (allow lists, learned channels) that are no longer used.
+  const OBSOLETE_KEYS = ["allowChannels", "allowKeywords", "learned", "subs", "useHistory", "useSubscriptions",
+                         "showWatched", "filterSearch"];
 
   function norm(s) {
     return (s == null ? "" : String(s)).normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
@@ -27,12 +24,6 @@
     s = norm(s);
     return s.charAt(0) === "@" ? s.slice(1) : s;
   }
-  // Key used to store a channel in learned/subs maps.
-  function channelKey(ch) {
-    const h = normHandle(ch && ch.handle);
-    return h ? "@" + h : (norm(ch && ch.name) ? "n:" + norm(ch.name) : "");
-  }
-
   function channelMatches(entry, item) {
     const e = normHandle(entry);
     if (!e) return false;
@@ -52,50 +43,20 @@
   function anyChannel(list, item) { return (list || []).some(e => channelMatches(e, item)); }
   function anyKeyword(list, item) { return (list || []).some(e => keywordMatches(e, item)); }
 
-  // Build fast lookup sets from a learned/subs map.
-  function buildIndex(map) {
-    const handles = new Set(), names = new Set();
-    Object.keys(map || {}).forEach(k => {
-      const v = map[k] || {};
-      if (normHandle(v.handle)) handles.add(normHandle(v.handle));
-      if (norm(v.name)) names.add(norm(v.name));
-    });
-    return { handles, names };
-  }
-  function inIndex(idx, item) {
-    if (!idx) return false;
-    const h = normHandle(item.channelHandle), n = norm(item.channelName);
-    return (!!h && idx.handles.has(h)) || (!!n && idx.names.has(n));
-  }
-
-  // Page kinds: home, watch, shorts, search, channel, subscriptions, history, playlist, library, other
-  const TRUSTED_PAGES = { subscriptions: 1, history: 1, playlist: 1, library: 1 };
-
   /**
    * Decide whether a video tile should be shown.
-   * item: {title, channelName, channelHandle, isShort, watched, text}
-   * ctx:  {signedIn, page, learnedIdx, subsIdx}
+   * Signed in, everything shows except Shorts and the block list; YouTube's own age filter does the rest.
+   * item: {title, channelName, channelHandle, isShort, text}
+   * ctx:  {signedIn, page}
    * returns {show: boolean, reason: string}
    */
   function decide(item, s, ctx) {
     if (!s.enabled) return { show: true, reason: "disabled" };
     if (item.isShort && s.hideShorts) return { show: false, reason: "shorts" };
-    if (!ctx.signedIn) {
-      if (s.blockSignedOut) return { show: false, reason: "signed-out" };
-      // Signed-out but blocking off: still honour the deny list.
-      if (anyChannel(s.denyChannels, item) || anyKeyword(s.denyKeywords, item)) return { show: false, reason: "deny" };
-      return { show: true, reason: "signed-out-open" };
-    }
+    if (!ctx.signedIn && s.blockSignedOut) return { show: false, reason: "signed-out" };
     if (anyChannel(s.denyChannels, item)) return { show: false, reason: "deny-channel" };
     if (anyKeyword(s.denyKeywords, item)) return { show: false, reason: "deny-keyword" };
-    if (anyChannel(s.allowChannels, item)) return { show: true, reason: "allow-channel" };
-    if (anyKeyword(s.allowKeywords, item)) return { show: true, reason: "allow-keyword" };
-    if (TRUSTED_PAGES[ctx.page]) return { show: true, reason: "trusted-page" };
-    if ((ctx.page === "search" || ctx.page === "channel") && !s.filterSearch) return { show: true, reason: "search" };
-    if (s.useSubscriptions && inIndex(ctx.subsIdx, item)) return { show: true, reason: "subscribed" };
-    if (s.useHistory && inIndex(ctx.learnedIdx, item)) return { show: true, reason: "history" };
-    if (s.showWatched && item.watched) return { show: true, reason: "watched" };
-    return { show: false, reason: "not-allowed" };
+    return { show: true, reason: "ok" };
   }
 
   /** Should the player on a watch / shorts page be blocked? */
@@ -164,7 +125,7 @@
     return out;
   }
 
-  const api = { DEFAULTS, norm, normHandle, channelKey, channelMatches, keywordMatches, buildIndex, inIndex,
+  const api = { DEFAULTS, OBSOLETE_KEYS, norm, normHandle, channelMatches, keywordMatches,
                 decide, decidePlayer, pageKind, handleFromHref, prefWithRestricted, prefHasRestricted, withDefaults };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.SFRules = api;

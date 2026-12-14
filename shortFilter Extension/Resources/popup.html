@@ -8,82 +8,73 @@
   <script src="popup.js" defer></script>
 </head>
 <body>
-  <header>
+  <!-- PIN lock: shown every time the popup opens -->
+  <section id="lock" class="lock">
     <div class="brand">shortFilter</div>
-    <label class="switch" title="Turn filtering on or off">
-      <input type="checkbox" id="enabled"><span></span>
-    </label>
-  </header>
-
-  <section id="status" class="status">Open YouTube to see its status here.</section>
-
-  <section id="current" class="card" hidden>
-    <div class="small" id="current-label">This channel</div>
-    <div id="current-name" class="current-name"></div>
-    <div class="row">
-      <button id="allow-current" class="allow">Allow channel</button>
-      <button id="deny-current" class="deny">Block channel</button>
-    </div>
-  </section>
-
-  <nav class="tabs">
-    <button data-tab="allow" class="active">Allow</button>
-    <button data-tab="deny">Block</button>
-    <button data-tab="learned">Learned</button>
-    <button data-tab="settings">Settings</button>
-  </nav>
-
-  <section class="tab" id="tab-allow">
-    <p class="hint">Signed in, YouTube shows only these channels and keywords, plus channels you subscribe to or have watched.</p>
-    <form class="add" data-list="allow">
-      <select name="kind"><option value="Channels">Channel</option><option value="Keywords">Keyword</option></select>
-      <input name="value" placeholder="@handle, channel name or keyword" autocomplete="off" autocapitalize="off">
-      <button type="submit">Add</button>
+    <p id="lock-msg" class="lock-msg">Enter your PIN</p>
+    <form id="lock-form">
+      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8"
+             autocomplete="off" placeholder="PIN" aria-label="PIN">
+      <input id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8"
+             autocomplete="off" placeholder="Repeat PIN" aria-label="Repeat PIN" hidden>
+      <button type="submit" id="lock-btn">Unlock</button>
     </form>
-    <h3>Channels</h3><ul id="allowChannels" class="list"></ul>
-    <h3>Keywords</h3><ul id="allowKeywords" class="list"></ul>
+    <p id="lock-err" class="lock-err" role="alert"></p>
+    <p id="lock-hint" class="hint"></p>
   </section>
 
-  <section class="tab" id="tab-deny" hidden>
-    <p class="hint">Your block list: these channels and keywords are always hidden and their videos can't be played, even if they are on the allow list, in your subscriptions or in your history.</p>
-    <form class="add" data-list="deny">
-      <select name="kind"><option value="Channels">Channel</option><option value="Keywords">Keyword</option></select>
-      <input name="value" placeholder="@handle, channel name or keyword" autocomplete="off" autocapitalize="off">
-      <button type="submit">Add</button>
-    </form>
-    <h3>Channels</h3><ul id="denyChannels" class="list"></ul>
-    <h3>Keywords</h3><ul id="denyKeywords" class="list"></ul>
-  </section>
+  <div id="main" hidden>
+    <header>
+      <div class="brand">shortFilter</div>
+      <label class="switch" title="Turn filtering on or off">
+        <input type="checkbox" id="enabled"><span></span>
+      </label>
+    </header>
 
-  <section class="tab" id="tab-learned" hidden>
-    <p class="hint">Picked up automatically while you're signed in. Visit
-      <a href="https://www.youtube.com/feed/channels" target="_blank">your subscriptions list</a> once to import them all.</p>
-    <h3>From your watch history <button class="link" id="clear-learned">Clear</button></h3>
-    <ul id="learned" class="list"></ul>
-    <h3>From your subscriptions <button class="link" id="clear-subs">Clear</button></h3>
-    <ul id="subs" class="list"></ul>
-  </section>
+    <section id="status" class="status">Open YouTube to see its status here.</section>
 
-  <section class="tab" id="tab-settings" hidden>
-    <label class="opt"><input type="checkbox" id="blockSignedOut"> Signed out: go straight to the “You” page to sign in</label>
-    <label class="opt"><input type="checkbox" id="hideShorts"> Hide Shorts everywhere</label>
-    <label class="opt"><input type="checkbox" id="restrictedMode"> <span>Restricted Mode (about PG-13): hide mature videos and block 18+ videos</span></label>
-    <label class="opt"><input type="checkbox" id="useSubscriptions"> Signed in: show channels I subscribe to</label>
-    <label class="opt"><input type="checkbox" id="useHistory"> Signed in: show channels I've watched</label>
-    <label class="opt"><input type="checkbox" id="showWatched"> Signed in: show videos I've already started</label>
-    <label class="opt"><input type="checkbox" id="filterSearch"> Also filter search results and channel pages</label>
-    <label class="opt">Sign-in detection
-      <select id="signInMode">
-        <option value="auto">Automatic</option>
-        <option value="in">Always treat me as signed in</option>
-        <option value="out">Always treat me as signed out</option>
-      </select>
-    </label>
-    <div class="row">
-      <button id="export">Export lists</button>
-      <button id="import">Import lists</button>
-    </div>
-    <textarea id="io" rows="5" hidden placeholder="Paste exported JSON here, then press Import again"></textarea>
-  </section>
+    <section id="current" class="card" hidden>
+      <div class="small" id="current-label">This channel</div>
+      <div id="current-name" class="current-name"></div>
+      <div class="row">
+        <button id="deny-current" class="deny">Block channel</button>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button data-tab="deny" class="active">Block</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+
+    <section class="tab" id="tab-deny">
+      <p class="hint">Blocked channels and keywords are hidden everywhere on YouTube, and their videos can't be played.</p>
+      <form class="add" data-list="deny">
+        <select name="kind"><option value="Channels">Channel</option><option value="Keywords">Keyword</option></select>
+        <input name="value" placeholder="@handle, channel name or keyword" autocomplete="off" autocapitalize="off">
+        <button type="submit">Add</button>
+      </form>
+      <h3>Channels</h3><ul id="denyChannels" class="list"></ul>
+      <h3>Keywords</h3><ul id="denyKeywords" class="list"></ul>
+    </section>
+
+    <section class="tab" id="tab-settings" hidden>
+      <label class="opt"><input type="checkbox" id="blockSignedOut"> <span>Signed out: go straight to the “You” page to sign in</span></label>
+      <label class="opt"><input type="checkbox" id="hideShorts"> <span>Hide Shorts everywhere</span></label>
+      <label class="opt"><input type="checkbox" id="restrictedMode"> <span>Restricted Mode (about PG-13): hide mature videos and block 18+ videos</span></label>
+      <label class="opt">Sign-in detection
+        <select id="signInMode">
+          <option value="auto">Automatic</option>
+          <option value="in">Always treat me as signed in</option>
+          <option value="out">Always treat me as signed out</option>
+        </select>
+      </label>
+      <div class="row">
+        <button id="change-pin">Change PIN</button>
+        <button id="export">Export block list</button>
+        <button id="import">Import block list</button>
+      </div>
+      <textarea id="io" rows="5" hidden placeholder="Paste exported JSON here, then press Import again"></textarea>
+    </section>
+  </div>
 </body>
 </html>

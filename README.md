@@ -5,20 +5,22 @@
 | You are… | What YouTube shows |
 |---|---|
 | **Signed out** | Every YouTube page goes straight to the **You** page, where YouTube asks you to sign in. Nothing is filtered until you sign in. |
-| **Signed in** | Only videos from your **Allow** channels or keywords, channels you **subscribe** to, channels you've **watched** (learned automatically after 20 s on a video), and videos you've already started. Everything else is hidden. |
-| **Always** | The **Block** list wins over everything: those channels and keywords are hidden, and their video pages are blocked. Shorts are hidden by default (you can switch this off). **Restricted Mode** (about PG-13) is on by default: YouTube hides mature videos, and shortFilter blocks 18+ (age-restricted) videos. |
+| **Signed in** | Everything YouTube shows for that account, except **Shorts** and your **Block** list. Blocked channels and keywords are hidden everywhere (home, search, related videos), and their video pages are blocked. |
+| **Always** | **Restricted Mode** (about PG-13) is on by default: YouTube hides mature videos, and shortFilter blocks 18+ (age-restricted) videos. |
 
-Your subscriptions page, history and playlists are never filtered. Search results and channel pages are filtered only if you turn on "Also filter search results and channel pages".
+Age filtering comes from YouTube itself: sign the child in with their own Google account (for children, one supervised with **Google Family Link**, which the parent manages from their own phone). shortFilter adds the block list, hides Shorts, and keeps the child signed in by sending signed-out visits to the **You** page.
 
 It works on `www.youtube.com` (Mac, iPad) and `m.youtube.com` (iPhone).
 
 ## The popup (tap the shortFilter icon in Safari)
 
+- **PIN:** the popup asks for a PIN every time it opens. The first time, you create one (4–8 digits). After 5 wrong tries it waits 60 s. If you forget the PIN, delete and reinstall the app (this clears the block list).
 - **On/off switch** at the top.
-- **This channel:** while watching a video, one tap adds its channel to Allow or Block.
-- **Allow / Block tabs:** add a channel (`@handle` or name) or a keyword. Tap × to remove it. The Block tab is your channel block list.
-- **Learned tab:** channels picked up from your watch history and subscriptions. Open `youtube.com/feed/channels` once to import all subscriptions.
-- **Settings tab:** the options above (Hide Shorts, Restricted Mode), plus sign-in detection (Automatic / always signed in / always signed out) and export/import of your lists.
+- **This channel:** while watching a video, one tap blocks (or unblocks) its channel.
+- **Block tab:** add a channel (`@handle` or name) or a keyword. Tap × to unblock.
+- **Settings tab:** the options above (Hide Shorts, Restricted Mode), sign-in detection (Automatic / always signed in / always signed out), Change PIN, and export/import of the block list.
+
+The PIN guards the popup only. Someone with the phone can still turn the extension off in **Settings › Apps › Safari › Extensions**; use Screen Time to limit that.
 
 ## Install (iPhone / iPad)
 
@@ -42,9 +44,9 @@ This Xcode project targets iOS only. To use it on a Mac:
 
 - `manifest.json`: permissions (storage, YouTube only) and scripts.
 - `rules.js`: filtering decisions (shared by the page script, the popup and the tests).
-- `content.js` / `content.css`: runs on YouTube; reads each video card, hides it or not, blocks the player, and learns channels.
-- `popup.html` / `popup.js` / `popup.css`: the allow/block list manager.
-- `background.js`: fills in default settings on install.
+- `content.js` / `content.css`: runs on YouTube; reads each video card, hides it or not, and blocks the player.
+- `popup.html` / `popup.js` / `popup.css`: PIN lock and block list manager.
+- `background.js`: fills in default settings and removes old ones on install or update.
 
 ## Tests
 

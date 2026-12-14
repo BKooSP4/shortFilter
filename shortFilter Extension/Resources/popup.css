@@ -42,3 +42,13 @@ textarea { width: 100%; margin-top: 8px; font: 12px ui-monospace, monospace; }
 .switch input:checked + span { background: var(--allow); }
 .switch input:checked + span::after { transform: translateX(18px); }
 .opt > span { flex: 1; min-width: 0; }
+/* PIN lock screen */
+.lock { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px 8px; }
+.lock .brand { margin-bottom: 4px; }
+.lock-msg { margin: 8px 0 12px; font-weight: 600; }
+#lock-form { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 220px; }
+#lock-form input { font: inherit; font-size: 20px; letter-spacing: .3em; text-align: center; padding: 8px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+#lock-form button { padding: 8px; font-weight: 600; background: var(--accent); color: #fff; border: 0; }
+.lock-err { color: var(--deny); min-height: 1.2em; margin: 8px 0 0; font-size: 13px; }
+[hidden] { display: none !important; }
