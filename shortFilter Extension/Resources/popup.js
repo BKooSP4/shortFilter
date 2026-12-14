@@ -272,8 +272,8 @@
     const n = sel.length;
     $("allow-current").disabled = $("deny-current").disabled = !n;
     $("current-label").textContent = !choices.length && !n ? "Channel"
-      : mainChannel ? (tabStatus && tabStatus.video ? "Channel of this video, then others on this page" : "This channel, then others on this page")
-      : "Channels on screen, top first — tick any you want";
+      : mainChannel ? (tabStatus && tabStatus.video ? "This video's channel" : "This channel") + (choices.length > 1 ? " + page" : "")
+      : "On screen, top first";
     $("current-name").hidden = choices.length > 0;
     if (!choices.length && !n) {
       $("current-name").textContent = "Open a video or channel on YouTube, then open shortFilter to allow or block it here.";
@@ -311,6 +311,7 @@
     const who = res.signedIn ? (state.allowOnly ? "<b>Signed in</b> — showing only your Allow list."
                                                 : "<b>Signed in</b> — showing everything except Shorts and blocked channels.")
                              : "<b>Signed out</b> — " + (state.blockSignedOut ? "YouTube opens the “You” page so you can sign in." : "blocking is off.");
+    $("status").dataset.state = res.signedIn && state.enabled ? "on" : "off";
     $("status").innerHTML = who + (res.signedIn && res.stats ? " " + res.stats.hidden + " hidden on this page." : "");
   }
 
@@ -323,6 +324,7 @@
     let granted = null;
     try { granted = await api.permissions.contains({ origins: YT_ORIGINS }); } catch (e) { /* not supported */ }
     $("fix").hidden = false;
+    $("status").dataset.state = "warn";
     $("grant").hidden = granted !== false;
     $("reload").hidden = !onYouTube || !activeTab;
     if (url && !onYouTube) {

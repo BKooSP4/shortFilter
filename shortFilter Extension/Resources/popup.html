@@ -8,107 +8,149 @@
   <script src="popup.js" defer></script>
 </head>
 <body>
-  <!-- PIN lock: shown every time the popup opens -->
-  <section id="lock" class="lock">
-    <div class="brand">shortFilter</div>
-    <p id="lock-msg" class="lock-msg">Enter your PIN</p>
-    <form id="lock-form">
-      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8"
-             autocomplete="off" placeholder="PIN" aria-label="PIN">
-      <input id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8"
-             autocomplete="off" placeholder="Repeat PIN" aria-label="Repeat PIN" hidden>
-      <button type="submit" id="lock-btn">Unlock</button>
-    </form>
-    <p id="lock-err" class="lock-err" role="alert"></p>
-    <p id="lock-hint" class="hint"></p>
-  </section>
+  <!-- Brand mark, reused by the lock screen and the header -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="sf-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff5a4e"/><stop offset="1" stop-color="#d4145a"/>
+      </linearGradient>
+      <symbol id="sf-logo" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="15" fill="url(#sf-grad)"/>
+        <path d="M32 12 L49 18.5 V31 C49 42 41.8 49.6 32 53 C22.2 49.6 15 42 15 31 V18.5 Z" fill="#fff" opacity=".96"/>
+        <path d="M27.5 24.5 L40 32 L27.5 39.5 Z" fill="url(#sf-grad)"/>
+      </symbol>
+    </defs>
+  </svg>
 
-  <div id="main" hidden>
-    <header>
-      <div class="brand">shortFilter</div>
-      <label class="switch" title="Turn filtering on or off">
-        <input type="checkbox" id="enabled"><span></span>
-      </label>
-    </header>
-
-    <section id="status" class="status">Checking this page…</section>
-    <section id="fix" class="card" hidden>
-      <div id="fix-msg" class="small"></div>
-      <div class="row">
-        <button id="grant" hidden>Allow on YouTube</button>
-        <button id="reload" hidden>Reload page</button>
-      </div>
-    </section>
-
-    <section id="current" class="card">
-      <div class="pickhead">
-        <div class="small" id="current-label">This channel</div>
-        <span id="pick-bulk" hidden><button class="link" id="pick-all">Select all</button><button class="link" id="pick-none">None</button></span>
-      </div>
-      <div id="current-name" class="current-name"></div>
-      <div id="pick" class="picklist" hidden role="group" aria-label="Channels on this page"></div>
-      <div class="row">
-        <button id="allow-current" class="allow">Allow channel</button>
-        <button id="deny-current" class="deny">Block channel</button>
-      </div>
-    </section>
-
-    <nav class="tabs">
-      <button data-tab="deny" class="active">Block</button>
-      <button data-tab="allow">Allow</button>
-      <button data-tab="settings">Settings</button>
-    </nav>
-
-    <section class="tab" id="tab-deny">
-      <p class="hint">Blocked channels and keywords are hidden everywhere on YouTube, and their videos can't be played.</p>
-      <form class="add" data-list="deny">
-        <input name="value" placeholder="Add a keyword, e.g. prank" autocomplete="off" autocapitalize="off" aria-label="Keyword">
-        <button type="submit">Add</button>
+  <div class="wrap">
+    <!-- PIN lock: shown every time the popup opens -->
+    <section id="lock" class="lock">
+      <svg class="logo logo-lg" aria-hidden="true"><use href="#sf-logo"/></svg>
+      <h1 class="lock-title">shortFilter</h1>
+      <p id="lock-msg" class="lock-msg">Enter your PIN</p>
+      <form id="lock-form">
+        <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8"
+               autocomplete="off" placeholder="PIN" aria-label="PIN">
+        <input id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8"
+               autocomplete="off" placeholder="Repeat PIN" aria-label="Repeat PIN" hidden>
+        <button type="submit" id="lock-btn" class="primary big">Unlock</button>
       </form>
-      <h3>Channels</h3><ul id="denyChannels" class="list"></ul>
-      <h3>Keywords</h3><ul id="denyKeywords" class="list"></ul>
-      <div class="row end"><button class="danger" id="clear-deny">Clear all</button></div>
+      <p id="lock-err" class="lock-err" role="alert"></p>
+      <p id="lock-hint" class="hint center"></p>
     </section>
 
-    <section class="tab" id="tab-allow" hidden>
-      <label class="opt only"><input type="checkbox" id="allowOnly"> <span><b>Only show channels on this list</b></span></label>
-      <p class="hint" id="allow-hint"></p>
-      <p class="lock-err" id="allow-err" role="alert"></p>
-      <form class="add" data-list="allow">
-        <input name="value" placeholder="Add a keyword, e.g. prank" autocomplete="off" autocapitalize="off" aria-label="Keyword">
-        <button type="submit">Add</button>
-      </form>
-      <h3>Channels</h3><ul id="allowChannels" class="list"></ul>
-      <h3>Keywords</h3><ul id="allowKeywords" class="list"></ul>
-      <div class="row end"><button class="danger" id="clear-allow">Clear all</button></div>
-    </section>
+    <div id="main" hidden>
+      <header class="top">
+        <div class="brand">
+          <svg class="logo" aria-hidden="true"><use href="#sf-logo"/></svg>
+          <span>shortFilter</span>
+        </div>
+        <input type="checkbox" id="enabled" class="toggle" title="Turn filtering on or off" aria-label="Turn filtering on or off">
+      </header>
 
-    <section class="tab" id="tab-settings" hidden>
-      <label class="opt"><input type="checkbox" id="blockSignedOut"> <span>Signed out: go straight to the “You” page to sign in</span></label>
-      <label class="opt"><input type="checkbox" id="hideShorts"> <span>Hide Shorts everywhere</span></label>
-      <label class="opt"><input type="checkbox" id="restrictedMode"> <span>Restricted Mode (about PG-13): hide mature videos and block 18+ videos</span></label>
-      <label class="opt">Sign-in detection
-        <select id="signInMode">
-          <option value="auto">Automatic</option>
-          <option value="in">Always treat me as signed in</option>
-          <option value="out">Always treat me as signed out</option>
-        </select>
-      </label>
-      <div class="row">
-        <button id="change-pin">Change PIN</button>
-        <button id="export">Export lists</button>
-        <button id="import">Import lists</button>
-      </div>
-      <textarea id="io" rows="5" hidden placeholder="Paste exported JSON here, then press Import again"></textarea>
-      <div class="reset">
-        <button class="danger" id="reset-all">Reset everything</button>
+      <section id="status" class="status">Checking this page…</section>
+      <section id="fix" class="card warn" hidden>
+        <div id="fix-msg" class="fix-msg"></div>
+        <div class="row">
+          <button id="grant" class="primary" hidden>Allow on YouTube</button>
+          <button id="reload" hidden>Reload page</button>
+        </div>
+      </section>
+
+      <section id="current" class="card">
+        <div class="pickhead">
+          <div class="eyebrow" id="current-label">This channel</div>
+          <span id="pick-bulk" class="bulk" hidden><button class="link" id="pick-all">Select all</button><button class="link" id="pick-none">None</button></span>
+        </div>
+        <div id="current-name" class="current-name"></div>
+        <div id="pick" class="picklist" hidden role="group" aria-label="Channels on this page"></div>
+        <div class="row two">
+          <button id="allow-current" class="tint-allow">Allow channel</button>
+          <button id="deny-current" class="tint-deny">Block channel</button>
+        </div>
+      </section>
+
+      <nav class="tabs" role="tablist">
+        <button data-tab="deny" class="active">Block</button>
+        <button data-tab="allow">Allow</button>
+        <button data-tab="settings">Settings</button>
+      </nav>
+
+      <section class="tab" id="tab-deny">
+        <p class="hint">Blocked channels and keywords are hidden everywhere on YouTube, and their videos can't be played.</p>
+        <form class="add" data-list="deny">
+          <input name="value" placeholder="Add a keyword, e.g. prank" autocomplete="off" autocapitalize="off" aria-label="Keyword">
+          <button type="submit" class="primary">Add</button>
+        </form>
+        <h3>Channels</h3><ul id="denyChannels" class="list"></ul>
+        <h3>Keywords</h3><ul id="denyKeywords" class="list"></ul>
+        <div class="row end"><button class="danger" id="clear-deny">Clear all</button></div>
+      </section>
+
+      <section class="tab" id="tab-allow" hidden>
+        <div class="group">
+          <label class="item">
+            <span class="item-text"><b>Only show channels on this list</b></span>
+            <input type="checkbox" id="allowOnly" class="toggle">
+          </label>
+        </div>
+        <p class="hint" id="allow-hint"></p>
+        <p class="lock-err" id="allow-err" role="alert"></p>
+        <form class="add" data-list="allow">
+          <input name="value" placeholder="Add a keyword, e.g. science" autocomplete="off" autocapitalize="off" aria-label="Keyword">
+          <button type="submit" class="primary">Add</button>
+        </form>
+        <h3>Channels</h3><ul id="allowChannels" class="list"></ul>
+        <h3>Keywords</h3><ul id="allowKeywords" class="list"></ul>
+        <div class="row end"><button class="danger" id="clear-allow">Clear all</button></div>
+      </section>
+
+      <section class="tab" id="tab-settings" hidden>
+        <h3>Filtering</h3>
+        <div class="group">
+          <label class="item">
+            <span class="item-text"><b>Hide Shorts</b><small>Everywhere on YouTube</small></span>
+            <input type="checkbox" id="hideShorts" class="toggle">
+          </label>
+          <label class="item">
+            <span class="item-text"><b>Restricted Mode</b><small>About PG-13: hides mature videos and blocks 18+ videos</small></span>
+            <input type="checkbox" id="restrictedMode" class="toggle">
+          </label>
+          <label class="item">
+            <span class="item-text"><b>Sign in first</b><small>Signed out: go straight to the “You” page to sign in</small></span>
+            <input type="checkbox" id="blockSignedOut" class="toggle" aria-label="Signed out: go straight to the “You” page to sign in">
+          </label>
+          <label class="item">
+            <span class="item-text"><b>Sign-in detection</b></span>
+            <select id="signInMode">
+              <option value="auto">Automatic</option>
+              <option value="in">Always signed in</option>
+              <option value="out">Always signed out</option>
+            </select>
+          </label>
+        </div>
+
+        <h3>PIN &amp; lists</h3>
+        <div class="group">
+          <button class="item action" id="change-pin">Change PIN</button>
+          <button class="item action" id="export">Export lists</button>
+          <button class="item action" id="import">Import lists</button>
+        </div>
+        <textarea id="io" rows="5" hidden placeholder="Paste exported JSON here, then press Import again"></textarea>
+
+        <div class="group danger-zone">
+          <button class="item action danger" id="reset-all">Reset everything</button>
+        </div>
         <p class="hint">Puts every setting back to its default and empties the Block and Allow lists. Your PIN stays.</p>
-      </div>
-    </section>
+      </section>
+    </div>
   </div>
+
   <div id="confirm-allow" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="ca-title">
     <div class="modal-box">
-      <div class="modal-icon" aria-hidden="true">⚠️</div>
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg>
+      </div>
       <h2 id="ca-title">Only show your Allow list?</h2>
       <p>When signed in, YouTube will show <b>only the channels and keywords on your Allow list</b>.</p>
       <p>Everything else is hidden, including YouTube's <b>recommendations</b>, so you won't discover new channels.</p>
