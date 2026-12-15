@@ -16,7 +16,9 @@
     "ytd-reel-item-renderer", "ytd-playlist-video-renderer", "ytd-movie-renderer", "yt-lockup-view-model",
     "ytm-rich-item-renderer", "ytm-video-with-context-renderer", "ytm-compact-video-renderer", "ytm-video-card-renderer",
     "ytm-playlist-renderer", "ytm-compact-playlist-renderer", "ytm-radio-renderer", "ytm-reel-item-renderer",
-    "ytm-shorts-lockup-view-model", "ytm-shorts-lockup-view-model-v2", "ytm-playlist-video-renderer", "ytm-media-item"
+    "ytm-shorts-lockup-view-model", "ytm-shorts-lockup-view-model-v2", "ytm-playlist-video-renderer", "ytm-media-item",
+    // Channel cards in search results: they are channels, so the block list applies to them too.
+    "ytm-compact-channel-renderer", "ytd-channel-renderer", "ytd-compact-channel-renderer"
   ].join(",");
   // Containers that should disappear when everything inside them is hidden.
   const SHELF_SEL = [

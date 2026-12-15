@@ -10,7 +10,8 @@ html.sf-on :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-ren
   ytd-reel-item-renderer, ytd-playlist-video-renderer, ytd-movie-renderer, yt-lockup-view-model,
   ytm-rich-item-renderer, ytm-video-with-context-renderer, ytm-compact-video-renderer, ytm-video-card-renderer,
   ytm-playlist-renderer, ytm-compact-playlist-renderer, ytm-radio-renderer, ytm-reel-item-renderer,
-  ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, ytm-playlist-video-renderer, ytm-media-item)
+  ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, ytm-playlist-video-renderer, ytm-media-item,
+  ytm-compact-channel-renderer, ytd-channel-renderer, ytd-compact-channel-renderer)
   :not([data-sf-ok]):not([data-sf-ok] *) {
   display: none !important;
 }
@@ -23,7 +24,8 @@ html.sf-out :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-re
   ytm-rich-item-renderer, ytm-video-with-context-renderer, ytm-compact-video-renderer, ytm-video-card-renderer,
   ytm-playlist-renderer, ytm-compact-playlist-renderer, ytm-radio-renderer, ytm-reel-item-renderer,
   ytm-reel-shelf-renderer, ytm-rich-section-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2,
-  ytm-media-item, ytm-shelf-renderer, ytm-horizontal-card-list-renderer),
+  ytm-media-item, ytm-compact-channel-renderer, ytd-channel-renderer, ytd-compact-channel-renderer,
+  ytm-shelf-renderer, ytm-horizontal-card-list-renderer),
 html.sf-out ytd-watch-flexy #secondary,
 html.sf-out ytd-watch-flexy #related,
 html.sf-out ytd-feed-filter-chip-bar-renderer,
