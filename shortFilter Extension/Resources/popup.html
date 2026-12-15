@@ -83,6 +83,7 @@
 
       <section class="tab" id="tab-deny">
         <p class="hint">Blocked channels and keywords are hidden everywhere on YouTube, and their videos can't be played.</p>
+        <input type="search" class="list-search" data-scope="deny" placeholder="Search blocked list" autocomplete="off" autocapitalize="off" aria-label="Search blocked list">
         <form class="add" data-list="deny">
           <input name="value" placeholder="Add a keyword, e.g. prank" autocomplete="off" autocapitalize="off" aria-label="Keyword">
           <button type="submit" class="primary">Add</button>
@@ -100,6 +101,7 @@
         </div>
         <p class="hint" id="allow-hint"></p>
         <p class="lock-err" id="allow-err" role="alert"></p>
+        <input type="search" class="list-search" data-scope="allow" placeholder="Search allowed list" autocomplete="off" autocapitalize="off" aria-label="Search allowed list">
         <form class="add" data-list="allow">
           <input name="value" placeholder="Add a keyword, e.g. science" autocomplete="off" autocapitalize="off" aria-label="Keyword">
           <button type="submit" class="primary">Add</button>

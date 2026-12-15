@@ -143,6 +143,12 @@ input.toggle:checked::after { transform: translateX(20px); }
 }
 .add input:focus { border-color: var(--accent); }
 .add input::placeholder { color: var(--faint); }
+.list-search {
+  width: 100%; box-sizing: border-box; font: inherit; padding: 10px 14px; margin: 0 0 8px; border-radius: 12px;
+  border: 1.5px solid transparent; background: var(--card); color: var(--fg); box-shadow: var(--shadow); outline: none;
+}
+.list-search:focus { border-color: var(--accent); }
+.list-search::placeholder { color: var(--faint); }
 h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 18px 4px 6px; }
 .list { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow-y: auto; background: var(--card); border-radius: 12px; box-shadow: var(--shadow); }
 .list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 10px 14px; position: relative; }

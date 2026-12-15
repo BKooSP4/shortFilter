@@ -103,18 +103,34 @@
     li.append(span, x);
     return li;
   }
+  // Search boxes above the Block and Allow lists: they narrow the shown entries of that tab only.
+  const listQuery = { deny: "", allow: "" };
   function renderList(key) {
     const ul = $(key); ul.innerHTML = "";
     const arr = state[key];
+    const scope = key.indexOf("deny") === 0 ? "deny" : "allow";
+    const q = R.norm(listQuery[scope]);
+    const shown = arr.map((v, i) => ({ v, i })).filter(x => !q || R.norm(x.v).indexOf(q) !== -1);
     if (!arr.length) {
       const li = document.createElement("li"); li.className = "empty";
-      li.textContent = key.indexOf("deny") === 0 ? "Nothing blocked yet" : "Nothing allowed yet"; ul.append(li);
+      li.textContent = scope === "deny" ? "Nothing blocked yet" : "Nothing allowed yet"; ul.append(li);
       return;
     }
-    arr.forEach((v, i) => ul.append(listItem(v, () => {
+    if (!shown.length) {
+      const li = document.createElement("li"); li.className = "empty";
+      li.textContent = "No match for “" + listQuery[scope].trim() + "”"; ul.append(li);
+      return;
+    }
+    shown.forEach(({ v, i }) => ul.append(listItem(v, () => {
       const copy = state[key].slice(); copy.splice(i, 1); save({ [key]: copy });
     })));
   }
+  document.querySelectorAll(".list-search").forEach(input => {
+    input.addEventListener("input", () => {
+      listQuery[input.dataset.scope] = input.value;
+      LISTS.forEach(renderList);
+    });
+  });
   function render() {
     if (!unlocked) return;
     TOGGLES.forEach(k => { $(k).checked = !!state[k]; });
