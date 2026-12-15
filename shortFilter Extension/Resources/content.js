@@ -107,16 +107,25 @@
   function pageChannels() {
     const vh = window.innerHeight || document.documentElement.clientHeight || 800;
     const rows = [];
+    let order = 0;
     for (const el of document.querySelectorAll(TILE_SEL)) {
       if (el.parentElement && el.parentElement.closest(TILE_SEL)) continue;
       const r = el.getBoundingClientRect();
-      if (!r.height) continue;                       // hidden (blocked) or not laid out
+      // Hidden by TubeSieve (its own tile or a shelf around it) have no size, but their channel still counts.
+      const filtered = !!el.closest("[data-sf-hide]");
+      if (!r.height && !filtered) continue;          // not laid out yet
       const it = el.__sfItem || readTile(el);
       if (!it.channelHandle && !it.channelName) continue;
+      order++;
+      if (filtered) {
+        // After every visible channel, in page order.
+        rows.push({ it, onScreen: false, hidden: true, top: order, dist: 1e12 });
+        continue;
+      }
       const onScreen = r.bottom > 0 && r.top < vh;
       // Distance from the visible area: 0 when on screen, else how far above / below it is.
       const dist = onScreen ? 0 : (r.top >= vh ? r.top - vh : -r.bottom);
-      rows.push({ it, onScreen, top: r.top, dist });
+      rows.push({ it, onScreen, hidden: false, top: r.top, dist });
     }
     rows.sort((a, b) => (a.dist - b.dist) || (a.top - b.top));
     const seen = new Set(), out = [];
@@ -125,7 +134,7 @@
       const key = it.channelHandle ? "@" + R.norm(it.channelHandle) : R.norm(it.channelName);
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push({ channelHandle: it.channelHandle, channelName: it.channelName, onScreen: row.onScreen });
+      out.push({ channelHandle: it.channelHandle, channelName: it.channelName, onScreen: row.onScreen, hidden: row.hidden });
       if (out.length >= PICK_MAX) break;
     }
     return out;
@@ -192,6 +201,95 @@
   }
 
   // ---------- watch / shorts page ----------
+  // Collaborators: YouTube keeps the full "Collaborators" list in the page data (the owner line only shows "X and N more").
+  // Only trusted when it includes the channel we read from the page, so a stale list from an earlier video is ignored.
+  // Content scripts can't see the page's own variables, so read YouTube's JSON from its <script> text instead.
+  let initialCache = { key: "", data: null };
+  function initialDataFromScripts() {
+    if (initialCache.key === location.href && initialCache.data) return initialCache.data;
+    for (const sc of document.scripts) {
+      if (sc.src) continue;
+      const t = sc.textContent || "";
+      const i = t.indexOf("ytInitialData");
+      if (i < 0) continue;
+      const eq = t.indexOf("=", i);
+      if (eq < 0) continue;
+      // Mobile pages store it as a JS string literal: ytInitialData = '{\x22…' (decode, then parse).
+      const quote = t.slice(eq + 1).match(/^\s*'/);
+      if (quote) {
+        let body = "";
+        for (let j = t.indexOf("'", eq) + 1; j < t.length; j++) {
+          const c = t[j];
+          if (c === "\\") {
+            const n = t[j + 1];
+            if (n === "x") { body += String.fromCharCode(parseInt(t.substr(j + 2, 2), 16)); j += 3; }
+            else { body += n; j += 1; }
+          } else if (c === "'") break;
+          else body += c;
+        }
+        try {
+          const data = JSON.parse(body);
+          initialCache = { key: location.href, data };
+          return data;
+        } catch (e) { return null; }
+      }
+      const start = t.indexOf("{", eq);
+      if (start < 0 || start - eq > 5) continue;                    // expect: ytInitialData = {
+      let depth = 0, inStr = false, esc = false;
+      for (let k = start; k < t.length; k++) {
+        const ch = t[k];
+        if (inStr) { if (esc) esc = false; else if (ch === "\\") esc = true; else if (ch === '"') inStr = false; continue; }
+        if (ch === '"') inStr = true;
+        else if (ch === "{") depth++;
+        else if (ch === "}" && --depth === 0) {
+          try {
+            const data = JSON.parse(t.slice(start, k + 1));
+            initialCache = { key: location.href, data };
+            return data;
+          } catch (e) { return null; }
+        }
+      }
+    }
+    return null;
+  }
+  function readCollaborators(mainHandle, mainName) {
+    const data = initialDataFromScripts();
+    if (!data) return [];
+    const same = (a, b) => (a.channelHandle && b.channelHandle) ? R.norm(a.channelHandle) === R.norm(b.channelHandle)
+      : R.norm(a.channelName) === R.norm(b.channelName);
+    const mainItem = { channelHandle: mainHandle || "", channelName: mainName || "" };
+    // Each "Collaborators" dialog in the page data is one list; keep the one that holds the channel we are on.
+    // (Other lists belong to other videos, e.g. recommendations.)
+    const lists = [];
+    const walk = (o, depth) => {
+      if (!o || typeof o !== "object" || depth > 40) return;
+      // Desktop: dialogViewModel { header, customContent.listViewModel }. Mobile: a sheet { header, content.listViewModel }.
+      const box = o.dialogViewModel || o.sheetViewModel;
+      if (box && box.header && JSON.stringify(box.header).indexOf("Collaborators") !== -1) {
+        const lv = (box.customContent && box.customContent.listViewModel) || (box.content && box.content.listViewModel);
+        const items = (lv && lv.listItems) || [];
+        const list = [];
+        for (const it of items) {
+          const v = it.listItemViewModel || {};
+          const name = ((v.title && v.title.content) || "").replace(/\s+/g, " ").trim();
+          const sub = ((v.subtitle && v.subtitle.content) || "").replace(/[‎⁦-⁩]/g, "");
+          const m = sub.match(/@([^\s•]+)/);
+          const handle = m ? m[1] : "";
+          if (name || handle) list.push({ channelHandle: handle, channelName: name });
+        }
+        lists.push(list);
+        return;
+      }
+      for (const k in o) walk(o[k], depth + 1);
+    };
+    walk(data, 0);
+    const mine = lists.find(list => list.some(c => same(c, mainItem)));
+    if (!mine) return [];                                      // stale or unrelated: do not guess
+    const out = [];
+    for (const c of mine) if (!same(c, mainItem) && !out.some(o => same(o, c))) out.push(c);
+    return out.slice(0, 50);
+  }
+
   function readCurrentVideo() {
     const page = currentPage();
     const ownerLink = document.querySelector(
@@ -250,7 +348,8 @@
       channelName: channelName.replace(/\s+/g, " ").trim(),
       channelHandle,
       isShort: page === "shorts",
-      ageRestricted: isAgeRestricted(id)
+      ageRestricted: isAgeRestricted(id),
+      collaborators: page === "watch" ? readCollaborators(channelHandle, channelName.replace(/\s+/g, " ").trim()) : []
     };
   }
 

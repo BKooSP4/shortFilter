@@ -98,6 +98,9 @@ button.link { background: none; padding: 4px 6px; font-size: 13px; font-weight: 
 .picktag { flex: none; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 3px 8px; border-radius: 99px; }
 .picktag.deny { color: var(--deny); background: var(--deny-t); }
 .picktag.allow { color: var(--allow); background: var(--allow-t); }
+.picktag.hidden { color: var(--muted); background: var(--line); }
+.picktag.collab { color: var(--accent); background: var(--line); }
+.pickrow.hidden-row .pickname { color: var(--muted); }
 
 /* round iOS-style check */
 .pickrow input[type="checkbox"] {

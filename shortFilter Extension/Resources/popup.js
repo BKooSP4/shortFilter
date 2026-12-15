@@ -263,8 +263,10 @@
       const name = document.createElement("span");
       name.className = "pickname"; name.textContent = chLabel(c);
       row.append(cb, name);
-      const tag = onList("denyChannels", c) ? ["blocked", "deny"] : onList("allowChannels", c) ? ["allowed", "allow"] : null;
+      const tag = onList("denyChannels", c) ? ["blocked", "deny"] : onList("allowChannels", c) ? ["allowed", "allow"]
+        : c.collab ? ["collab", "collab"] : c.hidden ? ["hidden", "hidden"] : null;
       if (tag) { const t = document.createElement("span"); t.className = "picktag " + tag[1]; t.textContent = tag[0]; row.append(t); }
+      if (c.hidden) row.classList.add("hidden-row");
       if (mainChannel && i === 0) row.classList.add("main");
       box.append(row);
     });
@@ -398,7 +400,13 @@
       renderStatus();
       const v = res.video || res.channel;
       mainChannel = v && (v.channelHandle || v.channelName) ? { channelHandle: v.channelHandle, channelName: v.channelName } : null;
-      choices = (mainChannel ? [mainChannel] : []).concat((res.channels || []).filter(c => !mainChannel || !same(c, mainChannel)));
+      // Main channel, then the video's collaborators, then the other channels on the page (no repeats).
+      const collabs = ((v && v.collaborators) || []).map(c => Object.assign({ collab: true }, c));
+      choices = [];
+      for (const c of (mainChannel ? [mainChannel] : []).concat(collabs, res.channels || [])) {
+        if (choices.some(x => same(x, c))) continue;
+        choices.push(c);
+      }
       // The video you're watching, or else the topmost video on screen, is picked for you.
       current = mainChannel || choices[0] || null;
       checked = new Set(choices.length ? [0] : []);
