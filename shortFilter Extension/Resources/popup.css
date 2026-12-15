@@ -149,6 +149,17 @@ input.toggle:checked::after { transform: translateX(20px); }
 }
 .list-search:focus { border-color: var(--accent); }
 .list-search::placeholder { color: var(--faint); }
+.reset-list {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 16px 0 6px;
+  padding: 13px 16px; border: 0; border-radius: 14px; background: var(--deny-t); color: var(--deny);
+  font: inherit; font-size: 15px; font-weight: 600; letter-spacing: -.01em; cursor: pointer;
+}
+.reset-list svg { flex: none; }
+.reset-list:active:not(:disabled) { transform: scale(.98); opacity: .85; }
+.reset-list span { line-height: 1; }
+#confirm-reset #cr-ok { background: var(--deny); color: #fff; font-weight: 600; }
+#confirm-reset #cr-ok:active:not(:disabled) { opacity: .85; }
+#confirm-reset .modal-icon { color: var(--deny); background: var(--deny-t); }
 h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 18px 4px 6px; }
 .list { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow-y: auto; background: var(--card); border-radius: 12px; box-shadow: var(--shadow); }
 .list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 10px 14px; position: relative; }

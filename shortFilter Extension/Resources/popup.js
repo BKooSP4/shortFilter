@@ -121,9 +121,17 @@
       li.textContent = "No match for “" + listQuery[scope].trim() + "”"; ul.append(li);
       return;
     }
-    shown.forEach(({ v, i }) => ul.append(listItem(v, () => {
-      const copy = state[key].slice(); copy.splice(i, 1); save({ [key]: copy });
-    })));
+    shown.forEach(({ v, i }) => ul.append(listItem(v, () => removeAt(key, i))));
+  }
+  // Same path the X button uses: remove one entry and save.
+  function removeAt(key, i) {
+    const copy = state[key].slice(); copy.splice(i, 1);
+    return save({ [key]: copy });
+  }
+  // Reset calls removeAt(key, 0) until the list is empty, one save per entry.
+  function clearList(key) {
+    if (!state[key].length) return Promise.resolve();
+    return removeAt(key, 0).then(() => clearList(key));
   }
   document.querySelectorAll(".list-search").forEach(input => {
     input.addEventListener("input", () => {
@@ -214,7 +222,10 @@
     const d = R.withDefaults({});
     const patch = {};
     Object.keys(d).forEach(k => { if (k !== "pinSalt" && k !== "pinHash") patch[k] = d[k]; });
-    save(patch);
+    // The four lists are emptied one entry at a time (same path as the X button); other settings are saved in one write.
+    const lists = ["denyChannels", "denyKeywords", "allowChannels", "allowKeywords"];
+    lists.forEach(k => delete patch[k]);
+    save(patch).then(() => lists.reduce((p, k) => p.then(() => clearList(k)), Promise.resolve()));
   });
 
   // Reset one tab's lists (channels and keywords). Asks first with Cancel / Reset; the allow-only setting is kept.
@@ -236,9 +247,7 @@
     $("confirm-reset").hidden = true;
     if (ok && resetScope) {
       const keys = resetScope === "deny" ? ["denyChannels", "denyKeywords"] : ["allowChannels", "allowKeywords"];
-      const patch = {};
-      keys.forEach(k => { patch[k] = []; });
-      save(patch);
+      keys.reduce((p, k) => p.then(() => clearList(k)), Promise.resolve());
     }
     resetScope = null;
   }
