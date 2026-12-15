@@ -5,18 +5,18 @@
   ],
   "products" : [
     {
-      "displayPrice" : "4.99",
+      "displayPrice" : "9.99",
       "familyShareable" : false,
       "internalID" : "6747000001",
       "localizations" : [
         {
-          "description" : "Unlock shortFilter for good. One-time purchase, no subscription.",
-          "displayName" : "Unlock shortFilter",
+          "description" : "Unlock TubeSieve for good. One-time purchase, no subscription.",
+          "displayName" : "Unlock TubeSieve",
           "locale" : "en_US"
         }
       ],
       "productID" : "KUMA.shortFilter.unlock",
-      "referenceName" : "Unlock shortFilter",
+      "referenceName" : "Unlock TubeSieve",
       "type" : "NonConsumable"
     }
   ],
