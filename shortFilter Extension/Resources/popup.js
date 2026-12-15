@@ -196,13 +196,30 @@
       run();
     });
   }
+  // "Clear all" asks first in a dialog with Cancel and OK (a timed double tap was too easy to miss).
   const count = keys => keys.reduce((n, k) => n + state[k].length, 0);
+  let pendingClear = null;
+  function closeClearConfirm() {
+    $("confirm-clear").hidden = true;
+    pendingClear = null;
+  }
   [["deny", "Block"], ["allow", "Allow"]].forEach(([k, name]) => {
     const keys = [k + "Channels", k + "Keywords"];
-    confirmTap($("clear-" + k),
-      () => count(keys) ? "Tap again to clear " + count(keys) + " from " + name : "",
-      () => save(k === "allow" ? { allowChannels: [], allowKeywords: [], allowOnly: false } : { denyChannels: [], denyKeywords: [] }));
+    $("clear-" + k).addEventListener("click", () => {
+      const n = count(keys);
+      if (!n) return;
+      pendingClear = () => save(k === "allow" ? { allowChannels: [], allowKeywords: [], allowOnly: false } : { denyChannels: [], denyKeywords: [] });
+      $("cc-message").textContent = "This removes " + n + " " + (n === 1 ? "entry" : "entries") + " from your " + name + " list. This can't be undone.";
+      $("confirm-clear").hidden = false;
+    });
   });
+  $("cc-ok").addEventListener("click", () => {
+    const run = pendingClear;
+    closeClearConfirm();
+    if (run) run();
+  });
+  $("cc-cancel").addEventListener("click", closeClearConfirm);
+  $("confirm-clear").addEventListener("click", e => { if (e.target === e.currentTarget) closeClearConfirm(); });
   confirmTap($("reset-all"), "Tap again to reset everything", () => {
     const d = R.withDefaults({});
     const patch = {};
