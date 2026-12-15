@@ -217,6 +217,35 @@
     save(patch);
   });
 
+  // Reset one tab's lists (channels and keywords). Asks first with Cancel / Reset; the allow-only setting is kept.
+  let resetScope = null;
+  document.querySelectorAll(".reset-list").forEach(btn => {
+    btn.addEventListener("click", () => {
+      resetScope = btn.dataset.scope;
+      const deny = resetScope === "deny";
+      $("cr-title").textContent = deny ? "Reset block list?" : "Reset allow list?";
+      let text = deny
+        ? "This removes every blocked channel and keyword. Their videos will show again."
+        : "This removes every channel and keyword on your Allow list.";
+      if (!deny && state.allowOnly) text += " Only show channels on this list is on, so everything will be hidden until you add channels again.";
+      $("cr-text").textContent = text;
+      $("confirm-reset").hidden = false;
+    });
+  });
+  function closeReset(ok) {
+    $("confirm-reset").hidden = true;
+    if (ok && resetScope) {
+      const keys = resetScope === "deny" ? ["denyChannels", "denyKeywords"] : ["allowChannels", "allowKeywords"];
+      const patch = {};
+      keys.forEach(k => { patch[k] = []; });
+      save(patch);
+    }
+    resetScope = null;
+  }
+  $("cr-ok").addEventListener("click", () => closeReset(true));
+  $("cr-cancel").addEventListener("click", () => closeReset(false));
+  $("confirm-reset").addEventListener("click", e => { if (e.target === e.currentTarget) closeReset(false); });
+
   $("export").addEventListener("click", () => {
     const io = $("io"); io.hidden = false;
     const out = {};
