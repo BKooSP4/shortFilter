@@ -202,34 +202,25 @@
   }));
 
   // Export / import the block list
-  // Destructive buttons need a second tap within 4 s (confirm() isn't reliable in the iOS popup).
-  function confirmTap(btn, ask, run) {
-    const label = btn.textContent;
-    let timer = 0;
-    btn.addEventListener("click", () => {
-      if (!btn.classList.contains("armed")) {
-        const q = typeof ask === "function" ? ask() : ask;
-        if (!q) return;
-        btn.classList.add("armed"); btn.textContent = q;
-        timer = setTimeout(() => { btn.classList.remove("armed"); btn.textContent = label; }, 4000);
-        return;
-      }
-      clearTimeout(timer); btn.classList.remove("armed"); btn.textContent = label;
-      run();
-    });
-  }
-  confirmTap($("reset-all"), "Tap again to reset everything", () => {
+  // Reset buttons (lists and everything) ask first with Cancel / Reset in the confirm dialog.
+  // Reset one tab's lists (channels and keywords). Asks first with Cancel / Reset; the allow-only setting is kept.
+  let resetScope = null;
+  $("reset-all").addEventListener("click", () => {
+    resetScope = "all";
+    $("cr-title").textContent = "Reset everything?";
+    $("cr-text").textContent = "This resets every block and allow list, and all settings to their defaults. Your PIN stays the same.";
+    $("confirm-reset").hidden = false;
+  });
+  // Resets all settings except the PIN. The four lists are emptied one entry at a time (same path as the X button);
+  // other settings are saved in one write.
+  function resetEverything() {
     const d = R.withDefaults({});
     const patch = {};
     Object.keys(d).forEach(k => { if (k !== "pinSalt" && k !== "pinHash") patch[k] = d[k]; });
-    // The four lists are emptied one entry at a time (same path as the X button); other settings are saved in one write.
     const lists = ["denyChannels", "denyKeywords", "allowChannels", "allowKeywords"];
     lists.forEach(k => delete patch[k]);
-    save(patch).then(() => lists.reduce((p, k) => p.then(() => clearList(k)), Promise.resolve()));
-  });
-
-  // Reset one tab's lists (channels and keywords). Asks first with Cancel / Reset; the allow-only setting is kept.
-  let resetScope = null;
+    return save(patch).then(() => lists.reduce((p, k) => p.then(() => clearList(k)), Promise.resolve()));
+  }
   document.querySelectorAll(".reset-list").forEach(btn => {
     btn.addEventListener("click", () => {
       resetScope = btn.dataset.scope;
@@ -245,7 +236,9 @@
   });
   function closeReset(ok) {
     $("confirm-reset").hidden = true;
-    if (ok && resetScope) {
+    if (ok && resetScope === "all") {
+      resetEverything();
+    } else if (ok && resetScope) {
       const keys = resetScope === "deny" ? ["denyChannels", "denyKeywords"] : ["allowChannels", "allowKeywords"];
       keys.reduce((p, k) => p.then(() => clearList(k)), Promise.resolve());
     }
