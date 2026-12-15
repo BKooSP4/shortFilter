@@ -143,7 +143,8 @@
           <button class="item action" id="export">Export lists</button>
           <button class="item action" id="import">Import lists</button>
         </div>
-        <textarea id="io" rows="5" hidden placeholder="Paste exported JSON here, then press Import again"></textarea>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <p id="io-msg" class="io-msg" hidden></p>
 
         <div class="group danger-zone">
           <button class="item action danger" id="reset-all">Reset everything</button>

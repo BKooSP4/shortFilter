@@ -248,22 +248,49 @@
   $("cr-cancel").addEventListener("click", () => closeReset(false));
   $("confirm-reset").addEventListener("click", e => { if (e.target === e.currentTarget) closeReset(false); });
 
-  $("export").addEventListener("click", () => {
-    const io = $("io"); io.hidden = false;
+  // Lists move as a .json file: Export opens the share sheet (AirDrop, Files, Mail…), Import opens a file picker.
+  function ioMessage(text) {
+    const m = $("io-msg"); m.textContent = text; m.hidden = !text;
+  }
+  $("export").addEventListener("click", async () => {
     const out = {};
     LISTS.forEach(k => { out[k] = state[k]; });
-    io.value = JSON.stringify(out, null, 1); io.select();
+    const stamp = new Date().toISOString().slice(0, 10);
+    const file = new File([JSON.stringify(out, null, 1)], "TubeSieve-lists-" + stamp + ".json", { type: "application/json" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: "TubeSieve lists" });
+        ioMessage("Lists exported.");
+      } catch (e) {
+        if (e.name !== "AbortError") ioMessage("Could not export: " + e.message);
+      }
+      return;
+    }
+    ioMessage("Sharing files isn't available here. Update to a recent iOS version and try again.");
   });
   $("import").addEventListener("click", () => {
-    const io = $("io");
-    if (io.hidden || !io.value.trim()) { io.hidden = false; io.value = ""; io.focus(); return; }
+    $("import-file").value = "";
+    $("import-file").click();
+  });
+  $("import-file").addEventListener("change", async e => {
+    const f = e.target.files[0];
+    if (!f) return;
     try {
-      const data = JSON.parse(io.value), patch = {};
+      const data = JSON.parse(await f.text()), patch = {};
+      let added = 0;
       LISTS.forEach(k => {
-        if (Array.isArray(data[k])) patch[k] = Array.from(new Set(state[k].concat(data[k].map(String))));
+        if (Array.isArray(data[k])) {
+          const merged = Array.from(new Set(state[k].concat(data[k].map(String))));
+          added += merged.length - state[k].length;
+          patch[k] = merged;
+        }
       });
-      save(patch); io.value = ""; io.hidden = true;
-    } catch (e) { io.value = "Could not read that: " + e.message; }
+      if (!Object.keys(patch).length) throw new Error("no lists found in this file");
+      await save(patch);
+      ioMessage("Imported. " + added + " new " + (added === 1 ? "entry" : "entries") + " added.");
+    } catch (err) {
+      ioMessage("Could not import that file: " + err.message);
+    }
   });
 
   // ---------- current tab: status + one-tap block ----------
