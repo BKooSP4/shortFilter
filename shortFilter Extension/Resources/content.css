@@ -45,7 +45,9 @@ html.sf-noshorts :is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts]
   ytd-reel-item-renderer, ytm-reel-item-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2,
   grid-shelf-view-model),
 html.sf-noshorts ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.sf-noshorts ytd-guide-entry-renderer:has(a[href^="/shorts"]),
 html.sf-noshorts ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html.sf-noshorts ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
 html.sf-noshorts ytm-pivot-bar-item-renderer:has(.pivot-shorts),
 html.sf-noshorts yt-chip-cloud-chip-renderer:has(yt-formatted-string[title="Shorts"]) {
   display: none !important;
