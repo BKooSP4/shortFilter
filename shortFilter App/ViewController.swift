@@ -43,6 +43,13 @@ class ViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHan
         self.webView.scrollView.backgroundColor = .systemGroupedBackground
 
         self.webView.configuration.userContentController.add(self, name: "controller")
+        // iPad Safari differs (extensions button, desktop YouTube): the guide shows iPad pictures there.
+        // Marked before the page renders, so iPhone pictures never flash on iPad.
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            self.webView.configuration.userContentController.addUserScript(WKUserScript(
+                source: "document.documentElement.classList.add('ipad')",
+                injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
 
         store.onChange = { [weak self] in self?.pushState() }
         store.onNotice = { [weak self] text in self?.callPage("notice", text) }

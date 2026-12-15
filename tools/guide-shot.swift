@@ -5,6 +5,7 @@
 //
 // Every number is in simulator tap points (the screenshot is 1206 px wide for
 // 721 points), with y counted from the top. The picture is saved 640 px wide.
+// For another device set PTS to its width in points, e.g. PTS=907 for the iPad Pro 11".
 import AppKit
 import CoreImage
 
@@ -13,7 +14,8 @@ guard args.count >= 5, let src = NSImage(contentsOfFile: args[1]),
       let cg = src.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
     print("usage: guide-shot in.png out.jpg y0 y1 [blur:..] [ring:..]"); exit(1)
 }
-let scale = CGFloat(cg.width) / 721
+let points = Double(ProcessInfo.processInfo.environment["PTS"] ?? "721")!
+let scale = CGFloat(cg.width) / CGFloat(points)
 let H = CGFloat(cg.height)
 func rect(_ s: Substring) -> CGRect {
     let n = s.split(separator: ",").map { CGFloat(Double($0)!) * scale }
