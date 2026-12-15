@@ -35,7 +35,7 @@ TubeSieve is a Safari extension that keeps YouTube calm and safe on iPhone, for 
 • No Shorts: hidden on the home page, in search and in recommendations.
 • Block channels: tick channels on the page and block them in one tap. You can block keywords too.
 • Allow list: optionally show only the channels you trust. Great for young kids.
-• Signed-out guard: signed out, YouTube shows unfiltered Shorts and channels from anyone. TubeSieve hides them all and asks you to sign in.
+• Signed-out guard: when signed out, TubeSieve sends YouTube visits to the sign-in page (Sign in first, on by default), so no unfiltered feed shows.
 • Restricted Mode: YouTube's own filter for mature videos, on by default.
 • PIN lock: only you can change the lists or switch filtering off.
 
@@ -68,7 +68,7 @@ TubeSieve는 iPhone의 YouTube를 차분하고 안전하게 지켜 주는 Safari
 • 쇼츠 숨기기: 홈, 검색, 추천에서 쇼츠를 모두 숨깁니다.
 • 채널 차단: 화면의 채널을 체크하고 한 번에 차단합니다. 키워드도 차단할 수 있습니다.
 • 허용 목록: 원하면 믿을 수 있는 채널만 보이게 합니다. 어린아이에게 특히 좋습니다.
-• 로그아웃 보호: 로그아웃 상태의 YouTube는 필터 없는 쇼츠와 아무 채널이나 보여 줍니다. TubeSieve는 이를 모두 숨기고 로그인하도록 안내합니다.
+• 로그아웃 보호: 로그아웃 상태에서는 TubeSieve가 YouTube를 로그인 화면으로 보냅니다('먼저 로그인'이 기본으로 켜져 있음). 필터되지 않은 피드는 보이지 않습니다.
 • 제한 모드: 성인용 영상을 거르는 YouTube 자체 필터를 기본으로 켭니다.
 • PIN 잠금: 목록을 바꾸거나 필터를 끄는 일은 나만 할 수 있습니다.
 
@@ -101,7 +101,7 @@ TubeSieve は、iPhone の YouTube を落ち着いて安全に使えるように
 • ショートなし：ホーム、検索、おすすめからショートを非表示にします。
 • チャンネルをブロック：画面のチャンネルにチェックを入れて、ワンタップでブロック。キーワードもブロックできます。
 • 許可リスト：信頼できるチャンネルだけを表示することもできます。小さなお子さまに最適です。
-• ログアウト時の保護：ログアウト中の YouTube は、フィルターなしのショートや誰のチャンネルでも表示します。TubeSieve はそれらをすべて隠し、ログインを促します。
+• ログアウト時の保護：ログアウト中は TubeSieve が YouTube をサインイン画面に案内します（「先にサインイン」は初期状態でオン）。フィルターされていないフィードは表示されません。
 • 制限付きモード：成人向け動画を除外する YouTube 独自のフィルターを、最初からオンにします。
 • PIN ロック：リストの変更やフィルターのオフは、あなたにしかできません。
 
@@ -134,7 +134,7 @@ TubeSieve 是一款 Safari 扩展，让 iPhone 上的 YouTube 更清净、更安
 • 没有 Shorts：在首页、搜索和推荐中隐藏 Shorts。
 • 屏蔽频道：在页面上勾选频道，一键屏蔽。也可以屏蔽关键词。
 • 允许列表：可以只显示你信任的频道，非常适合年幼的孩子。
-• 退出登录保护：退出登录时，YouTube 会显示未经过滤的 Shorts 和任何人的频道。TubeSieve 会全部隐藏，并提示你登录。
+• 退出登录保护：退出登录时，TubeSieve 会把 YouTube 引导到登录页面（“先登录”默认开启），因此不会显示未经过滤的内容。
 • 受限模式：YouTube 自带的成人内容过滤，默认开启。
 • PIN 锁：只有你能修改列表或关闭过滤。
 
@@ -167,7 +167,7 @@ TubeSieve est une extension Safari qui rend YouTube plus calme et plus sûr sur 
 • Pas de Shorts : masqués sur l'accueil, dans la recherche et dans les recommandations.
 • Bloquer des chaînes : cochez les chaînes à l'écran et bloquez-les d'un seul geste. Vous pouvez aussi bloquer des mots-clés.
 • Liste autorisée : n'affichez que les chaînes de confiance si vous le souhaitez. Idéal pour les jeunes enfants.
-• Protection hors connexion : déconnecté, YouTube affiche des Shorts et des chaînes de n'importe qui, sans aucun filtre. TubeSieve les masque tous et vous invite à vous connecter.
+• Protection hors connexion : hors connexion, TubeSieve vous envoie vers la page de connexion de YouTube (« Se connecter d'abord » est activé par défaut), sans aucun flux non filtré.
 • Mode restreint : le filtre de YouTube pour les vidéos réservées aux adultes, activé par défaut.
 • Verrouillage par code : vous seul pouvez modifier les listes ou désactiver le filtrage.
 
@@ -200,7 +200,7 @@ TubeSieve ist eine Safari-Erweiterung, die YouTube auf dem iPhone ruhiger und si
 • Keine Shorts: ausgeblendet auf der Startseite, in der Suche und in den Empfehlungen.
 • Kanäle sperren: Kanäle auf der Seite abhaken und mit einem Tipp sperren. Auch Stichwörter lassen sich sperren.
 • Erlaubte Kanäle: auf Wunsch nur Kanäle zeigen, denen du vertraust. Ideal für kleine Kinder.
-• Schutz bei Abmeldung: Abgemeldet zeigt YouTube ungefilterte Shorts und Kanäle von beliebigen Leuten. TubeSieve blendet alles aus und bittet dich, dich anzumelden.
+• Schutz bei Abmeldung: Abgemeldet leitet TubeSieve YouTube zur Anmeldeseite weiter (»Zuerst anmelden« ist standardmäßig an), sodass kein ungefilterter Feed erscheint.
 • Eingeschränkter Modus: YouTubes eigener Filter für Videos nur für Erwachsene, standardmäßig an.
 • PIN-Sperre: Nur du kannst die Listen ändern oder den Filter ausschalten.
 
@@ -233,7 +233,7 @@ TubeSieve es una extensión de Safari que hace que YouTube en el iPhone sea más
 • Sin Shorts: ocultos en el inicio, en la búsqueda y en las recomendaciones.
 • Bloquea canales: marca los canales en la pantalla y bloquéalos con un toque. También puedes bloquear palabras clave.
 • Lista de permitidos: si quieres, muestra solo los canales en los que confías. Ideal para niños pequeños.
-• Protección sin sesión: sin iniciar sesión, YouTube muestra Shorts y canales de cualquiera, sin ningún filtro. TubeSieve los oculta todos y te pide iniciar sesión.
+• Protección sin sesión: sin iniciar sesión, TubeSieve te lleva a la página para iniciar sesión en YouTube («Iniciar sesión primero» viene activado por defecto), así que no se muestra ningún feed sin filtrar.
 • Modo restringido: el filtro de YouTube para videos para adultos, activado de forma predeterminada.
 • Bloqueo con PIN: solo tú puedes cambiar las listas o desactivar el filtro.
 
