@@ -310,7 +310,8 @@
       // Newer m.youtube.com watch page: no owner link, the handle is plain text ("@name") in the subtitle line.
       for (const s of document.querySelectorAll("ytm-slim-video-metadata-section-renderer yt-video-subtitle-view-model span, " +
           "yt-video-metadata-view-model yt-video-subtitle-view-model span")) {
-        const m = (s.textContent || "").trim().match(/^@([^\s@]+)$/);
+        // "@main" alone, or "@main and @other …" (several channels share the video): the first handle is the main channel.
+        const m = (s.textContent || "").replace(/[‎⁦-⁩]/g, "").trim().match(/^@([^\s@]+)(?=\s|$)/);
         if (m) { channelHandle = m[1]; break; }
       }
     }
