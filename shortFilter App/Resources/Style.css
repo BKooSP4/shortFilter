@@ -133,7 +133,7 @@ button.row:active { background: var(--line); }
          align-items: center; justify-content: center; text-align: center; padding: 48px 32px 12px; }
 .slide .art { min-height: 260px; display: grid; place-items: center; margin-bottom: 28px; width: 100%; }
 .slide .logo { width: 112px; height: 112px; border-radius: 26px; margin: 0; }
-.slide .welcome { width: auto; height: min(42vh, 320px); max-width: 100%; display: block; }
+.slide .welcome { width: auto; height: min(42vh, 320px); max-width: 100%; display: block; border-radius: 28px; }
 html.ipad .slide .welcome { height: min(44vh, 460px); }
 .slide h3 { font-size: 25px; font-weight: 800; letter-spacing: -.02em; margin: 4px 0 8px; }
 .slide p { color: var(--muted); font-size: 16px; margin: 0; max-width: 330px; }
