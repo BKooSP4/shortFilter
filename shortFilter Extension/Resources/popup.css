@@ -231,3 +231,13 @@ textarea {
 .license.ended button { padding: 11px; font-size: 15px; }
 
 .io-msg { margin: 8px 4px 0; font-size: 13px; color: var(--muted, #6b6b73); }
+
+/* ---------- list totals and import result ---------- */
+.counts { font-size: 13px; font-weight: 600; margin: 0 4px 10px; color: var(--fg); }
+#import-done .modal-icon.ok { color: var(--allow); background: var(--allow-t); }
+.id-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; text-align: left; }
+.id-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--page); }
+.id-row b { display: block; font-size: 15px; color: var(--fg); }
+.id-row small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.id-new { font-size: 20px; font-weight: 700; color: var(--fg); white-space: nowrap; }
+.id-new.zero { color: var(--muted); font-weight: 600; font-size: 15px; }

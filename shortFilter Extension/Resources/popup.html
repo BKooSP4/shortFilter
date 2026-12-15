@@ -83,7 +83,8 @@
 
       <section class="tab" id="tab-deny">
         <p class="hint">Blocked channels and keywords are hidden everywhere on YouTube, and their videos can't be played.</p>
-        <input type="search" class="list-search" data-scope="deny" placeholder="Search blocked list" autocomplete="off" autocapitalize="off" aria-label="Search blocked list">
+        <p class="counts" id="deny-count"></p>
+        <input type="search" class="list-search" data-scope="deny"placeholder="Search blocked list" autocomplete="off" autocapitalize="off" aria-label="Search blocked list">
         <form class="add" data-list="deny">
           <input name="value" placeholder="Add a keyword, e.g. prank" autocomplete="off" autocapitalize="off" aria-label="Keyword">
           <button type="submit" class="primary">Add</button>
@@ -102,7 +103,8 @@
         </div>
         <p class="hint" id="allow-hint"></p>
         <p class="lock-err" id="allow-err" role="alert"></p>
-        <input type="search" class="list-search" data-scope="allow" placeholder="Search allowed list" autocomplete="off" autocapitalize="off" aria-label="Search allowed list">
+        <p class="counts" id="allow-count"></p>
+        <input type="search" class="list-search" data-scope="allow"placeholder="Search allowed list" autocomplete="off" autocapitalize="off" aria-label="Search allowed list">
         <form class="add" data-list="allow">
           <input name="value" placeholder="Add a keyword, e.g. science" autocomplete="off" autocapitalize="off" aria-label="Keyword">
           <button type="submit" class="primary">Add</button>
@@ -168,7 +170,20 @@
     </div>
   </div>
 
-  <div id="confirm-allow" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="ca-title">
+  <div id="import-done" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="id-title">
+    <div class="modal-box">
+      <div class="modal-icon ok" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 id="id-title">Import complete</h2>
+      <div id="id-rows" class="id-rows"></div>
+      <div class="modal-actions">
+        <button id="id-ok" class="primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirm-allow" class="modal" hiddenrole="dialog" aria-modal="true" aria-labelledby="ca-title">
     <div class="modal-box">
       <div class="modal-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg>

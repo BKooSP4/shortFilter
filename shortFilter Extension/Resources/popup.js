@@ -148,8 +148,18 @@
     $("allow-hint").textContent = state.allowOnly
       ? "On: when signed in, only these channels and keywords show. Everything else is hidden, so you may miss other good channels."
       : "Off: this list is saved but not used, and everything except blocked channels shows. Turn it on to show only these channels.";
+    renderCounts();
     renderStatus();
     renderCurrent();
+  }
+  // "12 channels · 3 keywords" under each tab. render() runs after every save, so this also updates after Reset.
+  function countText(keys) {
+    const ch = state[keys[0]].length, kw = state[keys[1]].length;
+    return ch + (ch === 1 ? " channel" : " channels") + " · " + kw + (kw === 1 ? " keyword" : " keywords");
+  }
+  function renderCounts() {
+    $("deny-count").textContent = "Total: " + countText(["denyChannels", "denyKeywords"]);
+    $("allow-count").textContent = "Total: " + countText(["allowChannels", "allowKeywords"]);
   }
   function addTo(key, value) {
     value = (value || "").trim();
@@ -272,22 +282,50 @@
     $("import-file").value = "";
     $("import-file").click();
   });
+  // After an import, a popup shows how many block and allow entries were new, and the totals now.
+  const IMPORT_GROUPS = [
+    { label: "Block", keys: ["denyChannels", "denyKeywords"] },
+    { label: "Allow", keys: ["allowChannels", "allowKeywords"] }
+  ];
+  function showImportResult(added) {
+    const box = $("id-rows");
+    box.innerHTML = "";
+    IMPORT_GROUPS.forEach(g => {
+      const n = g.keys.reduce((s, k) => s + (added[k] || 0), 0);
+      const total = g.keys.reduce((s, k) => s + state[k].length, 0);
+      const row = document.createElement("div");
+      row.className = "id-row";
+      const text = document.createElement("div");
+      const title = document.createElement("b"); title.textContent = g.label;
+      const sub = document.createElement("small");
+      sub.textContent = countText(g.keys) + " in total";
+      text.append(title, sub);
+      const num = document.createElement("span");
+      num.className = "id-new" + (n ? "" : " zero");
+      num.textContent = n ? "+" + n + " new" : "No new entries";
+      row.append(text, num);
+      box.append(row);
+    });
+    $("import-done").hidden = false;
+  }
+  $("id-ok").addEventListener("click", () => { $("import-done").hidden = true; });
+  $("import-done").addEventListener("click", e => { if (e.target === e.currentTarget) $("import-done").hidden = true; });
   $("import-file").addEventListener("change", async e => {
     const f = e.target.files[0];
     if (!f) return;
+    ioMessage("");
     try {
-      const data = JSON.parse(await f.text()), patch = {};
-      let added = 0;
+      const data = JSON.parse(await f.text()), patch = {}, added = {};
       LISTS.forEach(k => {
         if (Array.isArray(data[k])) {
           const merged = Array.from(new Set(state[k].concat(data[k].map(String))));
-          added += merged.length - state[k].length;
+          added[k] = merged.length - state[k].length;
           patch[k] = merged;
         }
       });
       if (!Object.keys(patch).length) throw new Error("no lists found in this file");
       await save(patch);
-      ioMessage("Imported. " + added + " new " + (added === 1 ? "entry" : "entries") + " added.");
+      showImportResult(added);
     } catch (err) {
       ioMessage("Could not import that file: " + err.message);
     }
