@@ -17,9 +17,9 @@ It works on `www.youtube.com` (Mac, iPad) and `m.youtube.com` (iPhone).
 - **PIN:** the popup asks for a PIN every time it opens. The first time, you create one (4–8 digits). After 5 wrong tries it waits 60 s. If you forget the PIN, delete and reinstall the app (this clears the block list).
 - **On/off switch** at the top.
 - **Channel card:** lists up to 10 channels from the page, top of the screen first, with the one you're watching (or the top video's) already ticked. Tick as many as you like (or **Select all** / **None**), then one tap allows or blocks them all. Tap it again on channels that are already listed to take them off. If the popup says TubeSieve isn't allowed or isn't running on the page, use its **Allow on YouTube** or **Reload page** button.
-- **Block tab:** add a keyword (channels are added from the channel card). Tap × to remove. **Clear all** empties the list (tap twice to confirm); the Allow tab has one too.
+- **Block tab:** add a keyword (channels are added from the channel card). Tap × to remove. Type in **Search blocked list** to find an entry. **Reset block list** empties the list after you confirm with **Reset** in the dialog. The Allow tab has the same search box and **Reset allow list** button.
 - **Allow tab:** your allow list, and the **Only show channels on this list** switch. Turning the switch on first shows a warning that everything else, including YouTube's recommendations, will be hidden; tap **Turn on** to confirm. While the switch is off the list is kept but not used. A channel is on one list at a time: adding it to one removes it from the other. The Block list always wins.
-- **Settings › Reset everything:** puts every setting back to its default and empties both lists (tap twice to confirm). Your PIN stays.
+- **Settings › Reset everything:** puts every setting back to its default and empties both lists, after you confirm with **Reset** in the dialog. Your PIN stays.
 - **Settings tab:** the options above (Hide Shorts, Restricted Mode), sign-in detection (Automatic / always signed in / always signed out), Change PIN, and export/import of both lists.
 
 The PIN guards the popup only. Someone with the phone can still turn the extension off in **Settings › Apps › Safari › Extensions**; use Screen Time to limit that.
