@@ -4,7 +4,7 @@
   --page: #f2f2f7; --card: #ffffff; --fg: #111114; --muted: #6e6e76; --faint: #a1a1a8;
   --line: rgba(60, 60, 67, .14); --fill: rgba(118, 118, 128, .12); --fill-2: rgba(118, 118, 128, .2);
   --accent: #0a66e8; --allow: #1f9d55; --deny: #e5333f; --warn: #c77700;
-  --brand-a: #ff5a4e; --brand-b: #d4145a;
+  --brand-a: #3aa3ff; --brand-b: #1662e0;
   --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 4px 16px rgba(0, 0, 0, .05);
   --r: 14px;
   --allow-t: rgba(31,157,85,.14); --deny-t: rgba(229,51,63,.12); --warn-t: rgba(199,119,0,.15); --warn-b: rgba(199,119,0,.45); --allow-ring: rgba(31,157,85,.22);
@@ -30,8 +30,8 @@ body {
 [hidden] { display: none !important; }
 
 /* ---------- brand ---------- */
-.logo { width: 30px; height: 30px; flex: none; display: block; filter: drop-shadow(0 2px 6px rgba(212, 20, 90, .25)); }
-.logo-lg { width: 76px; height: 76px; filter: drop-shadow(0 8px 20px rgba(212, 20, 90, .3)); }
+.logo { width: 30px; height: 30px; flex: none; display: block; filter: drop-shadow(0 2px 6px rgba(22, 98, 224, .25)); }
+.logo-lg { width: 76px; height: 76px; filter: drop-shadow(0 8px 20px rgba(22, 98, 224, .3)); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -.02em; }
 
 /* ---------- PIN lock ---------- */
@@ -201,7 +201,7 @@ textarea {
 /* ---------- free trial / purchase ---------- */
 .license {
   display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 12px; border-radius: var(--r);
-  color: #fff; background: linear-gradient(135deg, var(--brand-a), var(--brand-b)); box-shadow: 0 6px 18px rgba(212, 20, 90, .25);
+  color: #fff; background: linear-gradient(135deg, var(--brand-a), var(--brand-b)); box-shadow: 0 6px 18px rgba(22, 98, 224, .25);
 }
 .license-text { flex: 1; min-width: 0; }
 .license-text b { display: block; font-size: 15px; }
