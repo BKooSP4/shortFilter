@@ -120,8 +120,6 @@
     TOGGLES.forEach(k => { $(k).checked = !!state[k]; });
     $("signInMode").value = state.signInMode;
     LISTS.forEach(renderList);
-    $("clear-deny").disabled = !(state.denyChannels.length + state.denyKeywords.length);
-    $("clear-allow").disabled = !(state.allowChannels.length + state.allowKeywords.length);
     $("allowOnly").checked = !!state.allowOnly;
     $("allow-hint").textContent = state.allowOnly
       ? "On: when signed in, only these channels and keywords show. Everything else is hidden, so you may miss other good channels."
@@ -196,30 +194,6 @@
       run();
     });
   }
-  // "Clear all" asks first in a dialog with Cancel and OK (a timed double tap was too easy to miss).
-  const count = keys => keys.reduce((n, k) => n + state[k].length, 0);
-  let pendingClear = null;
-  function closeClearConfirm() {
-    $("confirm-clear").hidden = true;
-    pendingClear = null;
-  }
-  [["deny", "Block"], ["allow", "Allow"]].forEach(([k, name]) => {
-    const keys = [k + "Channels", k + "Keywords"];
-    $("clear-" + k).addEventListener("click", () => {
-      const n = count(keys);
-      if (!n) return;
-      pendingClear = () => save(k === "allow" ? { allowChannels: [], allowKeywords: [], allowOnly: false } : { denyChannels: [], denyKeywords: [] });
-      $("cc-message").textContent = "This removes " + n + " " + (n === 1 ? "entry" : "entries") + " from your " + name + " list. This can't be undone.";
-      $("confirm-clear").hidden = false;
-    });
-  });
-  $("cc-ok").addEventListener("click", () => {
-    const run = pendingClear;
-    closeClearConfirm();
-    if (run) run();
-  });
-  $("cc-cancel").addEventListener("click", closeClearConfirm);
-  $("confirm-clear").addEventListener("click", e => { if (e.target === e.currentTarget) closeClearConfirm(); });
   confirmTap($("reset-all"), "Tap again to reset everything", () => {
     const d = R.withDefaults({});
     const patch = {};

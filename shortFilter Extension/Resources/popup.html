@@ -89,7 +89,6 @@
         </form>
         <h3>Channels</h3><ul id="denyChannels" class="list"></ul>
         <h3>Keywords</h3><ul id="denyKeywords" class="list"></ul>
-        <div class="row end"><button class="danger" id="clear-deny">Clear all</button></div>
       </section>
 
       <section class="tab" id="tab-allow" hidden>
@@ -107,7 +106,6 @@
         </form>
         <h3>Channels</h3><ul id="allowChannels" class="list"></ul>
         <h3>Keywords</h3><ul id="allowKeywords" class="list"></ul>
-        <div class="row end"><button class="danger" id="clear-allow">Clear all</button></div>
       </section>
 
       <section class="tab" id="tab-settings" hidden>
@@ -166,18 +164,5 @@
     </div>
   </div>
 
-  <div id="confirm-clear" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="cc-title">
-    <div class="modal-box">
-      <div class="modal-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg>
-      </div>
-      <h2 id="cc-title">Clear all?</h2>
-      <p id="cc-message"></p>
-      <div class="modal-actions">
-        <button id="cc-cancel">Cancel</button>
-        <button id="cc-ok" class="danger">OK</button>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
