@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="popup.css">
   <script src="rules.js"></script>
+  <script src="i18n.js" defer></script>
   <script src="popup.js" defer></script>
 </head>
 <body>
@@ -25,13 +26,13 @@
     <section id="lock" class="lock">
       <svg class="logo logo-lg" aria-hidden="true"><use href="#sf-logo"/></svg>
       <h1 class="lock-title">TubeSieve</h1>
-      <p id="lock-msg" class="lock-msg">Enter your PIN</p>
+      <p id="lock-msg" class="lock-msg" data-i18n="lock_enter">Enter your PIN</p>
       <form id="lock-form">
         <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8"
                autocomplete="off" placeholder="PIN" aria-label="PIN">
         <input id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8"
-               autocomplete="off" placeholder="Repeat PIN" aria-label="Repeat PIN" hidden>
-        <button type="submit" id="lock-btn" class="primary big">Unlock</button>
+               autocomplete="off" data-i18n-placeholder="pin_repeat" data-i18n-aria="pin_repeat" placeholder="Repeat PIN" aria-label="Repeat PIN" hidden>
+        <button type="submit" id="lock-btn" class="primary big" data-i18n="unlock">Unlock</button>
       </form>
       <p id="lock-err" class="lock-err" role="alert"></p>
       <p id="lock-hint" class="hint center"></p>
@@ -43,10 +44,10 @@
           <svg class="logo" aria-hidden="true"><use href="#sf-logo"/></svg>
           <span>TubeSieve</span>
         </div>
-        <input type="checkbox" id="enabled" class="toggle" title="Turn filtering on or off" aria-label="Turn filtering on or off">
+        <input type="checkbox" id="enabled" class="toggle" data-i18n-title="enabled_title" data-i18n-aria="enabled_title">
       </header>
 
-      <section id="status" class="status">Checking this page…</section>
+      <section id="status" class="status" data-i18n="status_checking">Checking this page…</section>
       <section id="license" class="license" hidden>
         <div class="license-text">
           <b id="license-title"></b>
@@ -57,15 +58,15 @@
       <section id="fix" class="card warn" hidden>
         <div id="fix-msg" class="fix-msg"></div>
         <div class="row">
-          <button id="grant" class="primary" hidden>Allow on YouTube</button>
-          <button id="reload" hidden>Reload page</button>
+          <button id="grant" class="primary" hidden data-i18n="grant">Allow on YouTube</button>
+          <button id="reload" hidden data-i18n="reload_page">Reload page</button>
         </div>
       </section>
 
       <section id="current" class="card">
         <div class="pickhead">
           <div class="eyebrow" id="current-label">This channel</div>
-          <span id="pick-bulk" class="bulk" hidden><button class="link" id="pick-all">Select all</button><button class="link" id="pick-none">None</button></span>
+          <span id="pick-bulk" class="bulk" hidden><button class="link" id="pick-all" data-i18n="select_all">Select all</button><button class="link" id="pick-none" data-i18n="select_none">None</button></span>
         </div>
         <div id="current-name" class="current-name"></div>
         <div id="pick" class="picklist" hidden role="group" aria-label="Channels on this page"></div>
@@ -76,82 +77,82 @@
       </section>
 
       <nav class="tabs" role="tablist">
-        <button data-tab="deny" class="active">Block</button>
-        <button data-tab="allow">Allow</button>
-        <button data-tab="settings">Settings</button>
+        <button data-tab="deny" class="active" data-i18n="tab_block">Block</button>
+        <button data-tab="allow" data-i18n="tab_allow">Allow</button>
+        <button data-tab="settings" data-i18n="tab_settings">Settings</button>
       </nav>
 
       <section class="tab" id="tab-deny">
-        <p class="hint">Blocked channels and keywords are hidden everywhere on YouTube, and their videos can't be played.</p>
+        <p class="hint" data-i18n="deny_hint">Blocked channels and keywords are hidden everywhere on YouTube, and their videos can't be played.</p>
         <p class="counts" id="deny-count"></p>
-        <input type="search" class="list-search" data-scope="deny"placeholder="Search blocked list" autocomplete="off" autocapitalize="off" aria-label="Search blocked list">
+        <input type="search" class="list-search" data-scope="deny" data-i18n-placeholder="search_deny" data-i18n-aria="search_deny" placeholder="Search blocked list" autocomplete="off" autocapitalize="off">
         <form class="add" data-list="deny">
-          <input name="value" placeholder="Add a keyword, e.g. prank" autocomplete="off" autocapitalize="off" aria-label="Keyword">
-          <button type="submit" class="primary">Add</button>
+          <input name="value" data-i18n-placeholder="keyword_ph_deny" data-i18n-aria="keyword_aria" placeholder="Add a keyword, e.g. prank" autocomplete="off" autocapitalize="off">
+          <button type="submit" class="primary" data-i18n="add">Add</button>
         </form>
-        <h3>Channels</h3><ul id="denyChannels" class="list"></ul>
-        <h3>Keywords</h3><ul id="denyKeywords" class="list"></ul>
-        <button type="button" class="reset-list" data-scope="deny"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reset block list</span></button>
+        <h3 data-i18n="channels_h">Channels</h3><ul id="denyChannels" class="list"></ul>
+        <h3 data-i18n="keywords_h">Keywords</h3><ul id="denyKeywords" class="list"></ul>
+        <button type="button" class="reset-list" data-scope="deny"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="reset_block">Reset block list</span></button>
       </section>
 
       <section class="tab" id="tab-allow" hidden>
         <div class="group">
           <label class="item">
-            <span class="item-text"><b>Only show channels on this list</b></span>
+            <span class="item-text"><b data-i18n="only_show_allow">Only show channels on this list</b></span>
             <input type="checkbox" id="allowOnly" class="toggle">
           </label>
         </div>
         <p class="hint" id="allow-hint"></p>
         <p class="lock-err" id="allow-err" role="alert"></p>
         <p class="counts" id="allow-count"></p>
-        <input type="search" class="list-search" data-scope="allow"placeholder="Search allowed list" autocomplete="off" autocapitalize="off" aria-label="Search allowed list">
+        <input type="search" class="list-search" data-scope="allow" data-i18n-placeholder="search_allow" data-i18n-aria="search_allow" placeholder="Search allowed list" autocomplete="off" autocapitalize="off">
         <form class="add" data-list="allow">
-          <input name="value" placeholder="Add a keyword, e.g. science" autocomplete="off" autocapitalize="off" aria-label="Keyword">
-          <button type="submit" class="primary">Add</button>
+          <input name="value" data-i18n-placeholder="keyword_ph_allow" data-i18n-aria="keyword_aria" placeholder="Add a keyword, e.g. science" autocomplete="off" autocapitalize="off">
+          <button type="submit" class="primary" data-i18n="add">Add</button>
         </form>
-        <h3>Channels</h3><ul id="allowChannels" class="list"></ul>
-        <h3>Keywords</h3><ul id="allowKeywords" class="list"></ul>
-        <button type="button" class="reset-list" data-scope="allow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reset allow list</span></button>
+        <h3 data-i18n="channels_h">Channels</h3><ul id="allowChannels" class="list"></ul>
+        <h3 data-i18n="keywords_h">Keywords</h3><ul id="allowKeywords" class="list"></ul>
+        <button type="button" class="reset-list" data-scope="allow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="reset_allow">Reset allow list</span></button>
       </section>
 
       <section class="tab" id="tab-settings" hidden>
-        <h3>Filtering</h3>
+        <h3 data-i18n="filtering_h">Filtering</h3>
         <div class="group">
           <label class="item">
-            <span class="item-text"><b>Hide Shorts</b><small>Everywhere on YouTube</small></span>
+            <span class="item-text"><b data-i18n="hide_shorts">Hide Shorts</b><small data-i18n="hide_shorts_sub">Everywhere on YouTube</small></span>
             <input type="checkbox" id="hideShorts" class="toggle">
           </label>
           <label class="item">
-            <span class="item-text"><b>Restricted Mode</b><small>About PG-13: hides mature videos and blocks 18+ videos</small></span>
+            <span class="item-text"><b data-i18n="restricted">Restricted Mode</b><small data-i18n="restricted_sub">About PG-13: hides mature videos and blocks 18+ videos</small></span>
             <input type="checkbox" id="restrictedMode" class="toggle">
           </label>
           <label class="item">
-            <span class="item-text"><b>Sign in first</b><small>Signed out: go straight to the “You” page to sign in</small></span>
-            <input type="checkbox" id="blockSignedOut" class="toggle" aria-label="Signed out: go straight to the “You” page to sign in">
+            <span class="item-text"><b data-i18n="sign_in_first">Sign in first</b><small data-i18n="sign_in_first_sub">Signed out: go straight to the “You” page to sign in</small></span>
+            <input type="checkbox" id="blockSignedOut" class="toggle" data-i18n-aria="sign_in_first_sub">
           </label>
           <label class="item">
-            <span class="item-text"><b>Sign-in detection</b></span>
+            <span class="item-text"><b data-i18n="sign_in_detection">Sign-in detection</b></span>
             <select id="signInMode">
-              <option value="auto">Automatic</option>
-              <option value="in">Always signed in</option>
-              <option value="out">Always signed out</option>
+              <option value="auto" data-i18n="opt_auto">Automatic</option>
+              <option value="in" data-i18n="opt_in">Always signed in</option>
+              <option value="out" data-i18n="opt_out">Always signed out</option>
             </select>
           </label>
         </div>
 
-        <h3>PIN &amp; lists</h3>
+        <h3 data-i18n="pin_lists_h">PIN &amp; lists</h3>
         <div class="group">
-          <button class="item action" id="change-pin">Change PIN</button>
-          <button class="item action" id="export">Export lists</button>
-          <button class="item action" id="import">Import lists</button>
+          <button class="item action" id="change-pin" data-i18n="change_pin">Change PIN</button>
+          <button class="item action" id="export" data-i18n="export_lists">Export lists</button>
+          <button class="item action" id="import" data-i18n="import_lists">Import lists</button>
         </div>
         <input type="file" id="import-file" accept=".json,application/json" hidden>
         <p id="io-msg" class="io-msg" hidden></p>
 
         <div class="group danger-zone">
-          <button class="item action danger" id="reset-all">Reset everything</button>
+          <button class="item action danger" id="reset-all" data-i18n="reset_everything">Reset everything</button>
         </div>
-        <p class="hint">Puts every setting back to its default and empties the Block and Allow lists. Your PIN stays.</p>
+        <p class="hint" data-i18n="reset_everything_hint">Puts every setting back to its default and empties the Block and Allow lists. Your PIN stays.</p>
       </section>
     </div>
   </div>
@@ -161,11 +162,11 @@
       <div class="modal-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg>
       </div>
-      <h2 id="cr-title">Reset list?</h2>
+      <h2 id="cr-title" data-i18n="reset_deny_title">Reset list?</h2>
       <p id="cr-text"></p>
       <div class="modal-actions">
-        <button id="cr-cancel">Cancel</button>
-        <button id="cr-ok" class="primary">Reset</button>
+        <button id="cr-cancel" data-i18n="cancel">Cancel</button>
+        <button id="cr-ok" class="primary" data-i18n="reset_ok">Reset</button>
       </div>
     </div>
   </div>
@@ -175,10 +176,10 @@
       <div class="modal-icon ok" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <h2 id="id-title">Import complete</h2>
+      <h2 id="id-title" data-i18n="import_title">Import complete</h2>
       <div id="id-rows" class="id-rows"></div>
       <div class="modal-actions">
-        <button id="id-ok" class="primary">OK</button>
+        <button id="id-ok" class="primary" data-i18n="ok">OK</button>
       </div>
     </div>
   </div>
@@ -188,12 +189,12 @@
       <div class="modal-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg>
       </div>
-      <h2 id="ca-title">Only show your Allow list?</h2>
-      <p>When signed in, YouTube will show <b>only the channels and keywords on your Allow list</b>.</p>
-      <p>Everything else is hidden, including YouTube's <b>recommendations</b>, so you won't discover new channels.</p>
+      <h2 id="ca-title" data-i18n="confirm_allow_title">Only show your Allow list?</h2>
+      <p data-i18n-html="confirm_allow_p1">When signed in, YouTube will show <b>only the channels and keywords on your Allow list</b>.</p>
+      <p data-i18n-html="confirm_allow_p2">Everything else is hidden, including YouTube's <b>recommendations</b>, so you won't discover new channels.</p>
       <div class="modal-actions">
-        <button id="ca-cancel">Cancel</button>
-        <button id="ca-ok" class="primary">Turn on</button>
+        <button id="ca-cancel" data-i18n="cancel">Cancel</button>
+        <button id="ca-ok" class="primary" data-i18n="turn_on">Turn on</button>
       </div>
     </div>
   </div>

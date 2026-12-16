@@ -1,4 +1,26 @@
 /* TubeSieve popup — iOS-style grouped design, light and dark. */
+/* Hangul fallback: the simulator's extension popups do not resolve Korean from the system fonts,
+   so Noto Sans KR (SIL OFL, see fonts/OFL.txt) is used for Hangul only. Latin text keeps the system font. */
+@font-face {
+  font-family: "TubeSieve Hangul";
+  src: url("fonts/NotoSansKR-hangul.woff2") format("woff2");
+  unicode-range: U+1100-11FF, U+3131-318E, U+AC00-D7A3;
+  font-display: block;
+}
+/* Japanese and Simplified Chinese: the same fallback, with Noto Sans JP / SC (SIL OFL) subsets.
+   Each is selected by the page language, so shared kanji take the right regional glyph shapes. */
+@font-face {
+  font-family: "TubeSieve JP";
+  src: url("fonts/NotoSansJP-subset.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+@font-face {
+  font-family: "TubeSieve SC";
+  src: url("fonts/NotoSansSC-subset.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
 :root {
   color-scheme: light dark;
   --page: #f2f2f7; --card: #ffffff; --fg: #111114; --muted: #6e6e76; --faint: #a1a1a8;
@@ -23,9 +45,11 @@
 html { background: var(--page); }
 body {
   margin: 0; min-width: 320px; min-height: 320px; background: var(--page); color: var(--fg);
-  font: 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  font: 15px/1.4 "TubeSieve Hangul", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
 }
+html:lang(ja) body { font-family: "TubeSieve JP", "TubeSieve Hangul", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif; }
+html:lang(zh) body { font-family: "TubeSieve SC", "TubeSieve Hangul", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif; }
 .wrap { width: 100%; max-width: 440px; margin: 0 auto; padding: 16px 16px 24px; }
 [hidden] { display: none !important; }
 

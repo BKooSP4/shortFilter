@@ -1,0 +1,437 @@
+{
+    "lock_enter": {
+        "message": "请输入 PIN 码"
+    },
+    "lock_create": {
+        "message": "设置 PIN 码（4–8 位数字）"
+    },
+    "lock_new": {
+        "message": "请设置新的 PIN 码（4–8 位数字）"
+    },
+    "lock_set": {
+        "message": "设置 PIN"
+    },
+    "unlock": {
+        "message": "解锁"
+    },
+    "lock_hint": {
+        "message": "每次打开 TubeSieve 都需要输入这个 PIN 码。如果忘记，请删除并重新安装 TubeSieve 应用（屏蔽列表会丢失）。"
+    },
+    "pin_placeholder": {
+        "message": "PIN"
+    },
+    "pin_repeat": {
+        "message": "再次输入 PIN"
+    },
+    "pin_bad_digits": {
+        "message": "请输入 4 到 8 位数字。"
+    },
+    "pin_mismatch": {
+        "message": "两次输入的 PIN 码不一致。"
+    },
+    "pin_wait": {
+        "message": "PIN 码错误次数过多。请 $1 秒后再试。"
+    },
+    "pin_wrong": {
+        "message": "PIN 码错误。"
+    },
+    "pin_locked": {
+        "message": "PIN 码错误次数过多。请 60 秒后再试。"
+    },
+    "remove": {
+        "message": "移除"
+    },
+    "nothing_blocked": {
+        "message": "还没有屏蔽任何内容"
+    },
+    "nothing_allowed": {
+        "message": "还没有允许任何内容"
+    },
+    "no_match": {
+        "message": "没有与“$1”匹配的内容"
+    },
+    "channel_one": {
+        "message": "$1 个频道"
+    },
+    "channel_other": {
+        "message": "$1 个频道"
+    },
+    "keyword_one": {
+        "message": "$1 个关键词"
+    },
+    "keyword_other": {
+        "message": "$1 个关键词"
+    },
+    "counts_join": {
+        "message": "$1 · $2"
+    },
+    "total_counts": {
+        "message": "总计：$1"
+    },
+    "allow_hint_on": {
+        "message": "已开启：登录后只显示这些频道和关键词。其他内容都会被隐藏，因此你可能会错过其他好的频道。"
+    },
+    "allow_hint_off": {
+        "message": "已关闭：此列表已保存但不会使用，除被屏蔽的频道外都会显示。开启后只显示这些频道。"
+    },
+    "allow_need_one": {
+        "message": "请先添加至少一个频道，否则所有内容都会被隐藏。"
+    },
+    "confirm_allow_title": {
+        "message": "只显示你的允许列表？"
+    },
+    "confirm_allow_p1": {
+        "message": "登录后，YouTube 将<b>只显示允许列表中的频道和关键词</b>。"
+    },
+    "confirm_allow_p2": {
+        "message": "其他所有内容都会隐藏，包括 YouTube 的<b>推荐</b>，因此你将无法发现新的频道。"
+    },
+    "cancel": {
+        "message": "取消"
+    },
+    "turn_on": {
+        "message": "开启"
+    },
+    "reset_ok": {
+        "message": "重置"
+    },
+    "reset_all_title": {
+        "message": "要重置所有设置吗？"
+    },
+    "reset_all_text": {
+        "message": "将所有屏蔽和允许列表以及所有设置恢复为默认值。你的 PIN 码保持不变。"
+    },
+    "reset_deny_title": {
+        "message": "要重置屏蔽列表吗？"
+    },
+    "reset_deny_text": {
+        "message": "将移除所有被屏蔽的频道和关键词。它们的视频将重新显示。"
+    },
+    "reset_allow_title": {
+        "message": "要重置允许列表吗？"
+    },
+    "reset_allow_text": {
+        "message": "将移除允许列表中的所有频道和关键词。"
+    },
+    "reset_allow_only_note": {
+        "message": " “只显示此列表中的频道”已开启，因此在你重新添加频道之前，所有内容都会被隐藏。"
+    },
+    "import_title": {
+        "message": "导入完成"
+    },
+    "ok": {
+        "message": "好"
+    },
+    "group_block": {
+        "message": "屏蔽"
+    },
+    "group_allow": {
+        "message": "允许"
+    },
+    "new_count": {
+        "message": "新增 $1 项"
+    },
+    "no_new": {
+        "message": "没有新增项目"
+    },
+    "in_total": {
+        "message": "共 $1"
+    },
+    "export_done": {
+        "message": "列表已导出。"
+    },
+    "export_fail": {
+        "message": "无法导出：$1"
+    },
+    "share_unavailable": {
+        "message": "此处无法共享文件。请更新到较新的 iOS 版本后重试。"
+    },
+    "import_fail": {
+        "message": "无法导入该文件：$1"
+    },
+    "import_none": {
+        "message": "该文件中没有找到列表"
+    },
+    "tab_block": {
+        "message": "屏蔽"
+    },
+    "tab_allow": {
+        "message": "允许"
+    },
+    "tab_settings": {
+        "message": "设置"
+    },
+    "deny_hint": {
+        "message": "被屏蔽的频道和关键词会在 YouTube 各处隐藏，其视频也无法播放。"
+    },
+    "search_deny": {
+        "message": "搜索屏蔽列表"
+    },
+    "search_allow": {
+        "message": "搜索允许列表"
+    },
+    "keyword_ph_deny": {
+        "message": "添加关键词，例如：恶搞"
+    },
+    "keyword_ph_allow": {
+        "message": "添加关键词，例如：科学"
+    },
+    "keyword_aria": {
+        "message": "关键词"
+    },
+    "add": {
+        "message": "添加"
+    },
+    "channels_h": {
+        "message": "频道"
+    },
+    "keywords_h": {
+        "message": "关键词"
+    },
+    "reset_block": {
+        "message": "重置屏蔽列表"
+    },
+    "reset_allow": {
+        "message": "重置允许列表"
+    },
+    "only_show_allow": {
+        "message": "只显示此列表中的频道"
+    },
+    "filtering_h": {
+        "message": "过滤"
+    },
+    "hide_shorts": {
+        "message": "隐藏 Shorts"
+    },
+    "hide_shorts_sub": {
+        "message": "YouTube 各处"
+    },
+    "restricted": {
+        "message": "受限模式"
+    },
+    "restricted_sub": {
+        "message": "约相当于 PG-13：隐藏成人视频并屏蔽 18+ 视频"
+    },
+    "sign_in_first": {
+        "message": "先登录"
+    },
+    "sign_in_first_sub": {
+        "message": "未登录时，直接前往“You”页面登录"
+    },
+    "sign_in_detection": {
+        "message": "登录状态检测"
+    },
+    "opt_auto": {
+        "message": "自动"
+    },
+    "opt_in": {
+        "message": "始终已登录"
+    },
+    "opt_out": {
+        "message": "始终未登录"
+    },
+    "pin_lists_h": {
+        "message": "PIN 与列表"
+    },
+    "change_pin": {
+        "message": "更改 PIN"
+    },
+    "export_lists": {
+        "message": "导出列表"
+    },
+    "import_lists": {
+        "message": "导入列表"
+    },
+    "reset_everything": {
+        "message": "全部重置"
+    },
+    "reset_everything_hint": {
+        "message": "将所有设置恢复为默认值，并清空屏蔽和允许列表。你的 PIN 码会保留。"
+    },
+    "enabled_title": {
+        "message": "开启或关闭过滤"
+    },
+    "status_checking": {
+        "message": "正在检查此页面…"
+    },
+    "trial_one": {
+        "message": "免费试用 · 剩余 1 天"
+    },
+    "trial_other": {
+        "message": "免费试用 · 剩余 $1 天"
+    },
+    "trial_msg": {
+        "message": "一次性购买，永久解锁 TubeSieve。"
+    },
+    "expired_title": {
+        "message": "免费试用已结束"
+    },
+    "expired_msg": {
+        "message": "过滤已暂停。请一次性购买解锁，若已购买请恢复购买。"
+    },
+    "open_app": {
+        "message": "打开 TubeSieve 应用"
+    },
+    "paused": {
+        "message": "<b>已暂停</b> — 免费试用已结束，因此不再过滤 YouTube。"
+    },
+    "signed_in_all": {
+        "message": "<b>已登录</b> — 显示除 Shorts 和被屏蔽频道以外的所有内容。"
+    },
+    "signed_in_allow": {
+        "message": "<b>已登录</b> — 仅显示你的允许列表。"
+    },
+    "signed_out": {
+        "message": "<b>未登录</b> — $1"
+    },
+    "signed_out_go": {
+        "message": "YouTube 会打开“You”页面以便你登录。"
+    },
+    "signed_out_off": {
+        "message": "屏蔽已关闭。"
+    },
+    "hidden_here": {
+        "message": "本页已隐藏 $1 项。"
+    },
+    "not_youtube": {
+        "message": "此标签页不是 YouTube。"
+    },
+    "fix_not_youtube": {
+        "message": "请在此标签页打开 m.youtube.com，然后重新打开 TubeSieve。"
+    },
+    "not_allowed_status": {
+        "message": "TubeSieve 尚未获准在 YouTube 上运行，因此无法过滤或读取此页面。"
+    },
+    "fix_allow": {
+        "message": "点按“Allow on YouTube”并选择“始终允许”。或前往 设置 › 应用 › Safari › 扩展 › TubeSieve，将 youtube.com 设为“允许”。"
+    },
+    "not_running": {
+        "message": "TubeSieve 尚未在此页面运行。"
+    },
+    "fix_reload": {
+        "message": "请刷新页面。如果问题仍然存在，请前往 设置 › 应用 › Safari › 扩展 › TubeSieve，确认已开启且 youtube.com 设为“允许”。"
+    },
+    "fix_set_allow": {
+        "message": "请前往 设置 › 应用 › Safari › 扩展 › TubeSieve，将 youtube.com 设为“允许”。"
+    },
+    "grant": {
+        "message": "在 YouTube 上允许"
+    },
+    "reload_page": {
+        "message": "刷新页面"
+    },
+    "label_video_channel": {
+        "message": "此视频的频道"
+    },
+    "label_channel": {
+        "message": "此频道"
+    },
+    "label_page_suffix": {
+        "message": " + 页面"
+    },
+    "label_on_screen": {
+        "message": "屏幕上（从上到下）"
+    },
+    "label_channel_short": {
+        "message": "频道"
+    },
+    "current_empty": {
+        "message": "在 YouTube 上打开视频或频道，然后打开 TubeSieve，即可在此允许或屏蔽。"
+    },
+    "select_all": {
+        "message": "全选"
+    },
+    "select_none": {
+        "message": "全不选"
+    },
+    "tag_blocked": {
+        "message": "已屏蔽"
+    },
+    "tag_allowed": {
+        "message": "已允许"
+    },
+    "tag_collab": {
+        "message": "合作"
+    },
+    "tag_hidden": {
+        "message": "已隐藏"
+    },
+    "block_one": {
+        "message": "屏蔽频道"
+    },
+    "block_many": {
+        "message": "屏蔽 $1 个频道"
+    },
+    "unblock_one": {
+        "message": "取消屏蔽频道"
+    },
+    "unblock_many": {
+        "message": "取消屏蔽 $1 个频道"
+    },
+    "allow_one": {
+        "message": "允许频道"
+    },
+    "allow_many": {
+        "message": "允许 $1 个频道"
+    },
+    "remove_allow_one": {
+        "message": "从允许列表中移除频道"
+    },
+    "remove_allow_many": {
+        "message": "从允许列表中移除 $1 个频道"
+    },
+    "ov_signed_out_t": {
+        "message": "请登录"
+    },
+    "ov_signed_out_b": {
+        "message": "TubeSieve 仅在你登录 YouTube 时工作。请登录后继续。"
+    },
+    "ov_shorts_t": {
+        "message": "Shorts 已隐藏"
+    },
+    "ov_shorts_b": {
+        "message": "要观看 Shorts，请在 TubeSieve 弹窗中关闭“隐藏 Shorts”。"
+    },
+    "ov_deny_channel_t": {
+        "message": "频道已屏蔽"
+    },
+    "ov_deny_channel_b": {
+        "message": "此频道在你的 TubeSieve 屏蔽列表中。"
+    },
+    "ov_deny_kw_t": {
+        "message": "视频已屏蔽"
+    },
+    "ov_deny_kw_b": {
+        "message": "此视频与你的 TubeSieve 屏蔽列表中的关键词匹配。"
+    },
+    "ov_na_t": {
+        "message": "不在允许列表中"
+    },
+    "ov_na_b": {
+        "message": "“仅显示允许的频道”已开启。要观看此内容，请将此频道添加到 TubeSieve 弹窗的允许列表中。"
+    },
+    "ov_age_t": {
+        "message": "年龄限制视频"
+    },
+    "ov_age_b": {
+        "message": "TubeSieve 会屏蔽 18+ 视频。如需更改，请在 TubeSieve 弹窗中关闭“受限模式”。"
+    },
+    "ov_default_t": {
+        "message": "已屏蔽"
+    },
+    "ov_default_b": {
+        "message": "已被 TubeSieve 屏蔽。"
+    },
+    "ov_back": {
+        "message": "返回"
+    },
+    "ov_signin": {
+        "message": "登录"
+    },
+    "extension_name": {
+        "message": "TubeSieve"
+    },
+    "extension_description": {
+        "message": ""
+    }
+}

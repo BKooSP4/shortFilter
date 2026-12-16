@@ -4,6 +4,7 @@
   const R = window.SFRules;
   const api = typeof browser !== "undefined" ? browser : chrome;
   const $ = id => document.getElementById(id);
+  const tr = (key, subs) => window.SFi18n.t(key, subs);
   const TOGGLES = ["enabled", "blockSignedOut", "hideShorts", "restrictedMode"];
   const LISTS = ["denyChannels", "denyKeywords", "allowChannels", "allowKeywords"];
   const OTHER = { denyChannels: "allowChannels", allowChannels: "denyChannels" };
@@ -45,11 +46,9 @@
     $("lock").hidden = false;
     $("pin").value = ""; $("pin2").value = "";
     $("pin2").hidden = mode !== "create";
-    $("lock-msg").textContent = msg || (mode === "create" ? "Create a PIN (4–8 digits)" : "Enter your PIN");
-    $("lock-btn").textContent = mode === "create" ? "Set PIN" : "Unlock";
-    $("lock-hint").textContent = mode === "create"
-      ? "You'll need this PIN every time you open TubeSieve. If you forget it, delete and reinstall the TubeSieve app (your block list will be lost)."
-      : "";
+    $("lock-msg").textContent = msg || (mode === "create" ? tr("lock_create") : tr("lock_enter"));
+    $("lock-btn").textContent = mode === "create" ? tr("lock_set") : tr("unlock");
+    $("lock-hint").textContent = mode === "create" ? tr("lock_hint") : "";
     $("lock-err").textContent = "";
     // No auto-focus: on iOS, focusing a field while the popup opens closes the popup.
   }
@@ -68,8 +67,8 @@
     const err = $("lock-err");
     const pin = $("pin").value.trim();
     if (lockMode === "create") {
-      if (!/^\d{4,8}$/.test(pin)) { err.textContent = "Use 4 to 8 digits."; return; }
-      if (pin !== $("pin2").value.trim()) { err.textContent = "The two PINs don't match."; return; }
+      if (!/^\d{4,8}$/.test(pin)) { err.textContent = tr("pin_bad_digits"); return; }
+      if (pin !== $("pin2").value.trim()) { err.textContent = tr("pin_mismatch"); return; }
       const salt = newSalt();
       await api.storage.local.set({ pinSalt: salt, pinHash: await sha256(salt + ":" + pin), pinFails: 0, pinLockUntil: 0 });
       await load();
@@ -78,7 +77,7 @@
     }
     const st = await api.storage.local.get(["pinSalt", "pinHash", "pinFails", "pinLockUntil"]);
     const wait = (st.pinLockUntil || 0) - Date.now();
-    if (wait > 0) { err.textContent = "Too many wrong PINs. Try again in " + Math.ceil(wait / 1000) + " s."; return; }
+    if (wait > 0) { err.textContent = tr("pin_wait", [String(Math.ceil(wait / 1000))]); return; }
     if (await sha256((st.pinSalt || "") + ":" + pin) === st.pinHash) {
       await api.storage.local.set({ pinFails: 0, pinLockUntil: 0 });
       openMain();
@@ -88,9 +87,9 @@
     const lock = fails >= MAX_TRIES;
     await api.storage.local.set({ pinFails: lock ? 0 : fails, pinLockUntil: lock ? Date.now() + LOCKOUT_MS : 0 });
     $("pin").value = "";
-    err.textContent = lock ? "Too many wrong PINs. Try again in 60 s." : "Wrong PIN.";
+    err.textContent = lock ? tr("pin_locked") : tr("pin_wrong");
   });
-  $("change-pin").addEventListener("click", () => showLock("create", "Choose a new PIN (4–8 digits)"));
+  $("change-pin").addEventListener("click", () => showLock("create", tr("lock_new")));
 
   // ---------- block list ----------
   function listItem(label, onRemove) {
@@ -98,7 +97,7 @@
     const span = document.createElement("span");
     span.textContent = label;
     const x = document.createElement("button");
-    x.textContent = "×"; x.title = "Remove";
+    x.textContent = "×"; x.title = tr("remove");
     x.addEventListener("click", onRemove);
     li.append(span, x);
     return li;
@@ -113,12 +112,12 @@
     const shown = arr.map((v, i) => ({ v, i })).filter(x => !q || R.norm(x.v).indexOf(q) !== -1);
     if (!arr.length) {
       const li = document.createElement("li"); li.className = "empty";
-      li.textContent = scope === "deny" ? "Nothing blocked yet" : "Nothing allowed yet"; ul.append(li);
+      li.textContent = tr(scope === "deny" ? "nothing_blocked" : "nothing_allowed"); ul.append(li);
       return;
     }
     if (!shown.length) {
       const li = document.createElement("li"); li.className = "empty";
-      li.textContent = "No match for “" + listQuery[scope].trim() + "”"; ul.append(li);
+      li.textContent = tr("no_match", [listQuery[scope].trim()]); ul.append(li);
       return;
     }
     shown.forEach(({ v, i }) => ul.append(listItem(v, () => removeAt(key, i))));
@@ -145,9 +144,7 @@
     $("signInMode").value = state.signInMode;
     LISTS.forEach(renderList);
     $("allowOnly").checked = !!state.allowOnly;
-    $("allow-hint").textContent = state.allowOnly
-      ? "On: when signed in, only these channels and keywords show. Everything else is hidden, so you may miss other good channels."
-      : "Off: this list is saved but not used, and everything except blocked channels shows. Turn it on to show only these channels.";
+    $("allow-hint").textContent = tr(state.allowOnly ? "allow_hint_on" : "allow_hint_off");
     renderCounts();
     renderStatus();
     renderCurrent();
@@ -155,11 +152,11 @@
   // "12 channels · 3 keywords" under each tab. render() runs after every save, so this also updates after Reset.
   function countText(keys) {
     const ch = state[keys[0]].length, kw = state[keys[1]].length;
-    return ch + (ch === 1 ? " channel" : " channels") + " · " + kw + (kw === 1 ? " keyword" : " keywords");
+    return tr("counts_join", [tr(ch === 1 ? "channel_one" : "channel_other", [String(ch)]), tr(kw === 1 ? "keyword_one" : "keyword_other", [String(kw)])]);
   }
   function renderCounts() {
-    $("deny-count").textContent = "Total: " + countText(["denyChannels", "denyKeywords"]);
-    $("allow-count").textContent = "Total: " + countText(["allowChannels", "allowKeywords"]);
+    $("deny-count").textContent = tr("total_counts", [countText(["denyChannels", "denyKeywords"])]);
+    $("allow-count").textContent = tr("total_counts", [countText(["allowChannels", "allowKeywords"])]);
   }
   function addTo(key, value) {
     value = (value || "").trim();
@@ -188,7 +185,7 @@
     $("allow-err").textContent = "";
     if (e.target.checked && !state.allowChannels.length && !state.allowKeywords.length) {
       e.target.checked = false;
-      $("allow-err").textContent = "Add at least one channel first, or everything will be hidden.";
+      $("allow-err").textContent = tr("allow_need_one");
       return;
     }
     if (!e.target.checked) return save({ allowOnly: false });
@@ -217,8 +214,8 @@
   let resetScope = null;
   $("reset-all").addEventListener("click", () => {
     resetScope = "all";
-    $("cr-title").textContent = "Reset everything?";
-    $("cr-text").textContent = "This resets every block and allow list, and all settings to their defaults. Your PIN stays the same.";
+    $("cr-title").textContent = tr("reset_all_title");
+    $("cr-text").textContent = tr("reset_all_text");
     $("confirm-reset").hidden = false;
   });
   // Resets all settings except the PIN. The four lists are emptied one entry at a time (same path as the X button);
@@ -235,11 +232,9 @@
     btn.addEventListener("click", () => {
       resetScope = btn.dataset.scope;
       const deny = resetScope === "deny";
-      $("cr-title").textContent = deny ? "Reset block list?" : "Reset allow list?";
-      let text = deny
-        ? "This removes every blocked channel and keyword. Their videos will show again."
-        : "This removes every channel and keyword on your Allow list.";
-      if (!deny && state.allowOnly) text += " Only show channels on this list is on, so everything will be hidden until you add channels again.";
+      $("cr-title").textContent = tr(deny ? "reset_deny_title" : "reset_allow_title");
+      let text = tr(deny ? "reset_deny_text" : "reset_allow_text");
+      if (!deny && state.allowOnly) text += tr("reset_allow_only_note");
       $("cr-text").textContent = text;
       $("confirm-reset").hidden = false;
     });
@@ -270,13 +265,13 @@
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
         await navigator.share({ files: [file], title: "TubeSieve lists" });
-        ioMessage("Lists exported.");
+        ioMessage(tr("export_done"));
       } catch (e) {
-        if (e.name !== "AbortError") ioMessage("Could not export: " + e.message);
+        if (e.name !== "AbortError") ioMessage(tr("export_fail", [e.message]));
       }
       return;
     }
-    ioMessage("Sharing files isn't available here. Update to a recent iOS version and try again.");
+    ioMessage(tr("share_unavailable"));
   });
   $("import").addEventListener("click", () => {
     $("import-file").value = "";
@@ -284,8 +279,8 @@
   });
   // After an import, a popup shows how many block and allow entries were new, and the totals now.
   const IMPORT_GROUPS = [
-    { label: "Block", keys: ["denyChannels", "denyKeywords"] },
-    { label: "Allow", keys: ["allowChannels", "allowKeywords"] }
+    { label: "group_block", keys: ["denyChannels", "denyKeywords"] },
+    { label: "group_allow", keys: ["allowChannels", "allowKeywords"] }
   ];
   function showImportResult(added) {
     const box = $("id-rows");
@@ -296,13 +291,13 @@
       const row = document.createElement("div");
       row.className = "id-row";
       const text = document.createElement("div");
-      const title = document.createElement("b"); title.textContent = g.label;
+      const title = document.createElement("b"); title.textContent = tr(g.label);
       const sub = document.createElement("small");
-      sub.textContent = countText(g.keys) + " in total";
+      sub.textContent = tr("in_total", [countText(g.keys)]);
       text.append(title, sub);
       const num = document.createElement("span");
       num.className = "id-new" + (n ? "" : " zero");
-      num.textContent = n ? "+" + n + " new" : "No new entries";
+      num.textContent = n ? tr("new_count", [String(n)]) : tr("no_new");
       row.append(text, num);
       box.append(row);
     });
@@ -323,11 +318,11 @@
           patch[k] = merged;
         }
       });
-      if (!Object.keys(patch).length) throw new Error("no lists found in this file");
+      if (!Object.keys(patch).length) throw new Error(tr("import_none"));
       await save(patch);
       showImportResult(added);
     } catch (err) {
-      ioMessage("Could not import that file: " + err.message);
+      ioMessage(tr("import_fail", [err.message]));
     }
   });
 
@@ -366,9 +361,9 @@
       const name = document.createElement("span");
       name.className = "pickname"; name.textContent = chLabel(c);
       row.append(cb, name);
-      const tag = onList("denyChannels", c) ? ["blocked", "deny"] : onList("allowChannels", c) ? ["allowed", "allow"]
-        : c.collab ? ["collab", "collab"] : c.hidden ? ["hidden", "hidden"] : null;
-      if (tag) { const t = document.createElement("span"); t.className = "picktag " + tag[1]; t.textContent = tag[0]; row.append(t); }
+      const tag = onList("denyChannels", c) ? ["tag_blocked", "deny"] : onList("allowChannels", c) ? ["tag_allowed", "allow"]
+        : c.collab ? ["tag_collab", "collab"] : c.hidden ? ["tag_hidden", "hidden"] : null;
+      if (tag) { const t = document.createElement("span"); t.className = "picktag " + tag[1]; t.textContent = tr(tag[0]); row.append(t); }
       if (c.hidden) row.classList.add("hidden-row");
       if (mainChannel && i === 0) row.classList.add("main");
       box.append(row);
@@ -381,19 +376,19 @@
     const sel = selectedChannels();
     const n = sel.length;
     $("allow-current").disabled = $("deny-current").disabled = !n;
-    $("current-label").textContent = !choices.length && !n ? "Channel"
-      : mainChannel ? (tabStatus && tabStatus.video ? "This video's channel" : "This channel") + (choices.length > 1 ? " + page" : "")
-      : "On screen, top first";
+    $("current-label").textContent = !choices.length && !n ? tr("label_channel_short")
+      : mainChannel ? tr(tabStatus && tabStatus.video ? "label_video_channel" : "label_channel") + (choices.length > 1 ? tr("label_page_suffix") : "")
+      : tr("label_on_screen");
     $("current-name").hidden = choices.length > 0;
     if (!choices.length && !n) {
-      $("current-name").textContent = "Open a video or channel on YouTube, then open TubeSieve to allow or block it here.";
+      $("current-name").textContent = tr("current_empty");
       $("current-name").classList.add("muted");
     }
-    const what = n > 1 ? n + " channels" : "channel";
+    const many = n > 1, nS = String(n);
     const allBlocked = n && sel.every(c => onList("denyChannels", c));
     const allAllowed = n && sel.every(c => onList("allowChannels", c));
-    $("deny-current").textContent = allBlocked ? "Unblock " + what : "Block " + what;
-    $("allow-current").textContent = allAllowed ? "Remove " + what + " from Allow" : "Allow " + what;
+    $("deny-current").textContent = tr(allBlocked ? (many ? "unblock_many" : "unblock_one") : (many ? "block_many" : "block_one"), [nS]);
+    $("allow-current").textContent = tr(allAllowed ? (many ? "remove_allow_many" : "remove_allow_one") : (many ? "allow_many" : "allow_one"), [nS]);
   }
   // If every ticked channel is already on the list, take them off; otherwise put them all on (and off the other list).
   function applyTo(key) {
@@ -422,13 +417,13 @@
     box.classList.toggle("ended", lic.state === "expired");
     $("enabled").disabled = lic.state === "expired";
     if (lic.state === "trial") {
-      $("license-title").textContent = "Free trial · " + lic.daysLeft + (lic.daysLeft === 1 ? " day left" : " days left");
-      $("license-msg").textContent = "Unlock TubeSieve for good with a one-time purchase.";
-      $("license-btn").textContent = "Unlock";
+      $("license-title").textContent = tr(lic.daysLeft === 1 ? "trial_one" : "trial_other", [String(lic.daysLeft)]);
+      $("license-msg").textContent = tr("trial_msg");
+      $("license-btn").textContent = tr("unlock");
     } else if (lic.state === "expired") {
-      $("license-title").textContent = "Your free trial has ended";
-      $("license-msg").textContent = "Filtering is paused. Unlock TubeSieve with a one-time purchase, or restore it if you already bought it.";
-      $("license-btn").textContent = "Open TubeSieve app";
+      $("license-title").textContent = tr("expired_title");
+      $("license-msg").textContent = tr("expired_msg");
+      $("license-btn").textContent = tr("open_app");
     }
     return lic;
   }
@@ -445,15 +440,14 @@
     const res = tabStatus;
     if (lic.state === "expired") {
       $("status").dataset.state = "warn";
-      $("status").innerHTML = "<b>Paused</b> — the free trial has ended, so YouTube isn't being filtered.";
+      $("status").innerHTML = tr("paused");
       return;
     }
     if (!res) return;
-    const who = res.signedIn ? (state.allowOnly ? "<b>Signed in</b> — showing only your Allow list."
-                                                : "<b>Signed in</b> — showing everything except Shorts and blocked channels.")
-                             : "<b>Signed out</b> — " + (state.blockSignedOut ? "YouTube opens the “You” page so you can sign in." : "blocking is off.");
+    const who = res.signedIn ? tr(state.allowOnly ? "signed_in_allow" : "signed_in_all")
+                             : tr("signed_out", [tr(state.blockSignedOut ? "signed_out_go" : "signed_out_off")]);
     $("status").dataset.state = res.signedIn && state.enabled ? "on" : "off";
-    $("status").innerHTML = who + (res.signedIn && res.stats ? " " + res.stats.hidden + " hidden on this page." : "");
+    $("status").innerHTML = who + (res.signedIn && res.stats ? " " + tr("hidden_here", [String(res.stats.hidden)]) : "");
   }
 
   const YT_ORIGINS = ["*://www.youtube.com/*", "*://m.youtube.com/*", "*://youtube.com/*"];
@@ -469,15 +463,15 @@
     $("grant").hidden = granted !== false;
     $("reload").hidden = !onYouTube || !activeTab;
     if (url && !onYouTube) {
-      $("status").textContent = "This tab isn't YouTube.";
-      $("fix-msg").textContent = "Open m.youtube.com in this tab, then open TubeSieve again.";
+      $("status").textContent = tr("not_youtube");
+      $("fix-msg").textContent = tr("fix_not_youtube");
       $("reload").hidden = true;
     } else if (granted === false) {
-      $("status").textContent = "TubeSieve isn't allowed on YouTube yet, so it can't filter or read this page.";
-      $("fix-msg").textContent = "Tap “Allow on YouTube” and choose Always Allow. Or go to Settings › Apps › Safari › Extensions › TubeSieve and set youtube.com to Allow.";
+      $("status").textContent = tr("not_allowed_status");
+      $("fix-msg").textContent = tr("fix_allow");
     } else {
-      $("status").textContent = "TubeSieve isn't running on this page yet.";
-      $("fix-msg").textContent = "Reload the page. If this keeps happening, check Settings › Apps › Safari › Extensions › TubeSieve: it must be on, and youtube.com set to Allow.";
+      $("status").textContent = tr("not_running");
+      $("fix-msg").textContent = tr("fix_reload");
     }
   }
   $("grant").addEventListener("click", async () => {
@@ -485,7 +479,7 @@
       const ok = await api.permissions.request({ origins: YT_ORIGINS });
       if (ok && activeTab) api.tabs.reload(activeTab.id);
       window.close();
-    } catch (e) { $("fix-msg").textContent = "Set youtube.com to Allow in Settings › Apps › Safari › Extensions › TubeSieve."; }
+    } catch (e) { $("fix-msg").textContent = tr("fix_set_allow"); }
   });
   $("reload").addEventListener("click", () => { if (activeTab) api.tabs.reload(activeTab.id); window.close(); });
 

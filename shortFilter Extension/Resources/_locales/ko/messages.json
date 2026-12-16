@@ -1,0 +1,437 @@
+{
+    "lock_enter": {
+        "message": "PIN을 입력하세요"
+    },
+    "lock_create": {
+        "message": "PIN 만들기 (4~8자리 숫자)"
+    },
+    "lock_new": {
+        "message": "새 PIN 선택 (4~8자리 숫자)"
+    },
+    "lock_set": {
+        "message": "PIN 설정"
+    },
+    "unlock": {
+        "message": "잠금 해제"
+    },
+    "lock_hint": {
+        "message": "TubeSieve를 열 때마다 이 PIN이 필요합니다. 잊어버리면 TubeSieve 앱을 삭제했다가 다시 설치하세요(차단 목록이 지워집니다)."
+    },
+    "pin_placeholder": {
+        "message": "PIN"
+    },
+    "pin_repeat": {
+        "message": "PIN 다시 입력"
+    },
+    "pin_bad_digits": {
+        "message": "4~8자리 숫자를 사용하세요."
+    },
+    "pin_mismatch": {
+        "message": "두 PIN이 일치하지 않습니다."
+    },
+    "pin_wait": {
+        "message": "잘못된 PIN을 너무 많이 입력했습니다. $1초 후에 다시 시도하세요."
+    },
+    "pin_wrong": {
+        "message": "PIN이 맞지 않습니다."
+    },
+    "pin_locked": {
+        "message": "잘못된 PIN을 너무 많이 입력했습니다. 60초 후에 다시 시도하세요."
+    },
+    "remove": {
+        "message": "삭제"
+    },
+    "nothing_blocked": {
+        "message": "아직 차단한 항목이 없습니다"
+    },
+    "nothing_allowed": {
+        "message": "아직 허용한 항목이 없습니다"
+    },
+    "no_match": {
+        "message": "“$1”와(과) 일치하는 항목이 없습니다"
+    },
+    "channel_one": {
+        "message": "채널 $1개"
+    },
+    "channel_other": {
+        "message": "채널 $1개"
+    },
+    "keyword_one": {
+        "message": "키워드 $1개"
+    },
+    "keyword_other": {
+        "message": "키워드 $1개"
+    },
+    "counts_join": {
+        "message": "$1 · $2"
+    },
+    "total_counts": {
+        "message": "합계: $1"
+    },
+    "allow_hint_on": {
+        "message": "켜짐: 로그인 상태에서는 이 채널과 키워드만 표시됩니다. 나머지는 모두 숨겨지므로 다른 좋은 채널을 놓칠 수 있습니다."
+    },
+    "allow_hint_off": {
+        "message": "꺼짐: 이 목록은 저장되지만 사용되지 않으며, 차단한 채널을 제외한 모든 항목이 표시됩니다. 켜면 이 채널만 표시됩니다."
+    },
+    "allow_need_one": {
+        "message": "먼저 채널을 하나 이상 추가하세요. 그렇지 않으면 모든 항목이 숨겨집니다."
+    },
+    "confirm_allow_title": {
+        "message": "Allow 목록만 표시할까요?"
+    },
+    "confirm_allow_p1": {
+        "message": "로그인 상태에서 YouTube는 <b>Allow 목록에 있는 채널과 키워드만</b> 표시합니다."
+    },
+    "confirm_allow_p2": {
+        "message": "그 밖의 모든 항목(YouTube의 <b>추천 영상</b> 포함)이 숨겨지므로 새 채널을 발견하기 어려워집니다."
+    },
+    "cancel": {
+        "message": "취소"
+    },
+    "turn_on": {
+        "message": "켜기"
+    },
+    "reset_ok": {
+        "message": "초기화"
+    },
+    "reset_all_title": {
+        "message": "모두 초기화할까요?"
+    },
+    "reset_all_text": {
+        "message": "모든 차단·허용 목록과 설정을 기본값으로 되돌립니다. PIN은 그대로 유지됩니다."
+    },
+    "reset_deny_title": {
+        "message": "차단 목록을 초기화할까요?"
+    },
+    "reset_deny_text": {
+        "message": "차단한 채널과 키워드를 모두 삭제합니다. 해당 영상이 다시 표시됩니다."
+    },
+    "reset_allow_title": {
+        "message": "허용 목록을 초기화할까요?"
+    },
+    "reset_allow_text": {
+        "message": "Allow 목록의 채널과 키워드를 모두 삭제합니다."
+    },
+    "reset_allow_only_note": {
+        "message": " ‘이 목록의 채널만 표시’가 켜져 있어서, 채널을 다시 추가할 때까지 모든 항목이 숨겨집니다."
+    },
+    "import_title": {
+        "message": "가져오기 완료"
+    },
+    "ok": {
+        "message": "확인"
+    },
+    "group_block": {
+        "message": "차단"
+    },
+    "group_allow": {
+        "message": "허용"
+    },
+    "new_count": {
+        "message": "+$1개 추가"
+    },
+    "no_new": {
+        "message": "새 항목 없음"
+    },
+    "in_total": {
+        "message": "합계 $1"
+    },
+    "export_done": {
+        "message": "목록을 내보냈습니다."
+    },
+    "export_fail": {
+        "message": "내보내지 못했습니다: $1"
+    },
+    "share_unavailable": {
+        "message": "이 기기에서는 파일 공유를 사용할 수 없습니다. 최신 iOS로 업데이트한 뒤 다시 시도하세요."
+    },
+    "import_fail": {
+        "message": "파일을 가져오지 못했습니다: $1"
+    },
+    "import_none": {
+        "message": "이 파일에서 목록을 찾지 못했습니다"
+    },
+    "tab_block": {
+        "message": "차단"
+    },
+    "tab_allow": {
+        "message": "허용"
+    },
+    "tab_settings": {
+        "message": "설정"
+    },
+    "deny_hint": {
+        "message": "차단한 채널과 키워드는 YouTube 어디에서든 숨겨지며, 해당 영상은 재생할 수 없습니다."
+    },
+    "search_deny": {
+        "message": "차단 목록 검색"
+    },
+    "search_allow": {
+        "message": "허용 목록 검색"
+    },
+    "keyword_ph_deny": {
+        "message": "키워드 추가, 예: 장난"
+    },
+    "keyword_ph_allow": {
+        "message": "키워드 추가, 예: 과학"
+    },
+    "keyword_aria": {
+        "message": "키워드"
+    },
+    "add": {
+        "message": "추가"
+    },
+    "channels_h": {
+        "message": "채널"
+    },
+    "keywords_h": {
+        "message": "키워드"
+    },
+    "reset_block": {
+        "message": "차단 목록 초기화"
+    },
+    "reset_allow": {
+        "message": "허용 목록 초기화"
+    },
+    "only_show_allow": {
+        "message": "이 목록의 채널만 표시"
+    },
+    "filtering_h": {
+        "message": "필터링"
+    },
+    "hide_shorts": {
+        "message": "Shorts 숨기기"
+    },
+    "hide_shorts_sub": {
+        "message": "YouTube 전체에서"
+    },
+    "restricted": {
+        "message": "제한 모드"
+    },
+    "restricted_sub": {
+        "message": "PG-13 수준: 성인 영상을 숨기고 18세 이상 영상을 차단합니다"
+    },
+    "sign_in_first": {
+        "message": "먼저 로그인"
+    },
+    "sign_in_first_sub": {
+        "message": "로그아웃 상태면 바로 ‘You’ 페이지로 이동해 로그인합니다"
+    },
+    "sign_in_detection": {
+        "message": "로그인 감지"
+    },
+    "opt_auto": {
+        "message": "자동"
+    },
+    "opt_in": {
+        "message": "항상 로그인됨"
+    },
+    "opt_out": {
+        "message": "항상 로그아웃됨"
+    },
+    "pin_lists_h": {
+        "message": "PIN 및 목록"
+    },
+    "change_pin": {
+        "message": "PIN 변경"
+    },
+    "export_lists": {
+        "message": "목록 내보내기"
+    },
+    "import_lists": {
+        "message": "목록 가져오기"
+    },
+    "reset_everything": {
+        "message": "모두 초기화"
+    },
+    "reset_everything_hint": {
+        "message": "모든 설정을 기본값으로 되돌리고 차단·허용 목록을 비웁니다. PIN은 유지됩니다."
+    },
+    "enabled_title": {
+        "message": "필터링 켜기/끄기"
+    },
+    "status_checking": {
+        "message": "이 페이지 확인 중…"
+    },
+    "trial_one": {
+        "message": "무료 체험 · 1일 남음"
+    },
+    "trial_other": {
+        "message": "무료 체험 · $1일 남음"
+    },
+    "trial_msg": {
+        "message": "한 번 구매로 TubeSieve를 영구 잠금 해제하세요."
+    },
+    "expired_title": {
+        "message": "무료 체험이 끝났습니다"
+    },
+    "expired_msg": {
+        "message": "필터링이 일시 중지되었습니다. 한 번 구매로 잠금 해제하거나, 이미 구매했다면 복원하세요."
+    },
+    "open_app": {
+        "message": "TubeSieve 앱 열기"
+    },
+    "paused": {
+        "message": "<b>일시 중지</b> — 무료 체험이 끝나서 YouTube를 필터링하지 않습니다."
+    },
+    "signed_in_all": {
+        "message": "<b>로그인됨</b> — Shorts와 차단한 채널을 제외한 모든 항목을 표시합니다."
+    },
+    "signed_in_allow": {
+        "message": "<b>로그인됨</b> — Allow 목록만 표시합니다."
+    },
+    "signed_out": {
+        "message": "<b>로그아웃됨</b> — $1"
+    },
+    "signed_out_go": {
+        "message": "로그인할 수 있도록 YouTube가 ‘You’ 페이지를 엽니다."
+    },
+    "signed_out_off": {
+        "message": "차단 기능이 꺼져 있습니다."
+    },
+    "hidden_here": {
+        "message": "이 페이지에서 $1개 숨김."
+    },
+    "not_youtube": {
+        "message": "이 탭은 YouTube가 아닙니다."
+    },
+    "fix_not_youtube": {
+        "message": "이 탭에서 m.youtube.com을 연 다음 TubeSieve를 다시 여세요."
+    },
+    "not_allowed_status": {
+        "message": "TubeSieve가 아직 YouTube에서 허용되지 않아 이 페이지를 필터링하거나 읽을 수 없습니다."
+    },
+    "fix_allow": {
+        "message": "‘Allow on YouTube’를 누르고 ‘Always Allow’를 선택하세요. 또는 설정 › App › Safari › 확장 프로그램 › TubeSieve에서 youtube.com을 허용으로 설정하세요."
+    },
+    "not_running": {
+        "message": "TubeSieve가 아직 이 페이지에서 실행되지 않고 있습니다."
+    },
+    "fix_reload": {
+        "message": "페이지를 새로고침하세요. 계속 발생하면 설정 › App › Safari › 확장 프로그램 › TubeSieve에서 켜져 있는지, youtube.com이 허용으로 설정되어 있는지 확인하세요."
+    },
+    "fix_set_allow": {
+        "message": "설정 › App › Safari › 확장 프로그램 › TubeSieve에서 youtube.com을 허용으로 설정하세요."
+    },
+    "grant": {
+        "message": "YouTube에서 허용"
+    },
+    "reload_page": {
+        "message": "페이지 새로고침"
+    },
+    "label_video_channel": {
+        "message": "이 영상의 채널"
+    },
+    "label_channel": {
+        "message": "이 채널"
+    },
+    "label_page_suffix": {
+        "message": " + 페이지"
+    },
+    "label_on_screen": {
+        "message": "화면 표시 순서(위에서부터)"
+    },
+    "label_channel_short": {
+        "message": "채널"
+    },
+    "current_empty": {
+        "message": "YouTube에서 영상이나 채널을 연 다음 TubeSieve를 열면 여기서 허용하거나 차단할 수 있습니다."
+    },
+    "select_all": {
+        "message": "모두 선택"
+    },
+    "select_none": {
+        "message": "선택 해제"
+    },
+    "tag_blocked": {
+        "message": "차단됨"
+    },
+    "tag_allowed": {
+        "message": "허용됨"
+    },
+    "tag_collab": {
+        "message": "공동"
+    },
+    "tag_hidden": {
+        "message": "숨김"
+    },
+    "block_one": {
+        "message": "채널 차단"
+    },
+    "block_many": {
+        "message": "채널 $1개 차단"
+    },
+    "unblock_one": {
+        "message": "채널 차단 해제"
+    },
+    "unblock_many": {
+        "message": "채널 $1개 차단 해제"
+    },
+    "allow_one": {
+        "message": "채널 허용"
+    },
+    "allow_many": {
+        "message": "채널 $1개 허용"
+    },
+    "remove_allow_one": {
+        "message": "채널을 허용 목록에서 제거"
+    },
+    "remove_allow_many": {
+        "message": "채널 $1개를 허용 목록에서 제거"
+    },
+    "ov_signed_out_t": {
+        "message": "로그인해 주세요"
+    },
+    "ov_signed_out_b": {
+        "message": "TubeSieve는 YouTube에 로그인한 상태에서만 작동합니다. 계속하려면 로그인하세요."
+    },
+    "ov_shorts_t": {
+        "message": "Shorts가 숨겨져 있습니다"
+    },
+    "ov_shorts_b": {
+        "message": "Shorts를 보려면 TubeSieve 팝업에서 ‘Shorts 숨기기’를 끄세요."
+    },
+    "ov_deny_channel_t": {
+        "message": "차단된 채널"
+    },
+    "ov_deny_channel_b": {
+        "message": "이 채널은 TubeSieve 차단 목록에 있습니다."
+    },
+    "ov_deny_kw_t": {
+        "message": "차단된 영상"
+    },
+    "ov_deny_kw_b": {
+        "message": "이 영상은 TubeSieve 차단 목록의 키워드와 일치합니다."
+    },
+    "ov_na_t": {
+        "message": "허용 목록에 없음"
+    },
+    "ov_na_b": {
+        "message": "‘허용된 채널만 표시’가 켜져 있습니다. 보려면 TubeSieve 팝업의 Allow 목록에 이 채널을 추가하세요."
+    },
+    "ov_age_t": {
+        "message": "연령 제한 영상"
+    },
+    "ov_age_b": {
+        "message": "TubeSieve는 18세 이상 영상을 차단합니다. 바꾸려면 TubeSieve 팝업에서 ‘제한 모드’를 끄세요."
+    },
+    "ov_default_t": {
+        "message": "차단됨"
+    },
+    "ov_default_b": {
+        "message": "TubeSieve가 차단했습니다."
+    },
+    "ov_back": {
+        "message": "뒤로 가기"
+    },
+    "ov_signin": {
+        "message": "로그인"
+    },
+    "extension_name": {
+        "message": "TubeSieve"
+    },
+    "extension_description": {
+        "message": ""
+    }
+}

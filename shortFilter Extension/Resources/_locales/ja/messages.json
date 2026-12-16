@@ -1,0 +1,437 @@
+{
+    "lock_enter": {
+        "message": "PIN を入力してください"
+    },
+    "lock_create": {
+        "message": "PIN を作成（4～8桁の数字）"
+    },
+    "lock_new": {
+        "message": "新しい PIN を選んでください（4～8桁の数字）"
+    },
+    "lock_set": {
+        "message": "PIN を設定"
+    },
+    "unlock": {
+        "message": "ロック解除"
+    },
+    "lock_hint": {
+        "message": "TubeSieve を開くたびにこの PIN が必要です。忘れた場合は TubeSieve アプリを削除して再インストールしてください（ブロックリストは失われます）。"
+    },
+    "pin_placeholder": {
+        "message": "PIN"
+    },
+    "pin_repeat": {
+        "message": "PIN をもう一度"
+    },
+    "pin_bad_digits": {
+        "message": "4～8桁の数字を使ってください。"
+    },
+    "pin_mismatch": {
+        "message": "2 つの PIN が一致しません。"
+    },
+    "pin_wait": {
+        "message": "間違った PIN が多すぎます。$1 秒後にもう一度お試しください。"
+    },
+    "pin_wrong": {
+        "message": "PIN が違います。"
+    },
+    "pin_locked": {
+        "message": "間違った PIN が多すぎます。60 秒後にもう一度お試しください。"
+    },
+    "remove": {
+        "message": "削除"
+    },
+    "nothing_blocked": {
+        "message": "まだブロックしたものはありません"
+    },
+    "nothing_allowed": {
+        "message": "まだ許可したものはありません"
+    },
+    "no_match": {
+        "message": "“$1”に一致するものはありません"
+    },
+    "channel_one": {
+        "message": "チャンネル $1 件"
+    },
+    "channel_other": {
+        "message": "チャンネル $1 件"
+    },
+    "keyword_one": {
+        "message": "キーワード $1 件"
+    },
+    "keyword_other": {
+        "message": "キーワード $1 件"
+    },
+    "counts_join": {
+        "message": "$1 · $2"
+    },
+    "total_counts": {
+        "message": "合計: $1"
+    },
+    "allow_hint_on": {
+        "message": "オン: サインイン中は、このチャンネルとキーワードだけが表示されます。それ以外はすべて隠れるため、ほかの良いチャンネルを見逃すかもしれません。"
+    },
+    "allow_hint_off": {
+        "message": "オフ: このリストは保存されますが使われず、ブロックしたもの以外はすべて表示されます。オンにするとこのチャンネルだけが表示されます。"
+    },
+    "allow_need_one": {
+        "message": "先にチャンネルを 1 つ以上追加してください。追加しないと、すべて非表示になります。"
+    },
+    "confirm_allow_title": {
+        "message": "Allow リストだけを表示しますか？"
+    },
+    "confirm_allow_p1": {
+        "message": "サインイン中、YouTube は <b>Allow リストにあるチャンネルとキーワードだけ</b>を表示します。"
+    },
+    "confirm_allow_p2": {
+        "message": "それ以外は、YouTube の<b>おすすめ</b>を含めてすべて隠れるため、新しいチャンネルに出会えなくなります。"
+    },
+    "cancel": {
+        "message": "キャンセル"
+    },
+    "turn_on": {
+        "message": "オンにする"
+    },
+    "reset_ok": {
+        "message": "リセット"
+    },
+    "reset_all_title": {
+        "message": "すべてリセットしますか？"
+    },
+    "reset_all_text": {
+        "message": "すべてのブロック・許可リストと設定を初期値に戻します。PIN は変わりません。"
+    },
+    "reset_deny_title": {
+        "message": "ブロックリストをリセットしますか？"
+    },
+    "reset_deny_text": {
+        "message": "ブロックしたチャンネルとキーワードをすべて削除します。該当する動画は再び表示されます。"
+    },
+    "reset_allow_title": {
+        "message": "許可リストをリセットしますか？"
+    },
+    "reset_allow_text": {
+        "message": "Allow リストのチャンネルとキーワードをすべて削除します。"
+    },
+    "reset_allow_only_note": {
+        "message": " 「このリストのチャンネルだけを表示」がオンのため、チャンネルを再び追加するまですべて非表示になります。"
+    },
+    "import_title": {
+        "message": "インポート完了"
+    },
+    "ok": {
+        "message": "OK"
+    },
+    "group_block": {
+        "message": "ブロック"
+    },
+    "group_allow": {
+        "message": "許可"
+    },
+    "new_count": {
+        "message": "+$1 件 追加"
+    },
+    "no_new": {
+        "message": "新しい項目はありません"
+    },
+    "in_total": {
+        "message": "合計 $1"
+    },
+    "export_done": {
+        "message": "リストを書き出しました。"
+    },
+    "export_fail": {
+        "message": "書き出せませんでした：$1"
+    },
+    "share_unavailable": {
+        "message": "ここではファイルの共有を利用できません。最新の iOS に更新してから、もう一度お試しください。"
+    },
+    "import_fail": {
+        "message": "そのファイルをインポートできませんでした：$1"
+    },
+    "import_none": {
+        "message": "このファイルにはリストがありません"
+    },
+    "tab_block": {
+        "message": "ブロック"
+    },
+    "tab_allow": {
+        "message": "許可"
+    },
+    "tab_settings": {
+        "message": "設定"
+    },
+    "deny_hint": {
+        "message": "ブロックしたチャンネルとキーワードは YouTube のどこでも非表示になり、その動画は再生できません。"
+    },
+    "search_deny": {
+        "message": "ブロックリストを検索"
+    },
+    "search_allow": {
+        "message": "許可リストを検索"
+    },
+    "keyword_ph_deny": {
+        "message": "キーワードを追加（例：いたずら）"
+    },
+    "keyword_ph_allow": {
+        "message": "キーワードを追加（例：科学）"
+    },
+    "keyword_aria": {
+        "message": "キーワード"
+    },
+    "add": {
+        "message": "追加"
+    },
+    "channels_h": {
+        "message": "チャンネル"
+    },
+    "keywords_h": {
+        "message": "キーワード"
+    },
+    "reset_block": {
+        "message": "ブロックリストをリセット"
+    },
+    "reset_allow": {
+        "message": "許可リストをリセット"
+    },
+    "only_show_allow": {
+        "message": "このリストのチャンネルだけを表示"
+    },
+    "filtering_h": {
+        "message": "フィルタリング"
+    },
+    "hide_shorts": {
+        "message": "Shorts を隠す"
+    },
+    "hide_shorts_sub": {
+        "message": "YouTube のどこでも"
+    },
+    "restricted": {
+        "message": "制限付きモード"
+    },
+    "restricted_sub": {
+        "message": "PG-13 相当：成人向け動画を隠し、18 歳以上の動画をブロックします"
+    },
+    "sign_in_first": {
+        "message": "先にサインイン"
+    },
+    "sign_in_first_sub": {
+        "message": "サインアウト中は、すぐに「You」ページへ移動してサインインします"
+    },
+    "sign_in_detection": {
+        "message": "サインインの検出"
+    },
+    "opt_auto": {
+        "message": "自動"
+    },
+    "opt_in": {
+        "message": "常にサインイン"
+    },
+    "opt_out": {
+        "message": "常にサインアウト"
+    },
+    "pin_lists_h": {
+        "message": "PIN とリスト"
+    },
+    "change_pin": {
+        "message": "PIN を変更"
+    },
+    "export_lists": {
+        "message": "リストを書き出す"
+    },
+    "import_lists": {
+        "message": "リストをインポート"
+    },
+    "reset_everything": {
+        "message": "すべてリセット"
+    },
+    "reset_everything_hint": {
+        "message": "すべての設定を初期値に戻し、ブロックリストと許可リストを空にします。PIN は残ります。"
+    },
+    "enabled_title": {
+        "message": "フィルタリングのオン/オフ"
+    },
+    "status_checking": {
+        "message": "このページを確認中…"
+    },
+    "trial_one": {
+        "message": "無料トライアル · 残り 1 日"
+    },
+    "trial_other": {
+        "message": "無料トライアル · 残り $1 日"
+    },
+    "trial_msg": {
+        "message": "買い切りの購入で TubeSieve をずっと使えるようにしましょう。"
+    },
+    "expired_title": {
+        "message": "無料トライアルが終了しました"
+    },
+    "expired_msg": {
+        "message": "フィルタリングは一時停止中です。買い切りで解除するか、購入済みなら復元してください。"
+    },
+    "open_app": {
+        "message": "TubeSieve アプリを開く"
+    },
+    "paused": {
+        "message": "<b>一時停止中</b> — 無料トライアルが終了したため、YouTube はフィルタリングされていません。"
+    },
+    "signed_in_all": {
+        "message": "<b>サインイン中</b> — Shorts とブロックしたチャンネル以外をすべて表示しています。"
+    },
+    "signed_in_allow": {
+        "message": "<b>サインイン中</b> — Allow リストだけを表示しています。"
+    },
+    "signed_out": {
+        "message": "<b>サインアウト中</b> — $1"
+    },
+    "signed_out_go": {
+        "message": "サインインできるよう、YouTube が「You」ページを開きます。"
+    },
+    "signed_out_off": {
+        "message": "ブロックはオフです。"
+    },
+    "hidden_here": {
+        "message": "このページで $1 件非表示。"
+    },
+    "not_youtube": {
+        "message": "このタブは YouTube ではありません。"
+    },
+    "fix_not_youtube": {
+        "message": "このタブで m.youtube.com を開き、TubeSieve をもう一度開いてください。"
+    },
+    "not_allowed_status": {
+        "message": "TubeSieve がまだ YouTube で許可されていないため、このページをフィルタリングも読み取りもできません。"
+    },
+    "fix_allow": {
+        "message": "「Allow on YouTube」をタップし、「Always Allow」を選んでください。または「設定」›「App」›「Safari」›「機能拡張」›「TubeSieve」で youtube.com を「許可」に設定してください。"
+    },
+    "not_running": {
+        "message": "TubeSieve はまだこのページで動作していません。"
+    },
+    "fix_reload": {
+        "message": "ページを再読み込みしてください。繰り返す場合は「設定」›「App」›「Safari」›「機能拡張」›「TubeSieve」で、オンになっているか、youtube.com が「許可」になっているか確認してください。"
+    },
+    "fix_set_allow": {
+        "message": "「設定」›「App」›「Safari」›「機能拡張」›「TubeSieve」で youtube.com を「許可」に設定してください。"
+    },
+    "grant": {
+        "message": "YouTube で許可"
+    },
+    "reload_page": {
+        "message": "ページを再読み込み"
+    },
+    "label_video_channel": {
+        "message": "この動画のチャンネル"
+    },
+    "label_channel": {
+        "message": "このチャンネル"
+    },
+    "label_page_suffix": {
+        "message": " + ページ"
+    },
+    "label_on_screen": {
+        "message": "画面上の表示順（上から）"
+    },
+    "label_channel_short": {
+        "message": "チャンネル"
+    },
+    "current_empty": {
+        "message": "YouTube で動画かチャンネルを開き、TubeSieve を開くと、ここで許可またはブロックできます。"
+    },
+    "select_all": {
+        "message": "すべて選択"
+    },
+    "select_none": {
+        "message": "選択解除"
+    },
+    "tag_blocked": {
+        "message": "ブロック中"
+    },
+    "tag_allowed": {
+        "message": "許可中"
+    },
+    "tag_collab": {
+        "message": "コラボ"
+    },
+    "tag_hidden": {
+        "message": "非表示"
+    },
+    "block_one": {
+        "message": "チャンネルをブロック"
+    },
+    "block_many": {
+        "message": "チャンネル $1 件をブロック"
+    },
+    "unblock_one": {
+        "message": "チャンネルのブロックを解除"
+    },
+    "unblock_many": {
+        "message": "チャンネル $1 件のブロックを解除"
+    },
+    "allow_one": {
+        "message": "チャンネルを許可"
+    },
+    "allow_many": {
+        "message": "チャンネル $1 件を許可"
+    },
+    "remove_allow_one": {
+        "message": "チャンネルを許可リストから削除"
+    },
+    "remove_allow_many": {
+        "message": "チャンネル $1 件を許可リストから削除"
+    },
+    "ov_signed_out_t": {
+        "message": "サインインしてください"
+    },
+    "ov_signed_out_b": {
+        "message": "TubeSieve は YouTube にサインインしている場合にのみ動作します。続けるにはサインインしてください。"
+    },
+    "ov_shorts_t": {
+        "message": "Shorts は非表示になっています"
+    },
+    "ov_shorts_b": {
+        "message": "Shorts を見るには、TubeSieve のポップアップで「Shorts を隠す」をオフにしてください。"
+    },
+    "ov_deny_channel_t": {
+        "message": "ブロックされたチャンネル"
+    },
+    "ov_deny_channel_b": {
+        "message": "このチャンネルは TubeSieve のブロックリストに入っています。"
+    },
+    "ov_deny_kw_t": {
+        "message": "ブロックされた動画"
+    },
+    "ov_deny_kw_b": {
+        "message": "この動画は TubeSieve のブロックリストのキーワードに一致します。"
+    },
+    "ov_na_t": {
+        "message": "許可リストにありません"
+    },
+    "ov_na_b": {
+        "message": "「許可されたチャンネルだけを表示」がオンです。見るには、TubeSieve のポップアップの Allow リストにこのチャンネルを追加してください。"
+    },
+    "ov_age_t": {
+        "message": "年齢制限のある動画"
+    },
+    "ov_age_b": {
+        "message": "TubeSieve は 18 歳以上の動画をブロックします。変更するには、TubeSieve のポップアップで「制限付きモード」をオフにしてください。"
+    },
+    "ov_default_t": {
+        "message": "ブロック済み"
+    },
+    "ov_default_b": {
+        "message": "TubeSieve によってブロックされました。"
+    },
+    "ov_back": {
+        "message": "戻る"
+    },
+    "ov_signin": {
+        "message": "サインイン"
+    },
+    "extension_name": {
+        "message": "TubeSieve"
+    },
+    "extension_description": {
+        "message": ""
+    }
+}

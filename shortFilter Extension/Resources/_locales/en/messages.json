@@ -1,4 +1,433 @@
 {
+    "lock_enter": {
+        "message": "Enter your PIN"
+    },
+    "lock_create": {
+        "message": "Create a PIN (4–8 digits)"
+    },
+    "lock_new": {
+        "message": "Choose a new PIN (4–8 digits)"
+    },
+    "lock_set": {
+        "message": "Set PIN"
+    },
+    "unlock": {
+        "message": "Unlock"
+    },
+    "lock_hint": {
+        "message": "You'll need this PIN every time you open TubeSieve. If you forget it, delete and reinstall the TubeSieve app (your block list will be lost)."
+    },
+    "pin_placeholder": {
+        "message": "PIN"
+    },
+    "pin_repeat": {
+        "message": "Repeat PIN"
+    },
+    "pin_bad_digits": {
+        "message": "Use 4 to 8 digits."
+    },
+    "pin_mismatch": {
+        "message": "The two PINs don't match."
+    },
+    "pin_wait": {
+        "message": "Too many wrong PINs. Try again in $1 s."
+    },
+    "pin_wrong": {
+        "message": "Wrong PIN."
+    },
+    "pin_locked": {
+        "message": "Too many wrong PINs. Try again in 60 s."
+    },
+    "remove": {
+        "message": "Remove"
+    },
+    "nothing_blocked": {
+        "message": "Nothing blocked yet"
+    },
+    "nothing_allowed": {
+        "message": "Nothing allowed yet"
+    },
+    "no_match": {
+        "message": "No match for “$1”"
+    },
+    "channel_one": {
+        "message": "$1 channel"
+    },
+    "channel_other": {
+        "message": "$1 channels"
+    },
+    "keyword_one": {
+        "message": "$1 keyword"
+    },
+    "keyword_other": {
+        "message": "$1 keywords"
+    },
+    "counts_join": {
+        "message": "$1 · $2"
+    },
+    "total_counts": {
+        "message": "Total: $1"
+    },
+    "allow_hint_on": {
+        "message": "On: when signed in, only these channels and keywords show. Everything else is hidden, so you may miss other good channels."
+    },
+    "allow_hint_off": {
+        "message": "Off: this list is saved but not used, and everything except blocked channels shows. Turn it on to show only these channels."
+    },
+    "allow_need_one": {
+        "message": "Add at least one channel first, or everything will be hidden."
+    },
+    "confirm_allow_title": {
+        "message": "Only show your Allow list?"
+    },
+    "confirm_allow_p1": {
+        "message": "When signed in, YouTube will show <b>only the channels and keywords on your Allow list</b>."
+    },
+    "confirm_allow_p2": {
+        "message": "Everything else is hidden, including YouTube's <b>recommendations</b>, so you won't discover new channels."
+    },
+    "cancel": {
+        "message": "Cancel"
+    },
+    "turn_on": {
+        "message": "Turn on"
+    },
+    "reset_ok": {
+        "message": "Reset"
+    },
+    "reset_all_title": {
+        "message": "Reset everything?"
+    },
+    "reset_all_text": {
+        "message": "This resets every block and allow list, and all settings to their defaults. Your PIN stays the same."
+    },
+    "reset_deny_title": {
+        "message": "Reset block list?"
+    },
+    "reset_deny_text": {
+        "message": "This removes every blocked channel and keyword. Their videos will show again."
+    },
+    "reset_allow_title": {
+        "message": "Reset allow list?"
+    },
+    "reset_allow_text": {
+        "message": "This removes every channel and keyword on your Allow list."
+    },
+    "reset_allow_only_note": {
+        "message": " Only show channels on this list is on, so everything will be hidden until you add channels again."
+    },
+    "import_title": {
+        "message": "Import complete"
+    },
+    "ok": {
+        "message": "OK"
+    },
+    "group_block": {
+        "message": "Block"
+    },
+    "group_allow": {
+        "message": "Allow"
+    },
+    "new_count": {
+        "message": "+$1 new"
+    },
+    "no_new": {
+        "message": "No new entries"
+    },
+    "in_total": {
+        "message": "$1 in total"
+    },
+    "export_done": {
+        "message": "Lists exported."
+    },
+    "export_fail": {
+        "message": "Could not export: $1"
+    },
+    "share_unavailable": {
+        "message": "Sharing files isn't available here. Update to a recent iOS version and try again."
+    },
+    "import_fail": {
+        "message": "Could not import that file: $1"
+    },
+    "import_none": {
+        "message": "no lists found in this file"
+    },
+    "tab_block": {
+        "message": "Block"
+    },
+    "tab_allow": {
+        "message": "Allow"
+    },
+    "tab_settings": {
+        "message": "Settings"
+    },
+    "deny_hint": {
+        "message": "Blocked channels and keywords are hidden everywhere on YouTube, and their videos can't be played."
+    },
+    "search_deny": {
+        "message": "Search blocked list"
+    },
+    "search_allow": {
+        "message": "Search allowed list"
+    },
+    "keyword_ph_deny": {
+        "message": "Add a keyword, e.g. prank"
+    },
+    "keyword_ph_allow": {
+        "message": "Add a keyword, e.g. science"
+    },
+    "keyword_aria": {
+        "message": "Keyword"
+    },
+    "add": {
+        "message": "Add"
+    },
+    "channels_h": {
+        "message": "Channels"
+    },
+    "keywords_h": {
+        "message": "Keywords"
+    },
+    "reset_block": {
+        "message": "Reset block list"
+    },
+    "reset_allow": {
+        "message": "Reset allow list"
+    },
+    "only_show_allow": {
+        "message": "Only show channels on this list"
+    },
+    "filtering_h": {
+        "message": "Filtering"
+    },
+    "hide_shorts": {
+        "message": "Hide Shorts"
+    },
+    "hide_shorts_sub": {
+        "message": "Everywhere on YouTube"
+    },
+    "restricted": {
+        "message": "Restricted Mode"
+    },
+    "restricted_sub": {
+        "message": "About PG-13: hides mature videos and blocks 18+ videos"
+    },
+    "sign_in_first": {
+        "message": "Sign in first"
+    },
+    "sign_in_first_sub": {
+        "message": "Signed out: go straight to the “You” page to sign in"
+    },
+    "sign_in_detection": {
+        "message": "Sign-in detection"
+    },
+    "opt_auto": {
+        "message": "Automatic"
+    },
+    "opt_in": {
+        "message": "Always signed in"
+    },
+    "opt_out": {
+        "message": "Always signed out"
+    },
+    "pin_lists_h": {
+        "message": "PIN & lists"
+    },
+    "change_pin": {
+        "message": "Change PIN"
+    },
+    "export_lists": {
+        "message": "Export lists"
+    },
+    "import_lists": {
+        "message": "Import lists"
+    },
+    "reset_everything": {
+        "message": "Reset everything"
+    },
+    "reset_everything_hint": {
+        "message": "Puts every setting back to its default and empties the Block and Allow lists. Your PIN stays."
+    },
+    "enabled_title": {
+        "message": "Turn filtering on or off"
+    },
+    "status_checking": {
+        "message": "Checking this page…"
+    },
+    "trial_one": {
+        "message": "Free trial · 1 day left"
+    },
+    "trial_other": {
+        "message": "Free trial · $1 days left"
+    },
+    "trial_msg": {
+        "message": "Unlock TubeSieve for good with a one-time purchase."
+    },
+    "expired_title": {
+        "message": "Your free trial has ended"
+    },
+    "expired_msg": {
+        "message": "Filtering is paused. Unlock TubeSieve with a one-time purchase, or restore it if you already bought it."
+    },
+    "open_app": {
+        "message": "Open TubeSieve app"
+    },
+    "paused": {
+        "message": "<b>Paused</b> — the free trial has ended, so YouTube isn't being filtered."
+    },
+    "signed_in_all": {
+        "message": "<b>Signed in</b> — showing everything except Shorts and blocked channels."
+    },
+    "signed_in_allow": {
+        "message": "<b>Signed in</b> — showing only your Allow list."
+    },
+    "signed_out": {
+        "message": "<b>Signed out</b> — $1"
+    },
+    "signed_out_go": {
+        "message": "YouTube opens the “You” page so you can sign in."
+    },
+    "signed_out_off": {
+        "message": "blocking is off."
+    },
+    "hidden_here": {
+        "message": "$1 hidden on this page."
+    },
+    "not_youtube": {
+        "message": "This tab isn't YouTube."
+    },
+    "fix_not_youtube": {
+        "message": "Open m.youtube.com in this tab, then open TubeSieve again."
+    },
+    "not_allowed_status": {
+        "message": "TubeSieve isn't allowed on YouTube yet, so it can't filter or read this page."
+    },
+    "fix_allow": {
+        "message": "Tap “Allow on YouTube” and choose Always Allow. Or go to Settings › Apps › Safari › Extensions › TubeSieve and set youtube.com to Allow."
+    },
+    "not_running": {
+        "message": "TubeSieve isn't running on this page yet."
+    },
+    "fix_reload": {
+        "message": "Reload the page. If this keeps happening, check Settings › Apps › Safari › Extensions › TubeSieve: it must be on, and youtube.com set to Allow."
+    },
+    "fix_set_allow": {
+        "message": "Set youtube.com to Allow in Settings › Apps › Safari › Extensions › TubeSieve."
+    },
+    "grant": {
+        "message": "Allow on YouTube"
+    },
+    "reload_page": {
+        "message": "Reload page"
+    },
+    "label_video_channel": {
+        "message": "This video's channel"
+    },
+    "label_channel": {
+        "message": "This channel"
+    },
+    "label_page_suffix": {
+        "message": " + page"
+    },
+    "label_on_screen": {
+        "message": "On screen, top first"
+    },
+    "label_channel_short": {
+        "message": "Channel"
+    },
+    "current_empty": {
+        "message": "Open a video or channel on YouTube, then open TubeSieve to allow or block it here."
+    },
+    "select_all": {
+        "message": "Select all"
+    },
+    "select_none": {
+        "message": "None"
+    },
+    "tag_blocked": {
+        "message": "blocked"
+    },
+    "tag_allowed": {
+        "message": "allowed"
+    },
+    "tag_collab": {
+        "message": "collab"
+    },
+    "tag_hidden": {
+        "message": "hidden"
+    },
+    "block_one": {
+        "message": "Block channel"
+    },
+    "block_many": {
+        "message": "Block $1 channels"
+    },
+    "unblock_one": {
+        "message": "Unblock channel"
+    },
+    "unblock_many": {
+        "message": "Unblock $1 channels"
+    },
+    "allow_one": {
+        "message": "Allow channel"
+    },
+    "allow_many": {
+        "message": "Allow $1 channels"
+    },
+    "remove_allow_one": {
+        "message": "Remove channel from Allow"
+    },
+    "remove_allow_many": {
+        "message": "Remove $1 channels from Allow"
+    },
+    "ov_signed_out_t": {
+        "message": "Please sign in"
+    },
+    "ov_signed_out_b": {
+        "message": "TubeSieve works only when you're signed in to YouTube. Sign in to continue."
+    },
+    "ov_shorts_t": {
+        "message": "Shorts are hidden"
+    },
+    "ov_shorts_b": {
+        "message": "Turn off “Hide Shorts” in the TubeSieve popup to watch Shorts."
+    },
+    "ov_deny_channel_t": {
+        "message": "Channel blocked"
+    },
+    "ov_deny_channel_b": {
+        "message": "This channel is on your TubeSieve block list."
+    },
+    "ov_deny_kw_t": {
+        "message": "Video blocked"
+    },
+    "ov_deny_kw_b": {
+        "message": "This video matches a keyword on your TubeSieve block list."
+    },
+    "ov_na_t": {
+        "message": "Not on your allow list"
+    },
+    "ov_na_b": {
+        "message": "“Only show allowed channels” is on. Add this channel to the Allow list in the TubeSieve popup to watch it."
+    },
+    "ov_age_t": {
+        "message": "Age-restricted video"
+    },
+    "ov_age_b": {
+        "message": "TubeSieve blocks 18+ videos. Turn off “Restricted Mode” in the TubeSieve popup to change this."
+    },
+    "ov_default_t": {
+        "message": "Blocked"
+    },
+    "ov_default_b": {
+        "message": "Blocked by TubeSieve."
+    },
+    "ov_back": {
+        "message": "Go back"
+    },
+    "ov_signin": {
+        "message": "Sign in"
+    },
     "extension_name": {
         "message": "TubeSieve",
         "description": "The display name for the extension."

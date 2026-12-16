@@ -375,14 +375,16 @@
     setBlocked(d.block ? d.reason : null, video);
   }
 
+  // Message keys (see _locales/*/messages.json): [title key, body key].
   const MESSAGES = {
-    "signed-out": ["Please sign in", "TubeSieve works only when you're signed in to YouTube. Sign in to continue."],
-    "shorts": ["Shorts are hidden", "Turn off “Hide Shorts” in the TubeSieve popup to watch Shorts."],
-    "deny-channel": ["Channel blocked", "This channel is on your TubeSieve block list."],
-    "deny-keyword": ["Video blocked", "This video matches a keyword on your TubeSieve block list."],
-    "not-allowed": ["Not on your allow list", "“Only show allowed channels” is on. Add this channel to the Allow list in the TubeSieve popup to watch it."],
-    "age-restricted": ["Age-restricted video", "TubeSieve blocks 18+ videos. Turn off “Restricted Mode” in the TubeSieve popup to change this."]
+    "signed-out": ["ov_signed_out_t", "ov_signed_out_b"],
+    "shorts": ["ov_shorts_t", "ov_shorts_b"],
+    "deny-channel": ["ov_deny_channel_t", "ov_deny_channel_b"],
+    "deny-keyword": ["ov_deny_kw_t", "ov_deny_kw_b"],
+    "not-allowed": ["ov_na_t", "ov_na_b"],
+    "age-restricted": ["ov_age_t", "ov_age_b"]
   };
+  const tr = key => window.SFi18n.t(key);
 
   function setBlocked(reason) {
     let ov = document.getElementById("sf-block");
@@ -396,18 +398,18 @@
       (document.body || html).appendChild(ov);
     }
     ov.dataset.reason = reason;
-    const m = MESSAGES[reason] || ["Blocked", "Blocked by TubeSieve."];
+    const m = MESSAGES[reason] ? [tr(MESSAGES[reason][0]), tr(MESSAGES[reason][1])] : [tr("ov_default_t"), tr("ov_default_b")];
     ov.innerHTML = "";
     const card = document.createElement("div"); card.className = "sf-card";
     const h = document.createElement("h2"); h.textContent = m[0];
     const p = document.createElement("p"); p.textContent = m[1];
     card.append(h, p);
     if (reason !== "signed-out") {
-      const back = document.createElement("button"); back.className = "sf-secondary"; back.textContent = "Go back";
+      const back = document.createElement("button"); back.className = "sf-secondary"; back.textContent = tr("ov_back");
       back.addEventListener("click", () => { history.length > 1 ? history.back() : (location.href = "/"); });
       card.append(back);
     } else {
-      const si = document.createElement("button"); si.textContent = "Sign in";
+      const si = document.createElement("button"); si.textContent = tr("ov_signin");
       si.addEventListener("click", () => {
         location.href = "https://accounts.google.com/ServiceLogin?service=youtube&continue=" + encodeURIComponent(location.href);
       });

@@ -73,6 +73,7 @@
 			);
 			explicitFolders = (
 				Resources/_locales,
+				Resources/fonts,
 				Resources/images,
 			);
 			path = "shortFilter Extension";

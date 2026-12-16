@@ -1,0 +1,437 @@
+{
+    "lock_enter": {
+        "message": "PIN eingeben"
+    },
+    "lock_create": {
+        "message": "PIN festlegen (4–8 Ziffern)"
+    },
+    "lock_new": {
+        "message": "Neuen PIN wählen (4–8 Ziffern)"
+    },
+    "lock_set": {
+        "message": "PIN festlegen"
+    },
+    "unlock": {
+        "message": "Entsperren"
+    },
+    "lock_hint": {
+        "message": "Du brauchst diese PIN jedes Mal, wenn du TubeSieve öffnest. Wenn du sie vergisst, lösche die TubeSieve-App und installiere sie neu (deine Blockliste geht dabei verloren)."
+    },
+    "pin_placeholder": {
+        "message": "PIN"
+    },
+    "pin_repeat": {
+        "message": "PIN wiederholen"
+    },
+    "pin_bad_digits": {
+        "message": "Verwende 4 bis 8 Ziffern."
+    },
+    "pin_mismatch": {
+        "message": "Die beiden PINs stimmen nicht überein."
+    },
+    "pin_wait": {
+        "message": "Zu viele falsche PINs. Versuche es in $1 s erneut."
+    },
+    "pin_wrong": {
+        "message": "Falsche PIN."
+    },
+    "pin_locked": {
+        "message": "Zu viele falsche PINs. Versuche es in 60 s erneut."
+    },
+    "remove": {
+        "message": "Entfernen"
+    },
+    "nothing_blocked": {
+        "message": "Noch nichts blockiert"
+    },
+    "nothing_allowed": {
+        "message": "Noch nichts erlaubt"
+    },
+    "no_match": {
+        "message": "Keine Treffer für „$1“"
+    },
+    "channel_one": {
+        "message": "$1 Kanal"
+    },
+    "channel_other": {
+        "message": "$1 Kanäle"
+    },
+    "keyword_one": {
+        "message": "$1 Schlüsselwort"
+    },
+    "keyword_other": {
+        "message": "$1 Schlüsselwörter"
+    },
+    "counts_join": {
+        "message": "$1 · $2"
+    },
+    "total_counts": {
+        "message": "Gesamt: $1"
+    },
+    "allow_hint_on": {
+        "message": "Ein: Angemeldet werden nur diese Kanäle und Schlüsselwörter angezeigt. Alles andere ist ausgeblendet, du verpasst also vielleicht andere gute Kanäle."
+    },
+    "allow_hint_off": {
+        "message": "Aus: Diese Liste wird gespeichert, aber nicht verwendet. Alles außer blockierten Kanälen wird angezeigt. Schalte sie ein, um nur diese Kanäle zu zeigen."
+    },
+    "allow_need_one": {
+        "message": "Füge zuerst mindestens einen Kanal hinzu, sonst wird alles ausgeblendet."
+    },
+    "confirm_allow_title": {
+        "message": "Nur deine Allow-Liste anzeigen?"
+    },
+    "confirm_allow_p1": {
+        "message": "Angemeldet zeigt YouTube <b>nur die Kanäle und Schlüsselwörter deiner Allow-Liste</b>."
+    },
+    "confirm_allow_p2": {
+        "message": "Alles andere ist ausgeblendet, auch YouTubes <b>Empfehlungen</b>. Du entdeckst so keine neuen Kanäle."
+    },
+    "cancel": {
+        "message": "Abbrechen"
+    },
+    "turn_on": {
+        "message": "Einschalten"
+    },
+    "reset_ok": {
+        "message": "Zurücksetzen"
+    },
+    "reset_all_title": {
+        "message": "Alles zurücksetzen?"
+    },
+    "reset_all_text": {
+        "message": "Setzt alle Block- und Allow-Listen sowie alle Einstellungen auf den Standard zurück. Deine PIN bleibt gleich."
+    },
+    "reset_deny_title": {
+        "message": "Blockliste zurücksetzen?"
+    },
+    "reset_deny_text": {
+        "message": "Entfernt alle blockierten Kanäle und Schlüsselwörter. Deren Videos werden wieder angezeigt."
+    },
+    "reset_allow_title": {
+        "message": "Allow-Liste zurücksetzen?"
+    },
+    "reset_allow_text": {
+        "message": "Entfernt alle Kanäle und Schlüsselwörter aus deiner Allow-Liste."
+    },
+    "reset_allow_only_note": {
+        "message": " „Nur Kanäle aus dieser Liste anzeigen“ ist aktiviert. Alles ist daher ausgeblendet, bis du wieder Kanäle hinzufügst."
+    },
+    "import_title": {
+        "message": "Import abgeschlossen"
+    },
+    "ok": {
+        "message": "OK"
+    },
+    "group_block": {
+        "message": "Blockieren"
+    },
+    "group_allow": {
+        "message": "Erlauben"
+    },
+    "new_count": {
+        "message": "+$1 neu"
+    },
+    "no_new": {
+        "message": "Keine neuen Einträge"
+    },
+    "in_total": {
+        "message": "insgesamt $1"
+    },
+    "export_done": {
+        "message": "Listen exportiert."
+    },
+    "export_fail": {
+        "message": "Export nicht möglich: $1"
+    },
+    "share_unavailable": {
+        "message": "Dateifreigabe ist hier nicht verfügbar. Aktualisiere auf eine neuere iOS-Version und versuche es erneut."
+    },
+    "import_fail": {
+        "message": "Datei konnte nicht importiert werden: $1"
+    },
+    "import_none": {
+        "message": "keine Listen in dieser Datei gefunden"
+    },
+    "tab_block": {
+        "message": "Blockieren"
+    },
+    "tab_allow": {
+        "message": "Erlauben"
+    },
+    "tab_settings": {
+        "message": "Einstellungen"
+    },
+    "deny_hint": {
+        "message": "Blockierte Kanäle und Schlüsselwörter sind überall auf YouTube ausgeblendet, und ihre Videos lassen sich nicht abspielen."
+    },
+    "search_deny": {
+        "message": "Blockliste durchsuchen"
+    },
+    "search_allow": {
+        "message": "Allow-Liste durchsuchen"
+    },
+    "keyword_ph_deny": {
+        "message": "Schlüsselwort hinzufügen, z. B. Streich"
+    },
+    "keyword_ph_allow": {
+        "message": "Schlüsselwort hinzufügen, z. B. Wissenschaft"
+    },
+    "keyword_aria": {
+        "message": "Schlüsselwort"
+    },
+    "add": {
+        "message": "Hinzufügen"
+    },
+    "channels_h": {
+        "message": "Kanäle"
+    },
+    "keywords_h": {
+        "message": "Schlüsselwörter"
+    },
+    "reset_block": {
+        "message": "Blockliste zurücksetzen"
+    },
+    "reset_allow": {
+        "message": "Allow-Liste zurücksetzen"
+    },
+    "only_show_allow": {
+        "message": "Nur Kanäle aus dieser Liste anzeigen"
+    },
+    "filtering_h": {
+        "message": "Filterung"
+    },
+    "hide_shorts": {
+        "message": "Shorts ausblenden"
+    },
+    "hide_shorts_sub": {
+        "message": "Überall auf YouTube"
+    },
+    "restricted": {
+        "message": "Eingeschränkter Modus"
+    },
+    "restricted_sub": {
+        "message": "Ungefähr PG-13: blendet reife Videos aus und blockiert 18+-Videos"
+    },
+    "sign_in_first": {
+        "message": "Zuerst anmelden"
+    },
+    "sign_in_first_sub": {
+        "message": "Abgemeldet: direkt zur Seite „Du“ zum Anmelden"
+    },
+    "sign_in_detection": {
+        "message": "Anmeldeerkennung"
+    },
+    "opt_auto": {
+        "message": "Automatisch"
+    },
+    "opt_in": {
+        "message": "Immer angemeldet"
+    },
+    "opt_out": {
+        "message": "Immer abgemeldet"
+    },
+    "pin_lists_h": {
+        "message": "PIN & Listen"
+    },
+    "change_pin": {
+        "message": "PIN ändern"
+    },
+    "export_lists": {
+        "message": "Listen exportieren"
+    },
+    "import_lists": {
+        "message": "Listen importieren"
+    },
+    "reset_everything": {
+        "message": "Alles zurücksetzen"
+    },
+    "reset_everything_hint": {
+        "message": "Setzt alle Einstellungen auf den Standard zurück und leert die Block- und Allow-Listen. Deine PIN bleibt."
+    },
+    "enabled_title": {
+        "message": "Filterung ein- oder ausschalten"
+    },
+    "status_checking": {
+        "message": "Seite wird geprüft…"
+    },
+    "trial_one": {
+        "message": "Gratis-Testphase · noch 1 Tag"
+    },
+    "trial_other": {
+        "message": "Gratis-Testphase · noch $1 Tage"
+    },
+    "trial_msg": {
+        "message": "Schalte TubeSieve mit einem einmaligen Kauf dauerhaft frei."
+    },
+    "expired_title": {
+        "message": "Deine Gratis-Testphase ist beendet"
+    },
+    "expired_msg": {
+        "message": "Die Filterung ist pausiert. Schalte TubeSieve mit einem einmaligen Kauf frei oder stelle deinen Kauf wieder her."
+    },
+    "open_app": {
+        "message": "TubeSieve-App öffnen"
+    },
+    "paused": {
+        "message": "<b>Pausiert</b> — die Gratis-Testphase ist beendet, daher wird YouTube nicht mehr gefiltert."
+    },
+    "signed_in_all": {
+        "message": "<b>Angemeldet</b> — zeigt alles außer Shorts und blockierten Kanälen."
+    },
+    "signed_in_allow": {
+        "message": "<b>Angemeldet</b> — zeigt nur deine Allow-Liste."
+    },
+    "signed_out": {
+        "message": "<b>Abgemeldet</b> — $1"
+    },
+    "signed_out_go": {
+        "message": "YouTube öffnet die Seite „Du“, damit du dich anmelden kannst."
+    },
+    "signed_out_off": {
+        "message": "Blockieren ist aus."
+    },
+    "hidden_here": {
+        "message": "$1 auf dieser Seite ausgeblendet."
+    },
+    "not_youtube": {
+        "message": "Dieser Tab ist nicht YouTube."
+    },
+    "fix_not_youtube": {
+        "message": "Öffne m.youtube.com in diesem Tab und öffne TubeSieve erneut."
+    },
+    "not_allowed_status": {
+        "message": "TubeSieve ist auf YouTube noch nicht erlaubt und kann diese Seite daher weder filtern noch lesen."
+    },
+    "fix_allow": {
+        "message": "Tippe auf „Allow on YouTube“ und wähle „Always Allow“. Oder gehe zu Einstellungen › Apps › Safari › Erweiterungen › TubeSieve und setze youtube.com auf Erlauben."
+    },
+    "not_running": {
+        "message": "TubeSieve läuft auf dieser Seite noch nicht."
+    },
+    "fix_reload": {
+        "message": "Lade die Seite neu. Tritt das weiter auf, prüfe unter Einstellungen › Apps › Safari › Erweiterungen › TubeSieve, ob die Erweiterung an ist und youtube.com auf Erlauben steht."
+    },
+    "fix_set_allow": {
+        "message": "Setze youtube.com unter Einstellungen › Apps › Safari › Erweiterungen › TubeSieve auf Erlauben."
+    },
+    "grant": {
+        "message": "Auf YouTube erlauben"
+    },
+    "reload_page": {
+        "message": "Seite neu laden"
+    },
+    "label_video_channel": {
+        "message": "Kanal dieses Videos"
+    },
+    "label_channel": {
+        "message": "Dieser Kanal"
+    },
+    "label_page_suffix": {
+        "message": " + Seite"
+    },
+    "label_on_screen": {
+        "message": "Auf dem Bildschirm, oben zuerst"
+    },
+    "label_channel_short": {
+        "message": "Kanal"
+    },
+    "current_empty": {
+        "message": "Öffne ein Video oder einen Kanal auf YouTube und dann TubeSieve, um ihn hier zu erlauben oder zu blockieren."
+    },
+    "select_all": {
+        "message": "Alle auswählen"
+    },
+    "select_none": {
+        "message": "Keine"
+    },
+    "tag_blocked": {
+        "message": "blockiert"
+    },
+    "tag_allowed": {
+        "message": "erlaubt"
+    },
+    "tag_collab": {
+        "message": "Collab"
+    },
+    "tag_hidden": {
+        "message": "ausgeblendet"
+    },
+    "block_one": {
+        "message": "Kanal blockieren"
+    },
+    "block_many": {
+        "message": "$1 Kanäle blockieren"
+    },
+    "unblock_one": {
+        "message": "Kanal entsperren"
+    },
+    "unblock_many": {
+        "message": "$1 Kanäle entsperren"
+    },
+    "allow_one": {
+        "message": "Kanal erlauben"
+    },
+    "allow_many": {
+        "message": "$1 Kanäle erlauben"
+    },
+    "remove_allow_one": {
+        "message": "Kanal aus Allow entfernen"
+    },
+    "remove_allow_many": {
+        "message": "$1 Kanäle aus Allow entfernen"
+    },
+    "ov_signed_out_t": {
+        "message": "Bitte anmelden"
+    },
+    "ov_signed_out_b": {
+        "message": "TubeSieve funktioniert nur, wenn du bei YouTube angemeldet bist. Melde dich an, um fortzufahren."
+    },
+    "ov_shorts_t": {
+        "message": "Shorts sind ausgeblendet"
+    },
+    "ov_shorts_b": {
+        "message": "Um Shorts anzusehen, deaktiviere „Shorts ausblenden“ im TubeSieve-Fenster."
+    },
+    "ov_deny_channel_t": {
+        "message": "Kanal blockiert"
+    },
+    "ov_deny_channel_b": {
+        "message": "Dieser Kanal steht auf deiner TubeSieve-Blockliste."
+    },
+    "ov_deny_kw_t": {
+        "message": "Video blockiert"
+    },
+    "ov_deny_kw_b": {
+        "message": "Dieses Video passt zu einem Schlüsselwort auf deiner TubeSieve-Blockliste."
+    },
+    "ov_na_t": {
+        "message": "Nicht auf deiner Allow-Liste"
+    },
+    "ov_na_b": {
+        "message": "„Nur erlaubte Kanäle anzeigen“ ist aktiviert. Füge diesen Kanal im TubeSieve-Fenster zur Allow-Liste hinzu, um ihn anzusehen."
+    },
+    "ov_age_t": {
+        "message": "Altersbeschränktes Video"
+    },
+    "ov_age_b": {
+        "message": "TubeSieve blockiert 18+-Videos. Deaktiviere „Eingeschränkter Modus“ im TubeSieve-Fenster, um das zu ändern."
+    },
+    "ov_default_t": {
+        "message": "Blockiert"
+    },
+    "ov_default_b": {
+        "message": "Von TubeSieve blockiert."
+    },
+    "ov_back": {
+        "message": "Zurück"
+    },
+    "ov_signin": {
+        "message": "Anmelden"
+    },
+    "extension_name": {
+        "message": "TubeSieve"
+    },
+    "extension_description": {
+        "message": ""
+    }
+}

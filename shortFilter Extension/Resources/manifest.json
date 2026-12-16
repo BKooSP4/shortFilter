@@ -21,7 +21,7 @@
     },
 
     "content_scripts": [{
-        "js": [ "rules.js", "content.js" ],
+        "js": [ "rules.js", "i18n.js", "content.js" ],
         "css": [ "content.css" ],
         "matches": [ "*://www.youtube.com/*", "*://m.youtube.com/*", "*://youtube.com/*" ],
         "run_at": "document_start",
