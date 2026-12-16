@@ -63,7 +63,7 @@ If this policy changes, the new version will be posted at this page and the "Las
 
 For questions about this policy, contact the developer at:
 
-**[Contact email to be added before publishing]**
+**kumatech@icloud.com**
 
 ---
 

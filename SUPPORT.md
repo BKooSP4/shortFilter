@@ -4,7 +4,7 @@ Need help with TubeSieve? Start with the questions below. If your question isn't
 
 ## Contact
 
-**Email:** [Contact email to be added before publishing]
+**Email:** kumatech@icloud.com
 
 Please include your iPhone, iPad, or Mac model, the iOS or macOS version, and a short description of what you see. A screenshot helps.
 
