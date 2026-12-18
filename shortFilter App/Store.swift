@@ -16,8 +16,19 @@ enum License {
     static let trialDays = 7
     static let unlockedKey = "unlocked"
     static let trialStartKey = "trialStart"      // seconds since 1970
+    static let installIDKey = "installID"            // new on every install; deleted with the app
+    static let installUpgradedKey = "installUpgraded" // the ID was first made by an update, not a new install
 
     static var shared: UserDefaults { UserDefaults(suiteName: appGroup) ?? .standard }
+
+    /// Makes the install ID if there isn't one. Must run before anything writes `trialStartKey`:
+    /// a trial start without an ID means an older version was already installed (an update).
+    /// The same code is in the extension (SafariWebExtensionHandler.swift); whichever runs first makes the ID.
+    static func ensureInstallID(_ d: UserDefaults) {
+        guard d.string(forKey: installIDKey) == nil else { return }
+        d.set(d.double(forKey: trialStartKey) > 0, forKey: installUpgradedKey)
+        d.set(UUID().uuidString, forKey: installIDKey)
+    }
 }
 
 @MainActor
@@ -35,6 +46,7 @@ final class Store {
     private var updates: Task<Void, Never>?
 
     private init() {
+        License.ensureInstallID(License.shared)
         unlocked = License.shared.bool(forKey: License.unlockedKey)
         updates = Task { [weak self] in
             for await result in Transaction.updates {

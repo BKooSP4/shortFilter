@@ -70,7 +70,9 @@
       if (!/^\d{4,8}$/.test(pin)) { err.textContent = tr("pin_bad_digits"); return; }
       if (pin !== $("pin2").value.trim()) { err.textContent = tr("pin_mismatch"); return; }
       const salt = newSalt();
-      await api.storage.local.set({ pinSalt: salt, pinHash: await sha256(salt + ":" + pin), pinFails: 0, pinLockUntil: 0 });
+      // "" = the install ID isn't known yet; the next check fills it in without clearing this PIN.
+      const { installId } = await api.storage.local.get("installId");
+      await api.storage.local.set({ installId: installId || "", pinSalt: salt, pinHash: await sha256(salt + ":" + pin), pinFails: 0, pinLockUntil: 0 });
       await load();
       openMain();
       return;
@@ -511,6 +513,20 @@
     }
   }
 
-  load().then(() => showLock(state.pinHash ? "unlock" : "create"));
-  api.storage.onChanged.addListener(() => { load(); });
+  // After a reinstall the background script clears the old PIN. Ask it first, but never wait long for the answer.
+  function checkInstall() {
+    const ask = Promise.resolve().then(() => api.runtime.sendMessage({ type: "sf-install" })).catch(() => {});
+    return Promise.race([ask, new Promise(done => setTimeout(done, 2000))]);
+  }
+  $("lock-btn").disabled = true;
+  checkInstall().then(load).then(() => {
+    showLock(state.pinHash ? "unlock" : "create");
+    $("lock-btn").disabled = false;
+  });
+  api.storage.onChanged.addListener(() => {
+    load().then(() => {
+      // The old PIN was cleared after the lock screen was already up.
+      if (!unlocked && lockMode === "unlock" && !state.pinHash && !$("lock-btn").disabled) showLock("create");
+    });
+  });
 })();
